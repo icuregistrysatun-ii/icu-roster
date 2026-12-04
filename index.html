@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ตารางเวรพยาบาล ICU</title>
+<meta name="theme-color" content="#1b5e20">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="เวร ICU">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --g50:#f1f8e9;--g100:#dcedc8;--g200:#c5e1a5;--g300:#aed581;--g500:#8bc34a;--g700:#689f38;--g800:#558b2f;
+  --gray400:#9ca3af;--gray500:#6b7280;--gray600:#4b5563;--gray700:#374151;--gray800:#1f2937;
+  --pri:#2e7d32;--pri-d:#1b5e20;--bg:#f1f8e9;
+  --sw:240px;--top:56px;--bn:58px;
+  --M:#fff3c4;--Mi:#8a6400;--Mb:#f9a825;
+  --A:#ffe0d2;--Ai:#b23c17;--Ab:#ff8a65;
+  --N:#dde3ff;--Ni:#283593;--Nb:#7986cb;
+  --L:#eceff1;--Li:#607d8b;--Lb:#b0bec5;
+}
+*{margin:0;padding:0;box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Sarabun',sans-serif;background:var(--bg);color:var(--gray800);min-height:100vh;font-size:14px}
+button,input,select{font-family:inherit}
+:focus-visible{outline:3px solid #ffb300;outline-offset:2px}
+/* CONFIG */
+#configPage{display:none;align-items:center;justify-content:center;min-height:100vh;background:linear-gradient(135deg,#e8f5e9,#c8e6c9,#a5d6a7);padding:16px}
+.config-box{background:#fff;border-radius:18px;padding:28px 24px;width:100%;max-width:460px;box-shadow:0 20px 60px rgba(46,125,50,.15)}
+.c-icon{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#43a047,#2e7d32);display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+.c-icon svg{width:32px;height:32px;fill:#fff}
+.c-title{font-size:18px;font-weight:700;color:var(--pri-d);text-align:center}
+.c-sub{font-size:13px;color:var(--g800);text-align:center;margin:4px 0 18px}
+.steps{background:var(--g50);border-radius:10px;padding:12px 14px;font-size:13px;color:var(--pri);line-height:1.9;margin-bottom:14px}
+.fg{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.fg label{font-size:13px;font-weight:600;color:var(--pri)}
+.fg input,.fg select{padding:10px 12px;border:1.5px solid var(--g200);border-radius:9px;font-size:16px;color:var(--gray800);background:#f9fff9;outline:none;min-height:44px;width:100%}
+.fg input:focus,.fg select:focus{border-color:var(--g500);background:#fff}
+.chk{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--gray700);margin-bottom:12px;cursor:pointer;min-height:40px}
+.chk input{width:20px;height:20px;accent-color:var(--pri)}
+.btn-big{width:100%;padding:13px;background:linear-gradient(135deg,#43a047,#2e7d32);color:#fff;border:none;border-radius:10px;font-size:16px;font-weight:700;cursor:pointer;min-height:48px}
+.link{display:block;margin:12px auto 0;background:none;border:none;color:var(--g800);text-decoration:underline;font-size:13px;cursor:pointer;min-height:40px}
+.msg{font-size:13px;padding:8px 10px;border-radius:8px;margin-top:10px;display:none}
+.msg.ok{display:block;background:#e8f5e9;color:var(--pri-d)}.msg.bad{display:block;background:#ffebee;color:#c62828}
+/* APP */
+#appPage{display:none}
+.topbar{position:fixed;top:0;left:0;right:0;height:calc(var(--top) + env(safe-area-inset-top));padding:env(safe-area-inset-top) 12px 0;z-index:100;background:linear-gradient(135deg,var(--pri-d),var(--pri));color:#fff;display:flex;align-items:center;justify-content:space-between;gap:8px;box-shadow:0 2px 12px rgba(0,0,0,.15)}
+.tl{display:flex;align-items:center;gap:8px}
+.burger{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#fff;width:40px;height:40px;border-radius:8px;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.logo{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;flex:none}
+.logo svg{width:17px;height:17px;fill:#fff}
+.t1{font-size:15px;font-weight:700;line-height:1.2}.t2{font-size:11px;opacity:.75}
+.sync{font-size:11px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:4px 10px;white-space:nowrap;display:flex;align-items:center;gap:5px}
+.sync i{width:7px;height:7px;border-radius:50%;background:#bdbdbd;display:inline-block}
+.sync.on i{background:#69f0ae}.sync.err i{background:#ff5252}
+.overlay-sb{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:88;opacity:0;pointer-events:none;transition:opacity .25s}
+.overlay-sb.open{opacity:1;pointer-events:auto}
+.sidebar{position:fixed;left:0;top:calc(var(--top) + env(safe-area-inset-top));bottom:0;width:var(--sw);background:#fff;border-right:1px solid var(--g100);overflow-y:auto;z-index:90;padding:10px 0;display:flex;flex-direction:column;transition:transform .25s}
+.nav-sec{padding:8px 16px 3px;font-size:11px;font-weight:700;color:var(--gray400);margin-top:4px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:11px 16px;cursor:pointer;color:var(--gray600);font-size:14px;border:0;border-left:3px solid transparent;background:none;width:100%;text-align:left;min-height:46px}
+.nav-item:hover{background:var(--g50);color:var(--g800)}
+.nav-item.active{background:var(--g50);color:var(--g800);border-left-color:var(--g700);font-weight:700}
+.nav-item svg{width:18px;height:18px;flex:none}
+.sb-foot{margin-top:auto;padding:12px 16px;font-size:11px;color:var(--gray400)}
+.main{margin-left:var(--sw);margin-top:calc(var(--top) + env(safe-area-inset-top));padding:14px;min-height:calc(100vh - var(--top))}
+.sec{display:none}.sec.active{display:block}
+.bottom-nav{display:none;position:fixed;bottom:0;left:0;right:0;height:calc(var(--bn) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:#fff;border-top:1px solid var(--g200);z-index:150}
+.bn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--gray500);font-size:11px;font-weight:600;border:none;background:none;cursor:pointer}
+.bn svg{width:21px;height:21px}.bn.active{color:var(--pri)}
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.sc{border-radius:12px;border:2px solid;box-shadow:0 3px 8px rgba(0,0,0,.08);overflow:hidden;display:flex;flex-direction:column}
+.sc::before{content:'';display:block;height:3px}
+.sh{padding:9px 13px;flex:1;min-height:52px}
+.sh.bot{background:rgba(255,255,255,.5);border-top:2px solid rgba(0,0,0,.06)}
+.sl{font-size:11px;font-weight:700;color:var(--gray500);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sv{font-size:26px;font-weight:800;line-height:1.1;letter-spacing:-.5px;white-space:nowrap}
+.sv small{font-size:14px;font-weight:700;color:var(--gray500);letter-spacing:0}
+.c1{background:linear-gradient(160deg,#e8f5e9,#f1f8e9);border-color:#43a047}.c1::before{background:linear-gradient(90deg,#2e7d32,#66bb6a)}.c1 .sv{color:var(--pri)}
+.c2{background:linear-gradient(160deg,#fffde7,#fff8e1);border-color:var(--Mb)}.c2::before{background:linear-gradient(90deg,var(--Mb),var(--Ab))}.c2 .top .sv{color:var(--Mi)}.c2 .bot .sv{color:var(--Ai)}
+.c3{background:linear-gradient(160deg,#e8eaf6,#eceff1);border-color:var(--Nb)}.c3::before{background:linear-gradient(90deg,var(--Nb),var(--Lb))}.c3 .top .sv{color:var(--Ni)}.c3 .bot .sv{color:var(--Li)}
+.c4{background:linear-gradient(160deg,#ffebee,#fff);border-color:#ef9a9a}.c4::before{background:linear-gradient(90deg,#ef4444,#ffb4a2)}.c4 .top .sv{color:#c62828}.c4 .bot .sv{color:var(--gray700)}
+.c4.good{background:linear-gradient(160deg,#e8f5e9,#fff);border-color:var(--g300)}.c4.good::before{background:var(--g500)}.c4.good .top .sv{color:var(--pri)}
+/* BARS */
+.fbar{background:#fff;border-radius:10px;padding:8px 10px;margin-bottom:10px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;border:1px solid var(--g100)}
+.mnav{display:flex;align-items:center;gap:4px;margin-right:auto}
+.mnav b{font-size:16px;color:var(--pri-d);min-width:8.5em;text-align:center}
+.btn{padding:0 14px;border-radius:8px;border:none;cursor:pointer;font-size:14px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:40px;white-space:nowrap}
+.btn-p{background:var(--g700);color:#fff}
+.btn-o{background:#fff;color:var(--g700);border:1.5px solid var(--g300)}
+.btn-o.on{background:var(--g700);color:#fff;border-color:var(--g700)}
+.btn-d{background:#c62828;color:#fff}
+.btn-ic{width:40px;padding:0;font-size:18px}
+.btn:disabled{opacity:.4;cursor:default}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;padding:7px 12px;background:#fff;border-radius:8px;margin-bottom:10px;border:1px solid var(--g100);font-size:12px;align-items:center;color:var(--gray600)}
+.legend>span{display:inline-flex;align-items:center;gap:4px}
+.ld{min-width:24px;height:22px;padding:0 4px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;border:1.5px solid}
+.hint{font-size:12px;color:var(--gray500);margin-left:auto}
+/* TABLE */
+.tw{background:#fff;border-radius:12px;border:1px solid var(--g100);overflow:hidden;margin-bottom:12px}
+.th{padding:10px 12px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--g100);flex-wrap:wrap;gap:6px}
+.tt{font-size:14px;font-weight:700;color:var(--g800)}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;font-size:13px}
+th{background:linear-gradient(135deg,var(--pri-d),var(--pri));color:#fff;font-weight:700;padding:6px 4px;white-space:nowrap;font-size:12px}
+td{border-bottom:1px solid var(--g100);vertical-align:middle}
+.g th{text-align:center;min-width:40px;line-height:1.15;padding:0}
+.g th.we{background:linear-gradient(135deg,#33691e,#558b2f)}
+.g th.hol{background:linear-gradient(135deg,#b71c1c,#e53935)}
+.dh{background:none;border:0;color:inherit;font:inherit;width:100%;min-height:42px;cursor:pointer;line-height:1.15}
+.dh small{display:block;font-weight:500;opacity:.85;font-size:11px}
+.g .nm{position:sticky;left:0;z-index:2;text-align:left;padding:0 10px;min-width:118px;max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g td.nm{background:#fff;font-weight:600;box-shadow:2px 0 4px rgba(0,0,0,.06)}
+.g td.nm small{font-size:10px;font-weight:700;color:var(--gray500);margin-left:4px}
+.g td.nm small.pn{color:#8d6e63}
+.g tr.pnrow td.nm{background:#fbf8f6}
+.g td{border-right:1px solid var(--g100);padding:2px;text-align:center}
+.g td.wec{background:#f7faf3}.g td.holc{background:#fff4f4}
+.cell{position:relative;width:38px;height:38px;border-radius:7px;border:1.5px solid transparent;background:transparent;font-size:14px;font-weight:800;cursor:pointer;color:var(--gray400);line-height:1}
+.cell:hover{border-color:var(--g200)}
+.M{background:var(--M);color:var(--Mi);border-color:var(--Mb)}
+.A{background:var(--A);color:var(--Ai);border-color:var(--Ab)}
+.N{background:var(--N);color:var(--Ni);border-color:var(--Nb)}
+.MA{background:linear-gradient(135deg,var(--M) 50%,var(--A) 50%);color:#7a3b00;border-color:#ef6c00}
+.AN{background:linear-gradient(135deg,var(--A) 50%,var(--N) 50%);color:#4a1f6b;border-color:#8e24aa}
+.cell.MA,.cell.AN{font-size:11px;letter-spacing:-.3px}
+.L{background:repeating-linear-gradient(135deg,var(--L) 0 5px,#fff 5px 8px);color:var(--Li);border-color:var(--Lb)}
+.cell.L{font-size:12px;font-weight:700}
+.cell .st{position:absolute;top:-6px;right:-5px;font-size:12px;color:#e65100;font-style:normal;text-shadow:0 0 2px #fff,0 0 2px #fff}
+.cell.rq::after{content:'';position:absolute;left:1px;bottom:1px;border:5px solid transparent;border-left-color:#2e7d32;border-bottom-color:#2e7d32;border-radius:0 0 0 4px}
+.cell.rq.miss::after{border-left-color:#e53935;border-bottom-color:#e53935}
+.cell.sel{box-shadow:0 0 0 3px #ffb300}
+.cell.bad{box-shadow:0 0 0 2px #e53935}
+.g tfoot td{font-size:12px;color:var(--gray600);background:var(--g50);line-height:1.15;padding:3px 0}
+.g tfoot td small{display:block;font-size:10px;color:var(--gray500)}
+.g tfoot td.nm{background:var(--g50);font-weight:600}
+.g tfoot td.short{background:#ffcdd2;color:#c62828;font-weight:800}.g tfoot td.short small{color:#c62828}
+.warn{background:#fff5f5;border-left:4px solid #ef4444;color:#b71c1c;border-radius:8px;padding:9px 12px;font-size:13px;margin-bottom:10px;line-height:1.6}
+.warn:empty{display:none}
+.s{width:100%}
+.s th{text-align:center;padding:8px 8px}.s th:first-child,.s td:first-child{text-align:left}
+.s td{padding:8px 8px;text-align:center;white-space:nowrap}
+.s tbody tr:nth-child(even) td{background:var(--g50)}
+.pill{display:inline-block;min-width:28px;padding:1px 7px;border-radius:20px;font-weight:700;font-size:12px;text-align:center;border:0}
+.pL{background:var(--L);color:var(--Li)}.pIC{background:#fff3e0;color:#e65100}.pOT{background:#e8f5e9;color:var(--pri-d)}
+.bar{height:5px;border-radius:3px;background:var(--g100);margin-top:4px;overflow:hidden;max-width:160px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#2e7d32,#66bb6a)}
+.note{font-size:12px;color:var(--gray500);padding:10px 12px;line-height:1.7}
+/* CARDS / FORMS */
+.card{background:#fff;border-radius:12px;padding:14px;border:1px solid var(--g100);box-shadow:0 2px 8px rgba(0,0,0,.05);margin-bottom:12px}
+.ct{font-size:14px;font-weight:700;color:var(--gray800);margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid var(--pri)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:12px;align-items:start}
+.staff{list-style:none}
+.staff li{display:flex;align-items:center;gap:10px;padding:8px 2px;border-bottom:1px solid var(--g100)}
+.av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#43a047,#2e7d32);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+.av.pn{background:linear-gradient(135deg,#a1887f,#6d4c41)}
+.staff .nmx{flex:1;font-weight:600}.staff small{display:block;color:var(--gray500);font-weight:400;font-size:12px}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:0 6px;border-radius:6px;margin-left:4px;background:#fff3e0;color:#e65100}
+.rule{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--g100)}
+.rule label{font-weight:600;color:var(--gray700)}.rule small{display:block;color:var(--gray500);font-weight:400;font-size:12px}
+.rule .ins{display:flex;gap:6px}
+.rule input[type=number]{width:70px;padding:8px;border:1.5px solid var(--g200);border-radius:8px;font-size:16px;text-align:center;background:var(--g50);min-height:42px}
+.rule .ins span{display:block;font-size:11px;color:var(--gray500);text-align:center}
+.tog{position:relative;width:46px;height:26px;flex:none}.tog input{opacity:0;width:0;height:0}
+.tog span{position:absolute;inset:0;background:#d1d5db;border-radius:26px;cursor:pointer;transition:.2s}
+.tog span::before{content:'';position:absolute;width:20px;height:20px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
+.tog input:checked+span{background:#43a047}.tog input:checked+span::before{transform:translateX(20px)}
+/* MODAL */
+.ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;align-items:center;justify-content:center;padding:12px}
+.ov.open{display:flex}
+.modal{background:#fff;border-radius:14px;width:100%;max-width:460px;box-shadow:0 24px 80px rgba(0,0,0,.2);overflow:hidden;max-height:92vh;display:flex;flex-direction:column}
+.mh{padding:12px 16px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#e8f5e9,#f1f8e9);border-bottom:1px solid var(--g100);flex:none}
+.mh h2{font-size:15px;color:var(--g800)}
+.mx{width:34px;height:34px;border-radius:50%;border:none;background:rgba(0,0,0,.08);cursor:pointer;font-size:18px;flex:none}
+.mb{padding:12px 16px calc(16px + env(safe-area-inset-bottom));overflow-y:auto}
+.ml{font-size:12px;font-weight:700;color:var(--gray500);margin:4px 0 6px}
+.ml+.opts,.opts+.ml{margin-top:0}
+.opts{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.opts.o5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.opts.o3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opts button{min-height:58px;border-radius:10px;border:1.5px solid var(--g200);background:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:600;color:var(--gray600);padding:2px}
+.opts button b{font-size:17px;white-space:nowrap}
+.opts button.M{background:var(--M);color:var(--Mi);border-color:var(--Mb)}.opts button.A{background:var(--A);color:var(--Ai);border-color:var(--Ab)}.opts button.N{background:var(--N);color:var(--Ni);border-color:var(--Nb)}.opts button.MA{background:linear-gradient(135deg,var(--M) 50%,var(--A) 50%);color:#7a3b00;border-color:#ef6c00}.opts button.AN{background:linear-gradient(135deg,var(--A) 50%,var(--N) 50%);color:#4a1f6b;border-color:#8e24aa}.opts button.L{background:var(--L);color:var(--Li);border-color:var(--Lb)}
+.opts .cur{box-shadow:0 0 0 3px #ffb300}
+.opts .on{background:#fff3e0;color:#e65100;border-color:#ffb74d}
+.mnote{font-size:12px;color:var(--gray500);margin-top:-4px;margin-bottom:10px}
+textarea{width:100%;min-height:220px;border:1.5px solid var(--g200);border-radius:8px;padding:10px;font:13px/1.6 'Sarabun',sans-serif;background:var(--g50)}
+.toast{position:fixed;bottom:20px;right:12px;z-index:999;background:var(--pri-d);color:#fff;padding:10px 16px;border-radius:9px;font-size:14px;font-weight:500;box-shadow:0 8px 24px rgba(0,0,0,.2);transform:translateY(80px);opacity:0;transition:all .3s;max-width:calc(100vw - 24px)}
+.toast.show{transform:none;opacity:1}.toast.err{background:#c62828}
+@media(max-width:767px){
+  .sidebar{transform:translateX(calc(-1 * var(--sw)))}
+  .sidebar.open{transform:none;box-shadow:4px 0 20px rgba(0,0,0,.15)}
+  .main{margin-left:0;padding:10px;padding-bottom:calc(var(--bn) + env(safe-area-inset-bottom) + 12px)}
+  .bottom-nav{display:flex}
+  .t2{display:none}
+  .stats{gap:6px}.sh{padding:6px 8px;min-height:40px}.sv{font-size:19px}.sv small{font-size:11px}.sl{font-size:10px}
+  .mnav{width:100%;justify-content:space-between;margin-right:0}
+  .fbar .act{flex:1 1 auto}
+  .hint{display:none}
+  .g .nm{min-width:96px;max-width:110px;padding:0 6px}
+  .ov{padding:0;align-items:flex-end}.modal{border-radius:18px 18px 0 0;max-width:none}
+  .toast{bottom:calc(var(--bn) + env(safe-area-inset-bottom) + 10px)}
+}
+@media(min-width:768px){.burger{display:none}}
+@media(max-width:420px){.sync span{display:none}.opts button b{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- CONFIG -->
+<div id="configPage">
+  <form class="config-box" id="cfgForm">
+    <div class="c-icon"><svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V9h14v11zM7 11h5v5H7z"/></svg></div>
+    <div class="c-title">ตารางเวรพยาบาล ICU</div>
+    <div class="c-sub">เชื่อม Google Sheets เพื่อเก็บข้อมูลและเปิดได้ทุกเครื่อง</div>
+    <div class="steps">
+      1. เปิด Google Sheet → ส่วนขยาย → Apps Script<br>
+      2. วางโค้ด Code.gs → บันทึก<br>
+      3. Project Settings → Script properties → เพิ่ม <b>TOKEN</b><br>
+      4. Deploy → Web app · Execute as <b>Me</b> · Access <b>Anyone</b><br>
+      5. คัดลอก URL ที่ลงท้าย /exec มาวางด้านล่าง
+    </div>
+    <div class="fg"><label for="cUrl">Web App URL</label><input id="cUrl" type="url" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off"></div>
+    <div class="fg"><label for="cTok">รหัสลับ (TOKEN)</label><input id="cTok" type="password" autocomplete="off"></div>
+    <button class="btn-big">เชื่อมต่อและเริ่มใช้งาน</button>
+    <div class="msg" id="cMsg"></div>
+    <button type="button" class="link" id="cSkip">ใช้ในเครื่องนี้ไปก่อน</button>
+  </form>
+</div>
+
+<div id="appPage">
+  <div class="topbar">
+    <div class="tl">
+      <button class="burger" id="burger" aria-label="เมนู">☰</button>
+      <div class="logo"><svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V9h14v11zM7 11h5v5H7z"/></svg></div>
+      <div><div class="t1">ตารางเวรพยาบาล ICU</div><div class="t2">เวรเช้า · บ่าย · ดึก</div></div>
+    </div>
+    <div class="sync" id="sync"><i></i><span id="syncT">ในเครื่อง</span></div>
+  </div>
+
+  <div class="overlay-sb" id="sbOv"></div>
+  <nav class="sidebar" id="sidebar">
+    <div class="nav-sec">เมนูหลัก</div>
+    <button class="nav-item active" data-s="roster"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V9h14v11zM7 11h5v5H7z"/></svg>ตารางเวร</button>
+    <button class="nav-item" data-s="summary"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 9.2h3V19H5zM10.6 5h2.8v14h-2.8zm5.6 8H19v6h-2.8z"/></svg>สรุปเวร / OT</button>
+    <button class="nav-item" data-s="staff"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>รายชื่อพยาบาล</button>
+    <div class="nav-sec">ตั้งค่า</div>
+    <button class="nav-item" data-s="settings"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z"/></svg>กติกาจัดเวร / Sheets</button>
+    <div class="sb-foot">บันทึกอัตโนมัติทุกครั้งที่แก้</div>
+  </nav>
+
+  <main class="main">
+    <!-- ROSTER -->
+    <section class="sec active" id="sec-roster">
+      <div class="stats" id="stats"></div>
+      <div class="fbar">
+        <div class="mnav"><button class="btn btn-o btn-ic" id="prev" aria-label="เดือนก่อน">‹</button><b id="mlabel"></b><button class="btn btn-o btn-ic" id="next" aria-label="เดือนถัดไป">›</button></div>
+        <button class="btn btn-p act" id="auto">⚡ จัดเวรอัตโนมัติ</button>
+        <button class="btn btn-o act" id="swap">⇄ สลับเวร</button>
+        <button class="btn btn-o act" id="undo" disabled>↶ ย้อน</button>
+        <button class="btn btn-o act" id="copy">📋 คัดลอก</button>
+      </div>
+      <div class="legend">
+        <span><span class="ld M">ช</span>เช้า</span><span><span class="ld A">บ</span>บ่าย</span><span><span class="ld N">ด</span>ดึก</span>
+        <span><span class="ld MA">ช/บ</span><span class="ld AN">บ/ด</span>ควบเวร</span><span><span class="ld L">ลา</span>ลา</span>
+        <span><b style="color:#e65100">★</b>หัวหน้าเวร</span>
+        <span><span class="ld" style="border-color:#ccc;position:relative"><i class="cell rq" style="position:absolute;inset:0;width:auto;height:auto;border:0;background:none"></i></span>มีคำขอ (แดง = ยังไม่ได้ตามขอ)</span>
+        <span class="hint" id="hint">แตะช่องเพื่อจัดเวร · แตะวันที่เพื่อตั้งวันหยุดนักขัตฯ</span>
+      </div>
+      <div class="warn" id="warn"></div>
+      <div class="tw">
+        <div class="th"><div class="tt" id="gTitle">ตารางเวร</div></div>
+        <div class="scroll"><table class="g" id="grid"></table></div>
+      </div>
+    </section>
+
+    <!-- SUMMARY -->
+    <section class="sec" id="sec-summary">
+      <div class="tw">
+        <div class="th"><div class="tt" id="sTitle">สรุปเวร</div></div>
+        <div class="scroll"><table class="s" id="sum"></table></div>
+        <div class="note">ควบ = จำนวนวันที่ควบเวร · ★ = จำนวนกะที่เป็นหัวหน้าเวร · เวรนอกเวลา = บ่าย + ดึก + เช้าในวันเสาร์-อาทิตย์และวันหยุดนักขัตฯ · คำขอ = ได้ตามขอ / ขอทั้งหมด</div>
+      </div>
+    </section>
+
+    <!-- STAFF -->
+    <section class="sec" id="sec-staff">
+      <div class="grid2">
+        <div class="card"><div class="ct">พยาบาลในทีม (<span id="nStaff">0</span>)</div><ul class="staff" id="staff"></ul></div>
+        <form class="card" id="addf">
+          <div class="ct">เพิ่มพยาบาล</div>
+          <div class="fg"><label for="nName">ชื่อ</label><input id="nName" autocomplete="off" placeholder="เช่น พว.สมหญิง"></div>
+          <div class="fg"><label for="nPos">ตำแหน่ง</label><select id="nPos"><option>RN</option><option>PN</option><option>NA</option></select></div>
+          <label class="chk"><input type="checkbox" id="nLead"> เป็นหัวหน้าเวรได้ (In-charge)</label>
+          <button class="btn btn-p" style="width:100%;min-height:44px">＋ เพิ่ม</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="sec" id="sec-settings">
+      <div class="grid2">
+        <div class="card">
+          <div class="ct">อัตรากำลังต่อกะ</div>
+          <div class="rule"><label>กะเช้า<small>คนทั้งหมด / RN ขั้นต่ำ</small></label><div class="ins"><div><input id="nM" type="number" min="0" max="40" inputmode="numeric" aria-label="คนกะเช้า"><span>คน</span></div><div><input id="rM" type="number" min="0" max="40" inputmode="numeric" aria-label="RN ขั้นต่ำกะเช้า"><span>RN</span></div></div></div>
+          <div class="rule"><label>กะบ่าย<small>คนทั้งหมด / RN ขั้นต่ำ</small></label><div class="ins"><div><input id="nA" type="number" min="0" max="40" inputmode="numeric" aria-label="คนกะบ่าย"><span>คน</span></div><div><input id="rA" type="number" min="0" max="40" inputmode="numeric" aria-label="RN ขั้นต่ำกะบ่าย"><span>RN</span></div></div></div>
+          <div class="rule"><label>กะดึก<small>คนทั้งหมด / RN ขั้นต่ำ</small></label><div class="ins"><div><input id="nN" type="number" min="0" max="40" inputmode="numeric" aria-label="คนกะดึก"><span>คน</span></div><div><input id="rN" type="number" min="0" max="40" inputmode="numeric" aria-label="RN ขั้นต่ำกะดึก"><span>RN</span></div></div></div>
+        </div>
+        <div class="card">
+          <div class="ct">กติกาจัดเวร</div>
+          <div class="rule"><label for="mc">ทำงานติดกันได้สูงสุด<small>วัน ก่อนต้องได้หยุด</small></label><input id="mc" type="number" min="1" max="31" inputmode="numeric"></div>
+          <div class="rule"><label for="nd">ห้ามลงดึกแล้วต่อเช้า<small>ดึกวันนี้ ห้ามเช้าวันพรุ่งนี้</small></label><label class="tog"><input type="checkbox" id="nd"><span></span></label></div>
+          <div class="rule"><label for="rate">ค่าเวรนอกเวลา (บาท/เวร)<small>ใส่ 0 ถ้าไม่ต้องคิดเงิน</small></label><input id="rate" type="number" min="0" max="10000" step="50" inputmode="numeric" style="width:90px"></div>
+          <p class="note" style="padding:10px 0 0">จัดอัตโนมัติจะไม่จัดควบเวร · ควบเวรใส่เองได้เฉพาะ ช/บ และ บ/ด · ทุกกะต้องมีหัวหน้าเวร 1 คน</p>
+        </div>
+        <form class="card" id="syncf">
+          <div class="ct">เชื่อม Google Sheets</div>
+          <div class="fg"><label for="sUrl">Web App URL</label><input id="sUrl" type="url" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off"></div>
+          <div class="fg"><label for="sTok">รหัสลับ (TOKEN)</label><input id="sTok" type="password" autocomplete="off"></div>
+          <button class="btn btn-p" style="width:100%;min-height:44px">เชื่อมต่อ</button>
+          <div class="msg" id="sMsg"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="bn active" data-s="roster"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V9h14v11zM7 11h5v5H7z"/></svg>ตารางเวร</button>
+    <button class="bn" data-s="summary"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 9.2h3V19H5zM10.6 5h2.8v14h-2.8zm5.6 8H19v6h-2.8z"/></svg>สรุป/OT</button>
+    <button class="bn" data-s="staff"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>พยาบาล</button>
+    <button class="bn" data-s="settings"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z"/></svg>ตั้งค่า</button>
+  </nav>
+</div>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="modal">
+    <div class="mh"><h2 id="mTitle"></h2><button class="mx" id="mClose" aria-label="ปิด">×</button></div>
+    <div class="mb" id="mBody"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== ใส่ลิงก์ Apps Script ตรงนี้ (ลงท้าย /exec) — ทุกเครื่องจะบันทึกลงชีทนี้อัตโนมัติ ===== */
+const API_URL = '';
+const API_TOKEN = 'icusatun2569';
+/* ========================================================================================= */
+{
+const $=id=>document.getElementById(id);
+const SH={M:'ช',A:'บ',N:'ด',L:'ลา',MA:'ช/บ',AN:'บ/ด'};
+const SN={M:'เช้า',A:'บ่าย',N:'ดึก',L:'ลา',MA:'ควบ เช้า+บ่าย',AN:'ควบ บ่าย+ดึก'};
+const PARTS={M:['M'],A:['A'],N:['N'],MA:['M','A'],AN:['A','N'],L:[]};
+const RQ={O:'ขอหยุด',M:'ขอเช้า',A:'ขอบ่าย',N:'ขอดึก'};
+const has=(v,s)=>!!v&&(PARTS[v]||[]).includes(s);
+const works=v=>!!v&&v!=='L';
+const MON=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+const MS=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+const DW=['อา','จ','อ','พ','พฤ','ศ','ส'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='shift-roster-v1';
+const ls={get:k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const now=new Date();
+const NAMES=['อรุณี','กาญจนา','สุภาพร','วิไลวรรณ','ปิยะนุช','ศิริพร','นงลักษณ์','จันทร์เพ็ญ','รัชนี','พิมพ์ชนก','ธิดารัตน์','อัญชลี','สุนันทา','กมลวรรณ','ณัฐธิดา','วรรณา','มยุรี','ปวีณา','เบญจวรรณ','ชไมพร','ลัดดา','สุดารัตน์','อมรรัตน์','จิราพร','ประภาพร'];
+let S=ls.get(KEY),fresh=false;
+if(!S||!Array.isArray(S.staff)||S.v!==2&&S.staff.length<12){
+  fresh=true;
+  S={v:2,y:now.getFullYear(),m:now.getMonth(),staff:NAMES.map((n,i)=>({id:'p'+i,name:n,pos:i<20?'RN':'PN',lead:i<7})),
+     need:{M:6,A:5,N:5},needRN:{M:4,A:3,N:3},maxC:6,noNM:1,rate:0,months:{}};
+}
+function migrate(){
+  S.v=2;S.needRN=S.needRN||{M:2,A:2,N:1};S.rate=S.rate||0;S.months=S.months||{};
+  if(S.grids){for(const k in S.grids)S.months[k]={g:S.grids[k]};delete S.grids}
+  S.staff.forEach(p=>{p.pos=p.pos||'RN';p.lead=!!p.lead});
+}
+migrate();
+let SY=API_URL?{url:API_URL,token:API_TOKEN}:(ls.get(KEY+'-sync')||{});
+let undoStack=[],swapMode=false,swapA=null,cur=null,pushT=null,loaded=false;
+
+const mk=()=>S.y+'-'+S.m;
+const days=()=>new Date(S.y,S.m+1,0).getDate();
+const wd=d=>new Date(S.y,S.m,d).getDay();
+const MO=(k=mk())=>{const m=S.months[k]||(S.months[k]={});m.g=m.g||{};m.ic=m.ic||{};m.req=m.req||{};m.hol=m.hol||[];
+  S.staff.forEach(p=>{m.g[p.id]=m.g[p.id]||{};m.req[p.id]=m.req[p.id]||{}});return m};
+const isOff=(m,d)=>wd(d)%6===0||m.hol.includes(d);
+const toast=(t,err)=>{const e=$('toast');e.textContent=t;e.className='toast show'+(err?' err':'');clearTimeout(toast.t);toast.t=setTimeout(()=>e.className='toast',2200)};
+const snap=()=>{undoStack.push(JSON.stringify(S.months[mk()]||{}));if(undoStack.length>40)undoStack.shift();$('undo').disabled=false};
+const syncState=(cls,t)=>{$('sync').className='sync '+cls;$('syncT').textContent=t};
+const byId=id=>S.staff.find(p=>p.id===id);
+const prevG=()=>{const pk=S.m===0?(S.y-1)+'-11':S.y+'-'+(S.m-1);return{g:(S.months[pk]||{}).g||{},D:new Date(S.y,S.m,0).getDate()}};
+
+/* ---------- auto roster: never creates doubles ---------- */
+function generate(){
+  const m=MO(),g=m.g,D=days(),cnt={},sc={},icc={},P=prevG();
+  S.staff.forEach(p=>{cnt[p.id]=0;sc[p.id]={M:0,A:0,N:0};icc[p.id]=0;for(const d in g[p.id])if(g[p.id][d]!=='L')delete g[p.id][d]});
+  m.ic={};
+  const at=(id,d)=>d>=1?g[id][d]:(P.g[id]||{})[P.D+d];
+  const can=(p,d,s)=>{
+    if(g[p.id][d]||m.req[p.id][d]==='O')return false;
+    if(s==='M'&&S.noNM&&has(at(p.id,d-1),'N'))return false;
+    let run=0;for(let k=d-1;k>d-1-S.maxC;k--){if(works(at(p.id,k)))run++;else break}
+    return run<S.maxC};
+  const put=(p,d,s)=>{g[p.id][d]=s;cnt[p.id]++;sc[p.id][s]++};
+  const pick=(pool,k,d,s)=>pool.map(p=>({p,r:Math.random()}))
+    .sort((a,b)=>cnt[a.p.id]-cnt[b.p.id]||sc[a.p.id][s]-sc[b.p.id][s]||a.r-b.r).slice(0,Math.max(0,k)).forEach(x=>put(x.p,d,s));
+  for(let d=1;d<=D;d++){
+    const inS=s=>S.staff.filter(p=>g[p.id][d]===s);
+    for(const s of ['N','M','A'])pick(S.staff.filter(p=>m.req[p.id][d]===s&&can(p,d,s)),S.need[s]-inS(s).length,d,s);
+    for(const s of ['N','M','A']){
+      if(!inS(s).some(p=>p.lead))pick(S.staff.filter(p=>p.lead&&can(p,d,s)),Math.min(1,S.need[s]-inS(s).length),d,s);
+      const rn=inS(s).filter(p=>p.pos==='RN').length;
+      pick(S.staff.filter(p=>p.pos==='RN'&&can(p,d,s)),Math.min(S.needRN[s]-rn,S.need[s]-inS(s).length),d,s);
+      pick(S.staff.filter(p=>can(p,d,s)),S.need[s]-inS(s).length,d,s);
+      const L=inS(s).filter(p=>p.lead).sort((a,b)=>icc[a.id]-icc[b.id]||Math.random()-.5)[0];
+      if(L){(m.ic[d]=m.ic[d]||{})[s]=L.id;icc[L.id]++}
+    }
+  }
+}
+
+/* ---------- checks ---------- */
+function check(m,D){
+  const P=prevG(),probs=[],foot={M:[],A:[],N:[]},bad=new Set();
+  for(let d=1;d<=D;d++){
+    for(const s of ['M','A','N']){
+      const inS=S.staff.filter(p=>has(m.g[p.id][d],s)),rn=inS.filter(p=>p.pos==='RN').length;
+      const icId=(m.ic[d]||{})[s],ic=icId&&has((m.g[icId]||{})[d],s);
+      const why=[];
+      if(inS.length<S.need[s])why.push('คนขาด '+(S.need[s]-inS.length));
+      if(rn<S.needRN[s])why.push('RN ขาด '+(S.needRN[s]-rn));
+      if(!ic&&S.need[s]>0)why.push('ไม่มีหัวหน้าเวร');
+      foot[s].push({n:inS.length,rn,why});
+      if(why.length)probs.push(`${d} ${SN[s]}: ${why.join(', ')}`);
+    }
+    S.staff.forEach(p=>{const pv=d>1?m.g[p.id][d-1]:(P.g[p.id]||{})[P.D];
+      if(S.noNM&&has(pv,'N')&&has(m.g[p.id][d],'M')){probs.push(`${d} ${p.name}: ดึกต่อเช้า`);bad.add(p.id+':'+d)}});
+  }
+  return{probs,foot,bad};
+}
+function reqMet(v,r){return r==='O'?!works(v):has(v,r)}
+
+/* ---------- render ---------- */
+function counts(m,D){return S.staff.map(p=>{const c={M:0,A:0,N:0,L:0,dbl:0,ot:0,ic:0,rq:0,rqOk:0};
+  for(let d=1;d<=D;d++){const v=m.g[p.id][d];
+    if(v==='L')c.L++;
+    (PARTS[v]||[]).forEach(s=>{c[s]++;if(s!=='M'||isOff(m,d))c.ot++});
+    if(v==='MA'||v==='AN')c.dbl++;
+    const r=m.req[p.id][d];if(r){c.rq++;if(reqMet(v,r))c.rqOk++}
+    for(const s in m.ic[d]||{})if(m.ic[d][s]===p.id&&has(v,s))c.ic++}
+  return{p,c,t:c.M+c.A+c.N}})}
+function render(){
+  const m=MO(),D=days(),ml=MON[S.m]+' '+(S.y+543),chk=check(m,D);
+  $('mlabel').textContent=ml;$('gTitle').textContent='ตารางเวร '+ml;$('sTitle').textContent='สรุปเวร / OT '+ml;
+  let h='<thead><tr><th class="nm">พยาบาล</th>';
+  for(let d=1;d<=D;d++){const hol=m.hol.includes(d);h+=`<th class="${hol?'hol':wd(d)%6?'':'we'}"><button class="dh" data-hd="${d}" title="${hol?'ยกเลิกวันหยุด':'ตั้งเป็นวันหยุดนักขัตฯ'}">${d}<small>${hol?'หยุด':DW[wd(d)]}</small></button></th>`}
+  h+='</tr></thead><tbody>';
+  S.staff.forEach(p=>{
+    h+=`<tr class="${p.pos!=='RN'?'pnrow':''}"><td class="nm" title="${esc(p.name)}">${esc(p.name)}<small class="${p.pos!=='RN'?'pn':''}">${esc(p.pos)}${p.lead?' ★':''}</small></td>`;
+    for(let d=1;d<=D;d++){
+      const v=m.g[p.id][d]||'',r=m.req[p.id][d],icd=m.ic[d]||{},isIc=Object.keys(icd).some(s=>icd[s]===p.id&&has(v,s));
+      const cls=['cell',v,swapA&&swapA.id===p.id&&swapA.d===d?'sel':'',r?'rq'+(reqMet(v,r)?'':' miss'):'',chk.bad.has(p.id+':'+d)?'bad':''].join(' ');
+      h+=`<td class="${m.hol.includes(d)?'holc':wd(d)%6?'':'wec'}"><button class="${cls}" data-id="${p.id}" data-d="${d}" aria-label="${esc(p.name)} ${d} ${v?SN[v]:'ว่าง'}${isIc?' หัวหน้าเวร':''}${r?' '+RQ[r]:''}">${v?SH[v]:''}${isIc?'<i class="st">★</i>':''}</button></td>`}
+    h+='</tr>';
+  });
+  if(!S.staff.length)h+=`<tr><td class="nm" style="color:var(--gray500)">ยังไม่มีพยาบาล</td></tr>`;
+  h+='</tbody><tfoot>';
+  for(const s of ['M','A','N']){
+    h+=`<tr><td class="nm">${SN[s]} ${S.need[s]}<small>RN ≥ ${S.needRN[s]}</small></td>`;
+    chk.foot[s].forEach(f=>{h+=`<td class="${f.why.length?'short':''}" title="${esc(f.why.join(', '))}">${f.n}<small>RN ${f.rn}</small></td>`});
+    h+='</tr>';
+  }
+  $('grid').innerHTML=h+'</tfoot>';
+  $('warn').textContent=chk.probs.length?`⚠️ ต้องแก้ ${chk.probs.length} จุด: ${chk.probs.slice(0,6).join(' · ')}${chk.probs.length>6?' …':''}`:'';
+  const rows=counts(m,D),T={M:0,A:0,N:0,L:0,rq:0,rqOk:0};rows.forEach(r=>{for(const k in T)T[k]+=r.c[k]});
+  const nRN=S.staff.filter(p=>p.pos==='RN').length,tot=T.M+T.A+T.N;
+  $('stats').innerHTML=
+   `<div class="sc c1"><div class="sh top"><div class="sl">👩‍⚕️ พยาบาล</div><div class="sv">${S.staff.length}</div></div><div class="sh bot"><div class="sl">RN · PN/NA</div><div class="sv">${nRN}<small> · ${S.staff.length-nRN}</small></div></div></div>`+
+   `<div class="sc c2"><div class="sh top"><div class="sl">☀️ เวรเช้า</div><div class="sv">${T.M}</div></div><div class="sh bot"><div class="sl">🌤️ เวรบ่าย</div><div class="sv">${T.A}</div></div></div>`+
+   `<div class="sc c3"><div class="sh top"><div class="sl">🌙 เวรดึก</div><div class="sv">${T.N}</div></div><div class="sh bot"><div class="sl">🏖️ วันลา</div><div class="sv">${T.L}</div></div></div>`+
+   `<div class="sc c4 ${chk.probs.length?'':'good'}"><div class="sh top"><div class="sl">${chk.probs.length?'🔴':'🟢'} จุดที่ต้องแก้</div><div class="sv">${chk.probs.length}</div></div><div class="sh bot"><div class="sl">📝 ได้ตามคำขอ</div><div class="sv">${T.rqOk}<small>/${T.rq}</small></div></div></div>`;
+  const mx=Math.max(1,...rows.map(r=>r.t)),rate=+S.rate||0;
+  $('sum').innerHTML=`<thead><tr><th>พยาบาล</th><th>ช</th><th>บ</th><th>ด</th><th>ควบ</th><th>ลา</th><th>★</th><th>นอกเวลา</th>${rate?'<th>ค่าเวร</th>':''}<th>คำขอ</th><th>รวม</th></tr></thead><tbody>`+
+    (rows.map(r=>`<tr><td><b>${esc(r.p.name)}</b> <small style="color:var(--gray500)">${esc(r.p.pos)}</small><div class="bar"><i style="width:${r.t/mx*100}%"></i></div></td><td><span class="pill M">${r.c.M}</span></td><td><span class="pill A">${r.c.A}</span></td><td><span class="pill N">${r.c.N}</span></td><td>${r.c.dbl?`<span class="pill MA">${r.c.dbl}</span>`:'-'}</td><td><span class="pill pL">${r.c.L}</span></td><td>${r.c.ic?`<span class="pill pIC">${r.c.ic}</span>`:'-'}</td><td><span class="pill pOT">${r.c.ot}</span></td>${rate?`<td>${(r.c.ot*rate).toLocaleString('th-TH')}</td>`:''}<td>${r.c.rq?`${r.c.rqOk}/${r.c.rq}`:'-'}</td><td><b style="font-size:16px;color:var(--pri)">${r.t}</b></td></tr>`).join('')||'<tr><td colspan="11" style="text-align:center;padding:20px;color:var(--gray500)">ยังไม่มีพยาบาล</td></tr>')+'</tbody>';
+  $('nStaff').textContent=`${S.staff.length} คน · หัวหน้าเวรได้ ${S.staff.filter(p=>p.lead).length}`;
+  $('staff').innerHTML=S.staff.map(p=>`<li><span class="av ${p.pos!=='RN'?'pn':''}">${esc([...p.name][0]||'?')}</span><span class="nmx">${esc(p.name)}<small>${esc(p.pos)}${p.lead?'<span class="tag">★ หัวหน้าเวร</span>':''}</small></span><button class="btn btn-o btn-ic" data-ren="${p.id}" aria-label="แก้ไข ${esc(p.name)}">✎</button><button class="btn btn-o btn-ic" data-del="${p.id}" aria-label="ลบ ${esc(p.name)}" style="color:#c62828">×</button></li>`).join('')||'<li style="color:var(--gray500)">ยังไม่มีพยาบาล — เพิ่มทางขวา</li>';
+  ['M','A','N'].forEach(s=>{$('n'+s).value=S.need[s];$('r'+s).value=S.needRN[s]});
+  $('mc').value=S.maxC;$('nd').checked=!!S.noNM;$('rate').value=S.rate||0;
+  $('swap').classList.toggle('on',swapMode);
+  $('hint').textContent=swapMode?(swapA?'แตะอีกช่องเพื่อสลับ':'โหมดสลับ: แตะช่องแรก'):'แตะช่องเพื่อจัดเวร · แตะวันที่เพื่อตั้งวันหยุดนักขัตฯ';
+  ls.set(KEY,S);push();
+}
+
+/* ---------- Google Sheets ---------- */
+function viewRows(){const m=MO(),D=days(),n=Array.from({length:D},(_,i)=>i+1);
+  const isIc=(p,d)=>{const icd=m.ic[d]||{};return Object.keys(icd).some(s=>icd[s]===p.id&&has(m.g[p.id][d],s))};
+  const rows=[['พยาบาล','ตำแหน่ง',...n.map(d=>d+' '+(m.hol.includes(d)?'หยุด':DW[wd(d)]))],
+    ...S.staff.map(p=>[p.name,p.pos,...n.map(d=>{const v=m.g[p.id][d];return v?SH[v]+(isIc(p,d)?'★':''):''})])];
+  ['M','A','N'].forEach(s=>rows.push(['รวม'+SN[s],'',...n.map(d=>S.staff.filter(p=>has(m.g[p.id][d],s)).length)]));
+  return{name:MS[S.m]+' '+(S.y+543),rows}}
+function push(){if(!SY.url||!loaded)return;clearTimeout(pushT);syncState('','รอบันทึก…');pushT=setTimeout(async()=>{
+  syncState('','กำลังบันทึก…');
+  try{const r=await fetch(SY.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body:JSON.stringify({token:SY.token||'',config:{v:2,staff:S.staff,need:S.need,needRN:S.needRN,maxC:S.maxC,noNM:S.noNM,rate:S.rate},months:S.months,view:viewRows()})});
+    const j=await r.json();if(!j.ok)throw Error(j.error||'');
+    syncState('on','บันทึกแล้ว '+new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'}))}
+  catch(e){syncState('err','บันทึกไม่ได้');toast('บันทึกลงชีทไม่ได้ '+(e.message||'')+' (ข้อมูลยังอยู่ในเครื่อง)',1)}},1200)}
+async function pull(cfg){
+  if(!SY.url){loaded=true;syncState('','ในเครื่อง');return true}
+  syncState('','กำลังโหลด…');
+  try{const r=await fetch(SY.url+(SY.url.includes('?')?'&':'?')+'token='+encodeURIComponent(SY.token||''));
+    const j=await r.json();if(!j.ok)throw Error(j.error||'');
+    if(j.config&&Array.isArray(j.config.staff)){Object.assign(S,j.config);S.months=j.months||{};if(j.grids)S.grids=j.grids;migrate();undoStack=[];$('undo').disabled=true}
+    loaded=true;syncState('on','เชื่อม Sheets แล้ว');render();return true}
+  catch(e){syncState('err','เชื่อมไม่ได้');if(!cfg)toast('โหลดจากชีทไม่ได้ — เช็กลิงก์ในหน้าตั้งค่า',1);return e.message||'เช็กลิงก์หรืออินเทอร์เน็ต'}}
+async function connect(url,tok,msgEl){
+  SY={url:url.trim(),token:tok};ls.set(KEY+'-sync',SY);loaded=false;
+  msgEl.className='msg ok';msgEl.textContent='กำลังเชื่อมต่อ…';
+  const r=await pull(true);
+  if(r===true){msgEl.className='msg ok';msgEl.textContent=SY.url?'✓ เชื่อมต่อแล้ว ข้อมูลจะบันทึกลงชีทอัตโนมัติ':'ยกเลิกการเชื่อม — เก็บในเครื่องนี้';push();return true}
+  msgEl.className='msg bad';msgEl.textContent='เชื่อมไม่ได้: '+r;return false}
+
+/* ---------- navigation ---------- */
+function showSec(s){document.querySelectorAll('.sec').forEach(e=>e.classList.toggle('active',e.id==='sec-'+s));
+  document.querySelectorAll('[data-s]').forEach(e=>e.classList.toggle('active',e.dataset.s===s));closeSb();scrollTo(0,0)}
+const closeSb=()=>{$('sidebar').classList.remove('open');$('sbOv').classList.remove('open')};
+document.querySelectorAll('[data-s]').forEach(b=>b.addEventListener('click',()=>showSec(b.dataset.s)));
+$('burger').onclick=()=>{$('sidebar').classList.add('open');$('sbOv').classList.add('open')};
+$('sbOv').onclick=closeSb;
+
+/* ---------- modal ---------- */
+function openModal(title,html){$('mTitle').textContent=title;$('mBody').innerHTML=html;$('ov').classList.add('open')}
+const closeModal=()=>{$('ov').classList.remove('open');cur=null};
+$('mClose').onclick=closeModal;
+$('ov').addEventListener('click',e=>{if(e.target.id==='ov')closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closeSb()}});
+function cellModal(id,d){
+  const m=MO(),p=byId(id),v=m.g[id][d]||'',r=m.req[id][d]||'',icd=m.ic[d]||{};
+  cur={id,d};
+  let h='<div class="ml">เวร</div><div class="opts">'+['','M','A','N','MA','AN','L'].map(k=>`<button class="${k}${k===v?' cur':''}" data-v="${k}"><b>${k?SH[k]:'–'}</b>${k?(k.length>1?'ควบ':SN[k]):'ว่าง'}</button>`).join('')+'</div>';
+  if(PARTS[v]&&PARTS[v].length){
+    h+='<div class="ml">หัวหน้าเวร (In-charge)</div><div class="opts o3">'+PARTS[v].map(s=>{const on=icd[s]===id,o=icd[s]&&icd[s]!==id&&has((m.g[icd[s]]||{})[d],s)?byId(icd[s]):null;
+      return `<button class="${on?'on':''}" data-ic="${s}"><b>★ ${SN[s]}</b>${on?'เป็นอยู่ · แตะเพื่อยกเลิก':o?'แทน '+esc(o.name):'ตั้งเป็นหัวหน้า'}</button>`}).join('')+'</div>';
+    if(!p.lead)h+='<p class="mnote">คนนี้ยังไม่ได้ตั้งเป็น "หัวหน้าเวรได้" ในหน้ารายชื่อ</p>';
+  }
+  h+='<div class="ml">คำขอล่วงหน้า</div><div class="opts o5">'+['','O','M','A','N'].map(k=>`<button class="${k&&k!=='O'?k:k?'L':''}${k===r?' cur':''}" data-rq="${k}"><b>${k?(k==='O'?'หยุด':SH[k]):'–'}</b>${k?RQ[k]:'ไม่มี'}</button>`).join('')+'</div>';
+  openModal(`${p.name} (${p.pos}) · ${d} ${MS[S.m]} ${DW[wd(d)]}`,h);
+}
+$('mBody').addEventListener('click',e=>{
+  if(!cur)return;const m=MO(),{id,d}=cur,b=e.target.closest('[data-v],[data-ic],[data-rq]');if(!b)return;snap();
+  if(b.dataset.v!=null){const v=b.dataset.v;if(v)m.g[id][d]=v;else delete m.g[id][d];
+    const icd=m.ic[d]||{};for(const s in icd)if(icd[s]===id&&!has(v,s))delete icd[s]}
+  else if(b.dataset.ic){const s=b.dataset.ic,icd=m.ic[d]=m.ic[d]||{};if(icd[s]===id)delete icd[s];else icd[s]=id}
+  else{const r=b.dataset.rq;if(r)m.req[id][d]=r;else delete m.req[id][d]}
+  render();cellModal(id,d)});
+
+/* ---------- roster actions ---------- */
+$('grid').addEventListener('click',e=>{
+  const hd=e.target.closest('[data-hd]');
+  if(hd){const m=MO(),d=+hd.dataset.hd;snap();m.hol=m.hol.includes(d)?m.hol.filter(x=>x!==d):[...m.hol,d];render();return toast(m.hol.includes(d)?`ตั้ง ${d} ${MS[S.m]} เป็นวันหยุดนักขัตฯ`:'ยกเลิกวันหยุด')}
+  const b=e.target.closest('.cell');if(!b)return;const id=b.dataset.id,d=+b.dataset.d,m=MO();
+  if(!swapMode)return cellModal(id,d);
+  if(!swapA){swapA={id,d};return render()}
+  snap();const g=m.g,a=g[swapA.id][swapA.d],c=g[id][d];
+  if(a)g[id][d]=a;else delete g[id][d];if(c)g[swapA.id][swapA.d]=c;else delete g[swapA.id][swapA.d];
+  for(const dd of new Set([d,swapA.d])){const icd=m.ic[dd]||{};for(const s in icd)if(!has(g[icd[s]]?.[dd],s))delete icd[s]}
+  swapA=null;toast('สลับเวรแล้ว');render()});
+$('auto').onclick=()=>{if(!S.staff.length)return toast('เพิ่มพยาบาลก่อน',1);snap();generate();render();
+  const n=check(MO(),days()).probs.length;toast(n?`จัดแล้ว แต่ยังมี ${n} จุดที่ต้องแก้`:'จัดเวรครบทุกกะแล้ว',n>0)};
+$('swap').onclick=()=>{swapMode=!swapMode;swapA=null;render()};
+$('undo').onclick=()=>{const v=undoStack.pop();if(v==null)return;S.months[mk()]=JSON.parse(v);$('undo').disabled=!undoStack.length;render();toast('ย้อนกลับแล้ว')};
+const goM=k=>{S.m+=k;if(S.m<0){S.m=11;S.y--}if(S.m>11){S.m=0;S.y++}undoStack=[];$('undo').disabled=true;swapA=null;render()};
+$('prev').onclick=()=>goM(-1);$('next').onclick=()=>goM(1);
+$('copy').onclick=async()=>{
+  const m=MO(),D=days();let t=`📅 ตารางเวรพยาบาล ICU ${MON[S.m]} ${S.y+543}\n★ = หัวหน้าเวร`;
+  for(let d=1;d<=D;d++){const icd=m.ic[d]||{};
+    const parts=['M','A','N'].map(s=>`${SN[s]}: ${S.staff.filter(p=>has(m.g[p.id][d],s)).map(p=>(icd[s]===p.id?'★':'')+p.name+(PARTS[m.g[p.id][d]].length>1?'(ควบ)':'')).join(', ')||'-'}`);
+    const lv=S.staff.filter(p=>m.g[p.id][d]==='L').map(p=>p.name);
+    t+=`\n\n${d} ${MS[S.m]} (${DW[wd(d)]})${m.hol.includes(d)?' วันหยุด':''}\n${parts.join('\n')}${lv.length?'\nลา: '+lv.join(', '):''}`}
+  try{await navigator.clipboard.writeText(t);toast('คัดลอกแล้ว วางใน LINE ได้เลย')}
+  catch(e){openModal('คัดลอกข้อความนี้','<textarea id="cpy" readonly></textarea>');$('cpy').value=t;$('cpy').select()}};
+
+/* ---------- staff ---------- */
+$('addf').addEventListener('submit',e=>{e.preventDefault();const n=$('nName').value.trim();if(!n)return $('nName').focus();
+  S.staff.push({id:'p'+Date.now().toString(36),name:n.slice(0,40),pos:$('nPos').value,lead:$('nLead').checked});$('nName').value='';$('nLead').checked=false;render();toast('เพิ่ม '+n+' แล้ว')});
+$('staff').addEventListener('click',e=>{
+  const r=e.target.closest('[data-ren]'),x=e.target.closest('[data-del]');
+  if(r){const p=byId(r.dataset.ren);
+    openModal('แก้ไขข้อมูลพยาบาล',`<form id="edf"><div class="fg"><label for="eN">ชื่อ</label><input id="eN" value="${esc(p.name)}"></div><div class="fg"><label for="eP">ตำแหน่ง</label><select id="eP">${['RN','PN','NA'].map(o=>`<option${o===p.pos?' selected':''}>${o}</option>`).join('')}</select></div><label class="chk"><input type="checkbox" id="eL"${p.lead?' checked':''}> เป็นหัวหน้าเวรได้ (In-charge)</label><button class="btn btn-p" style="width:100%;min-height:44px">บันทึก</button></form>`);
+    $('edf').addEventListener('submit',ev=>{ev.preventDefault();const v=$('eN').value.trim();if(v)p.name=v.slice(0,40);p.pos=$('eP').value;p.lead=$('eL').checked;closeModal();render()})}
+  if(x){const p=byId(x.dataset.del);
+    openModal('ยืนยันการลบ',`<p style="margin-bottom:14px">ลบ <b>${esc(p.name)}</b> ออกจากทีม? เวรของคนนี้จะหายไปด้วย</p><div style="display:flex;gap:8px"><button class="btn btn-o" style="flex:1" id="dNo">ยกเลิก</button><button class="btn btn-d" style="flex:1" id="dYes">ลบ</button></div>`);
+    $('dNo').onclick=closeModal;$('dYes').onclick=()=>{S.staff=S.staff.filter(q=>q.id!==p.id);closeModal();render();toast('ลบ '+p.name+' แล้ว')}}});
+
+/* ---------- settings ---------- */
+const num=(id,f,lo,hi)=>$(id).addEventListener('change',()=>{let v=Math.round(+$(id).value);if(!isFinite(v))v=lo;f(Math.min(hi,Math.max(lo,v)));render()});
+['M','A','N'].forEach(s=>{num('n'+s,v=>S.need[s]=v,0,40);num('r'+s,v=>S.needRN[s]=v,0,40)});
+num('mc',v=>S.maxC=v,1,31);num('rate',v=>S.rate=v,0,10000);
+$('nd').onchange=()=>{S.noNM=$('nd').checked?1:0;render()};
+$('syncf').addEventListener('submit',e=>{e.preventDefault();connect($('sUrl').value,$('sTok').value,$('sMsg'))});
+
+/* ---------- start ---------- */
+function startApp(){$('configPage').style.display='none';$('appPage').style.display='block';
+  $('sUrl').value=SY.url||'';$('sTok').value=SY.token||'';render();pull()}
+$('cfgForm').addEventListener('submit',async e=>{e.preventDefault();if(!$('cUrl').value.trim())return $('cUrl').focus();
+  if(await connect($('cUrl').value,$('cTok').value,$('cMsg')))setTimeout(startApp,500)});
+$('cSkip').onclick=()=>{ls.set(KEY+'-skip',1);startApp()};
+
+if(fresh){const m=MO(),ids=S.staff.map(p=>p.id);
+  if(S.y===2026&&S.m===11)m.hol=[5,10,31];
+  [[1,[5,6],'L'],[4,[12],'L'],[9,[20,21,22],'L'],[2,[10],'O'],[6,[15],'N'],[12,[24,25],'O'],[15,[3],'M']].forEach(([i,ds,v])=>{if(!ids[i])return;
+    ds.forEach(d=>{if(v==='L')m.g[ids[i]][d]='L';else m.req[ids[i]][d]=v})});
+  generate()}
+if(API_URL)$('syncf').style.display='none';
+if(SY.url||ls.get(KEY+'-skip'))startApp();else $('configPage').style.display='flex';
+}
+</script>
+</body>
+</html>
