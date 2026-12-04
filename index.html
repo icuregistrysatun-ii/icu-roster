@@ -303,6 +303,13 @@ textarea.ho{min-height:140px;background:#fff}
 #boot{display:flex;align-items:center;justify-content:center;min-height:100vh;gap:10px;color:var(--g800)}
 .pt td,.pt th{text-align:left!important;white-space:normal!important}.pt tbody tr:nth-child(even) td{background:none}.pt tbody tr{border-bottom:1px solid var(--g100)}
 @media(max-width:767px){.sidebar{z-index:170;top:0;padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:env(safe-area-inset-bottom)}.overlay-sb{z-index:165}}
+
+.authpg{display:none;align-items:center;justify-content:center;min-height:100vh;background:linear-gradient(135deg,#e8f5e9,#c8e6c9,#a5d6a7);padding:16px}
+.login-links{text-align:center;margin-top:10px;font-size:13px;color:var(--g800)}
+.lk{background:none;border:0;color:var(--pri);font-weight:700;text-decoration:underline;cursor:pointer;font-size:13px;min-height:36px;font-family:inherit}
+.lk.blue{color:#1565c0;font-weight:600}
+.okbox{display:none;background:#e8f5e9;color:var(--pri-d);border-radius:8px;padding:9px 12px;font-size:13px;margin-bottom:12px}
+.ubtns{display:flex;gap:6px;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -318,7 +325,41 @@ textarea.ho{min-height:140px;background:#fff}
     <div class="fg"><label for="lUser">ชื่อผู้ใช้</label><input id="lUser" autocomplete="username" autocapitalize="off"></div>
     <div class="fg"><label for="lPass">รหัสผ่าน</label><div class="pw"><input id="lPass" type="password" autocomplete="current-password"><button type="button" id="lShow">แสดง</button></div></div>
     <button class="btn-big" id="lBtn">เข้าสู่ระบบ</button>
-    <div class="login-foot">ยังไม่มีบัญชีหรือลืมรหัสผ่าน? ติดต่อหัวหน้าตึก</div>
+    <div class="login-links"><span>ยังไม่มีบัญชี?</span> <button type="button" class="lk" data-page="reg">สมัครสมาชิก</button></div><div class="login-links"><button type="button" class="lk blue" data-page="cpw">🔑 เปลี่ยนรหัสผ่าน</button></div><div class="login-foot">ลืมรหัสผ่าน? ติดต่อหัวหน้าตึกให้ตั้งรหัสใหม่</div>
+  </form>
+</div>
+
+<!-- REGISTER -->
+<div id="regPage" class="authpg">
+  <form class="config-box" id="regForm">
+    <div class="c-icon"><svg viewBox="0 0 24 24"><path d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></div>
+    <div class="c-title">สมัครสมาชิก</div>
+    <div class="c-sub">ICU Personnel</div>
+    <div class="err-box" id="rErr"></div>
+    <div class="steps" style="line-height:1.6">ℹ️ หลังสมัครแล้วต้องรอ <b>ผู้ดูแลอนุมัติ</b> ก่อนจึงจะเข้าสู่ระบบได้</div>
+    <div class="fg"><label for="rName">ชื่อ-สกุล *</label><input id="rName" placeholder="เช่น พว.สมหญิง ใจดี" autocomplete="name"></div>
+    <div class="fg"><label for="rUser">ชื่อผู้ใช้ *</label><input id="rUser" placeholder="ภาษาอังกฤษ/ตัวเลข เช่น somying" autocapitalize="off" autocomplete="username"></div>
+    <div class="fg"><label for="rPass">รหัสผ่าน *</label><input id="rPass" type="password" placeholder="อย่างน้อย 6 ตัว" autocomplete="new-password"></div>
+    <div class="fg"><label for="rPass2">ยืนยันรหัสผ่าน *</label><input id="rPass2" type="password" placeholder="พิมพ์รหัสผ่านอีกครั้ง" autocomplete="new-password"></div>
+    <div class="fg"><label for="rPos">ตำแหน่ง</label><select id="rPos"><option value="RN">👩‍⚕️ พยาบาลวิชาชีพ (RN)</option><option value="PN">พยาบาลเทคนิค (PN)</option><option value="NA">ผู้ช่วยพยาบาล (NA)</option><option value="อื่นๆ">🏥 อื่นๆ</option></select></div>
+    <button class="btn-big" id="rBtn">📝 ส่งคำขอสมัคร</button>
+    <div class="login-links"><button type="button" class="lk" data-page="login">← กลับหน้าเข้าสู่ระบบ</button></div>
+  </form>
+</div>
+
+<!-- CHANGE PASSWORD -->
+<div id="cpwPage" class="authpg">
+  <form class="config-box" id="cpwForm">
+    <div class="c-icon"><svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg></div>
+    <div class="c-title">เปลี่ยนรหัสผ่าน</div>
+    <div class="c-sub">ICU Personnel</div>
+    <div class="err-box" id="cErr"></div>
+    <div class="fg"><label for="cUser">ชื่อผู้ใช้</label><input id="cUser" autocapitalize="off" autocomplete="username"></div>
+    <div class="fg"><label for="cOld">รหัสผ่านเดิม</label><input id="cOld" type="password" autocomplete="current-password"></div>
+    <div class="fg"><label for="cNew">รหัสผ่านใหม่</label><input id="cNew" type="password" placeholder="อย่างน้อย 6 ตัว" autocomplete="new-password"></div>
+    <div class="fg"><label for="cNew2">ยืนยันรหัสผ่านใหม่</label><input id="cNew2" type="password" autocomplete="new-password"></div>
+    <button class="btn-big" id="cBtn">🔑 เปลี่ยนรหัสผ่าน</button>
+    <div class="login-links"><button type="button" class="lk" data-page="login">← กลับหน้าเข้าสู่ระบบ</button></div>
   </form>
 </div>
 
@@ -342,6 +383,7 @@ textarea.ho{min-height:140px;background:#fff}
     <button class="nav-item" data-s="summary"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 9.2h3V19H5zM10.6 5h2.8v14h-2.8zm5.6 8H19v6h-2.8z"/></svg>สรุปเวร / OT</button>
     <div class="nav-sec ad-only">ผู้ดูแล</div>
     <button class="nav-item ad-only" data-s="staff"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>รายชื่อพยาบาล</button>
+    <button class="nav-item ad-only" data-s="users"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 6c1.4 0 2.8 1.1 2.8 2.5V11c.6 0 1.2.6 1.2 1.3v3.5c0 .6-.6 1.2-1.3 1.2H9.2c-.6 0-1.2-.6-1.2-1.3v-3.5c0-.6.6-1.2 1.2-1.2V9.5C9.2 8.1 10.6 7 12 7zm0 1.2c-.8 0-1.5.5-1.5 1.3V11h3V9.5c0-.8-.7-1.3-1.5-1.3z"/></svg>บัญชีผู้ใช้<span class="cnt" id="usrCnt" hidden></span></button>
     <button class="nav-item ad-only" data-s="settings"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z"/></svg>ตั้งค่า</button>
     <div class="sb-user"><span class="av" id="sbAv">?</span><span class="nmx"><span id="sbName"></span><small id="sbRole"></small></span><button class="btn btn-o btn-sm btn-ic" id="chpw" title="เปลี่ยนรหัสผ่าน" aria-label="เปลี่ยนรหัสผ่าน">🔑</button><button class="btn btn-o btn-sm" id="logout">ออก</button></div>
   </nav>
@@ -443,12 +485,32 @@ textarea.ho{min-height:140px;background:#fff}
         <form class="card" id="addf">
           <div class="ct">เพิ่มพยาบาล</div>
           <div class="fg"><label for="nName">ชื่อที่แสดงในตาราง</label><input id="nName" autocomplete="off" placeholder="เช่น อรุณี"></div>
-          <div class="fg"><label for="nUser">ชื่อผู้ใช้ (ใช้ล็อกอิน)</label><input id="nUser" autocomplete="off" autocapitalize="off" placeholder="ภาษาอังกฤษ เช่น arunee"></div>
-          <div class="fg"><label for="nPw">รหัสผ่านเริ่มต้น</label><input id="nPw" autocomplete="new-password" placeholder="อย่างน้อย 6 ตัว"></div>
+          <div class="fg"><label for="nUser">ชื่อผู้ใช้ที่ผูก (ไม่บังคับ)</label><input id="nUser" list="userList" autocomplete="off" autocapitalize="off" placeholder="เลือกจากบัญชีที่อนุมัติแล้ว"><datalist id="userList"></datalist></div>
           <div class="fg"><label for="nPos">ตำแหน่ง</label><select id="nPos"><option>RN</option><option>PN</option><option>NA</option></select></div>
           <label class="chk"><input type="checkbox" id="nLead"> เป็นหัวหน้าเวรได้ (In-charge)</label>
           <button class="btn btn-p" style="width:100%;min-height:44px">＋ เพิ่ม</button>
-          <p class="note" style="padding:10px 0 0">บอกชื่อผู้ใช้และรหัสเริ่มต้นให้พยาบาลแต่ละคน แล้วให้เปลี่ยนรหัสเองที่ปุ่ม 🔑 หลังล็อกอิน</p>
+          <p class="note" style="padding:10px 0 0">พยาบาลสมัครบัญชีเองที่หน้าเข้าสู่ระบบ → อนุมัติในหน้า "บัญชีผู้ใช้" แล้วระบบจะเพิ่มชื่อในตารางเวรให้อัตโนมัติ</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- USERS (admin) -->
+    <section class="sec" id="sec-users">
+      <div class="grid2">
+        <div>
+          <div class="card"><div class="ct">รออนุมัติ (<span id="uPendN">0</span>)</div><ul class="rq" id="uPend"></ul></div>
+          <div class="card"><div class="ct">บัญชีทั้งหมด (<span id="uAllN">0</span>)</div><ul class="rq" id="uAll"></ul>
+            <p class="note" style="padding:8px 0 0">แก้ในแท็บ "ผู้ใช้" ของ Google Sheet ได้ด้วย (คอลัมน์ บทบาท / สถานะ)</p></div>
+        </div>
+        <form class="card" id="uNew">
+          <div class="ct">สร้างบัญชีให้</div>
+          <div class="fg"><label for="unName">ชื่อ-สกุล</label><input id="unName"></div>
+          <div class="fg"><label for="unUser">ชื่อผู้ใช้</label><input id="unUser" autocapitalize="off" autocomplete="off"></div>
+          <div class="fg"><label for="unPw">รหัสผ่านเริ่มต้น</label><input id="unPw" autocomplete="new-password" placeholder="อย่างน้อย 6 ตัว"></div>
+          <div class="fg"><label for="unPos">ตำแหน่ง</label><select id="unPos"><option>RN</option><option>PN</option><option>NA</option><option>อื่นๆ</option></select></div>
+          <label class="chk"><input type="checkbox" id="unRoster" checked> เพิ่มในรายชื่อตารางเวรด้วย</label>
+          <label class="chk"><input type="checkbox" id="unAdmin"> เป็นผู้ดูแล (จัดเวร/อนุมัติได้)</label>
+          <button class="btn btn-p" style="width:100%;min-height:44px">＋ สร้างบัญชี</button>
         </form>
       </div>
     </section>
@@ -472,8 +534,7 @@ textarea.ho{min-height:140px;background:#fff}
         <div class="card">
           <div class="ct">หอผู้ป่วยและสิทธิ์</div>
           <div class="fg"><label for="beds">เตียง (ใช้เมื่อโหลดผู้ป่วยจาก Registry ไม่ได้)</label><input id="beds" placeholder="เช่น 1-12 หรือ 1,2,3,4A"></div>
-          <div class="fg"><label for="admins">ผู้ดูแลตารางเวร (ชื่อผู้ใช้ คั่นด้วย ,)</label><input id="admins" autocapitalize="off" placeholder="เช่น headnurse, supervisor"></div>
-          <p class="note" style="padding:0">ผู้ใช้ admin เป็นผู้ดูแลเสมอ · คนในรายชื่อนี้มีสิทธิ์จัดเวรเหมือน admin (มีผลเมื่อล็อกอินครั้งถัดไป)</p>
+          <p class="note" style="padding:0">ตั้งผู้ดูแลเพิ่มได้ที่หน้า "บัญชีผู้ใช้"</p>
         </div>
       </div>
     </section>
@@ -559,12 +620,26 @@ async function api(action,body={}){
   return j.data}
 
 /* ---------- login ---------- */
-function toLogin(msg){SESS=null;U=null;ls.del(LSK+'-sess');$('appPage').style.display='none';$('boot').style.display='none';$('loginPage').style.display='flex';
-  const e=$('lErr');if(msg){e.textContent=msg;e.style.display='block'}else e.style.display='none'}
+function showAuth(pg){['loginPage','regPage','cpwPage'].forEach(id=>$(id).style.display=id===pg?'flex':'none');scrollTo(0,0)}
+function toLogin(msg,ok){SESS=null;U=null;ls.del(LSK+'-sess');$('appPage').style.display='none';$('boot').style.display='none';showAuth('loginPage');
+  const e=$('lErr');if(msg){e.textContent=msg;e.style.display='block';e.style.background=ok?'#e8f5e9':'';e.style.color=ok?'var(--pri-d)':''}else e.style.display='none'}
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{const p=b.dataset.page;if(p==='login')return toLogin();showAuth(p==='reg'?'regPage':'cpwPage');['rErr','cErr'].forEach(id=>$(id).style.display='none')});
+const authErr=(id,m)=>{$(id).textContent=m;$(id).style.display='block'};
+$('regForm').addEventListener('submit',async e=>{e.preventDefault();const n=$('rName').value.trim(),u=$('rUser').value.trim().toLowerCase(),p=$('rPass').value;
+  if(!n||!u||!p)return authErr('rErr','กรุณากรอกข้อมูลให้ครบ');if(!/^[a-z0-9._-]{3,30}$/.test(u))return authErr('rErr','ชื่อผู้ใช้ใช้ a-z 0-9 . _ - ยาว 3–30 ตัว');
+  if(p.length<6)return authErr('rErr','รหัสผ่านต้องยาวอย่างน้อย 6 ตัว');if(p!==$('rPass2').value)return authErr('rErr','รหัสผ่านทั้งสองช่องไม่ตรงกัน');
+  const b=$('rBtn');b.disabled=true;
+  try{await api('register',{fullname:n,username:u,password:p,pos:$('rPos').value});['rName','rUser','rPass','rPass2'].forEach(id=>$(id).value='');$('lUser').value=u;toLogin('✓ ส่งคำขอสมัครแล้ว — รอผู้ดูแลอนุมัติ แล้วเข้าสู่ระบบด้วยชื่อผู้ใช้ '+u,1)}
+  catch(err){authErr('rErr',errMsg(err))}b.disabled=false});
+$('cpwForm').addEventListener('submit',async e=>{e.preventDefault();const u=$('cUser').value.trim(),o=$('cOld').value,n=$('cNew').value;
+  if(!u||!o||!n)return authErr('cErr','กรุณากรอกข้อมูลให้ครบ');if(n.length<6)return authErr('cErr','รหัสผ่านใหม่ต้องยาวอย่างน้อย 6 ตัว');if(n!==$('cNew2').value)return authErr('cErr','รหัสผ่านใหม่ไม่ตรงกัน');
+  const b=$('cBtn');b.disabled=true;
+  try{await api('changePw',{username:u,old:o,password:n});['cOld','cNew','cNew2'].forEach(id=>$(id).value='');$('lUser').value=u.toLowerCase();toLogin('✓ เปลี่ยนรหัสผ่านแล้ว เข้าสู่ระบบด้วยรหัสใหม่ได้เลย',1)}
+  catch(err){authErr('cErr',errMsg(err))}b.disabled=false});
 $('lShow').onclick=()=>{const i=$('lPass');i.type=i.type==='password'?'text':'password';$('lShow').textContent=i.type==='password'?'แสดง':'ซ่อน'};
 $('loginForm').addEventListener('submit',async e=>{e.preventDefault();const u=$('lUser').value.trim(),p=$('lPass').value;
   if(!u||!p){$('lErr').textContent='กรุณากรอกชื่อผู้ใช้และรหัสผ่าน';$('lErr').style.display='block';return}
-  const b=$('lBtn');b.disabled=true;b.textContent='กำลังเข้าสู่ระบบ…';$('lErr').style.display='none';
+  const b=$('lBtn');b.disabled=true;b.textContent='กำลังเข้าสู่ระบบ…';$('lErr').style.display='none';$('lErr').style.background='';$('lErr').style.color='';
   try{const r=await api('login',{username:u,password:p});if(!r||!r.sid)throw Error('Apps Script ยังรันโค้ดเวอร์ชันเก่า — ไปที่ Deploy → Manage deployments → ✎ → Version: New → Deploy');SESS={sid:r.sid,exp:r.exp,user:r.user};ls.set(LSK+'-sess',SESS);$('lPass').value='';await start()}
   catch(err){$('lErr').textContent=errMsg(err);$('lErr').style.display='block'}
   b.disabled=false;b.textContent='เข้าสู่ระบบ'});
@@ -572,13 +647,13 @@ $('chpw').onclick=()=>{closeSb();if(U.username.toLowerCase()==='admin')return to
   openModal('เปลี่ยนรหัสผ่าน',`<form id="cpf"><div class="fg"><label for="cpO">รหัสผ่านเดิม</label><input id="cpO" type="password" autocomplete="current-password"></div><div class="fg"><label for="cpN">รหัสผ่านใหม่ (อย่างน้อย 6 ตัว)</label><input id="cpN" type="password" autocomplete="new-password"></div><div class="fg"><label for="cpC">ยืนยันรหัสผ่านใหม่</label><input id="cpC" type="password" autocomplete="new-password"></div><button class="btn btn-p" style="width:100%;min-height:44px">บันทึกรหัสใหม่</button></form>`);
   $('cpf').addEventListener('submit',async e=>{e.preventDefault();if($('cpN').value.length<6)return toast('รหัสผ่านใหม่ต้องยาวอย่างน้อย 6 ตัว',1);if($('cpN').value!==$('cpC').value)return toast('รหัสผ่านใหม่ไม่ตรงกัน',1);
     try{await api('changePassword',{old:$('cpO').value,password:$('cpN').value});closeModal();toast('เปลี่ยนรหัสผ่านแล้ว ✓')}catch(err){toast(errMsg(err),1)}})};
-$('logout').onclick=async()=>{if(dirty.size||cfgDirty)await flush();try{await api('logout')}catch(e){}toLogin('ออกจากระบบแล้ว')};
+$('logout').onclick=async()=>{if(dirty.size||cfgDirty)await flush();try{await api('logout')}catch(e){}USERS=null;toLogin('ออกจากระบบแล้ว',1)};
 
 async function start(){
   U=SESS.user;$('loginPage').style.display='none';$('boot').style.display='flex';
   try{await load()}catch(e){if(SESS)toLogin(errMsg(e));return}
   $('boot').style.display='none';$('appPage').style.display='block';
-  applyRole();showSec(VIEW.sec&&allowed(VIEW.sec)?VIEW.sec:'today');
+  USERS=null;applyRole();showSec(VIEW.sec&&allowed(VIEW.sec)?VIEW.sec:'today');
 }
 async function load(){D=await api('load');D.months=D.months||{};D.requests=D.requests||[];D.days=D.days||{};C();syncState('on','ออนไลน์')}
 async function reload(quiet){if(dirty.size||cfgDirty)return;try{await load();renderAll();if(!quiet)toast('โหลดข้อมูลล่าสุดแล้ว')}catch(e){if(!quiet)toast(errMsg(e),1)}}
@@ -587,7 +662,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&U)reload(
 setInterval(()=>{if(U&&!document.hidden&&['today','ic','req'].includes(curSec)&&!Object.values(drafts).some(x=>x.dirty))reload(true)},120000);
 
 /* ---------- role / nav ---------- */
-function allowed(s){if(s==='ic')return canIC();if(s==='staff'||s==='settings')return isAdmin();return true}
+function allowed(s){if(s==='ic')return canIC();if(s==='staff'||s==='settings'||s==='users')return isAdmin();return true}
 function applyRole(){
   document.querySelectorAll('.ad-only').forEach(e=>e.style.display=isAdmin()?'':'none');
   document.querySelectorAll('.ic-only').forEach(e=>e.style.display=canIC()?'':'none');
@@ -616,7 +691,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closeS
 function renderAll(){if(!D)return;
   const pend=D.requests.filter(q=>q.status==='pending').length,show=isAdmin()&&pend>0;
   [$('reqCnt'),$('reqCnt2')].forEach(e=>{if(e){e.hidden=!show;e.textContent=pend}});
-  ({today:renderToday,roster:renderRoster,ic:renderIC,req:renderReq,summary:renderSummary,staff:renderStaff,settings:renderSettings}[curSec]||renderToday)()}
+  const pu=D.pendingUsers||0;$('usrCnt').hidden=!(isAdmin()&&pu);$('usrCnt').textContent=pu;
+  ({today:renderToday,roster:renderRoster,ic:renderIC,req:renderReq,summary:renderSummary,staff:renderStaff,settings:renderSettings,users:renderUsers}[curSec]||renderToday)()}
 
 /* ======================= TODAY ======================= */
 function renderToday(){
@@ -943,45 +1019,71 @@ function renderSummary(){
 $('sPrev').onclick=()=>{SMo--;if(SMo<0){SMo=11;SY--}renderSummary()};$('sNext').onclick=()=>{SMo++;if(SMo>11){SMo=0;SY++}renderSummary()};
 
 /* ======================= STAFF (admin) ======================= */
-function renderStaff(){const s=C().staff;
-  $('nStaff').textContent=`${s.length} คน · หัวหน้าเวรได้ ${s.filter(p=>p.lead).length} · มีรหัสผ่านแล้ว ${s.filter(p=>p.user&&(D.hasPw||[]).includes(p.user.toLowerCase())).length}`;
-  $('staff').innerHTML=s.map(p=>`<li><span class="av ${p.pos!=='RN'?'pn':''}">${esc([...p.name][0]||'?')}</span><span class="nmx">${esc(p.name)}<small>${esc(p.pos)} · ${p.user?'👤 '+esc(p.user)+((D.hasPw||[]).includes(p.user.toLowerCase())?' · 🔑':' · <span style="color:#c62828">ยังไม่ตั้งรหัส</span>'):'<span style="color:#c62828">ยังไม่มีชื่อผู้ใช้</span>'}${p.lead?'<span class="tag">★ หัวหน้าเวร</span>':''}</small></span><button class="btn btn-o btn-ic" data-ren="${p.id}" aria-label="แก้ไข ${esc(p.name)}">✎</button><button class="btn btn-o btn-ic" data-del="${p.id}" aria-label="ลบ ${esc(p.name)}" style="color:#c62828">×</button></li>`).join('')||'<li style="color:var(--gray500)">ยังไม่มีพยาบาล — เพิ่มทางขวา</li>'}
-async function setPw(u,pw){const r=await api('setPassword',{user:u,password:pw});D.hasPw=r.hasPw}
-$('addf').addEventListener('submit',async e=>{e.preventDefault();const n=$('nName').value.trim();if(!n)return $('nName').focus();
-  const u=$('nUser').value.trim().toLowerCase(),pw=$('nPw').value;
-  if(u&&!/^[a-z0-9._-]{3,30}$/.test(u))return toast('ชื่อผู้ใช้ใช้ a-z 0-9 . _ - ยาว 3–30 ตัว',1);
-  if(u==='admin')return toast('ชื่อ admin สงวนไว้สำหรับผู้ดูแล',1);
-  if(u&&C().staff.some(p=>(p.user||'').toLowerCase()===u))return toast('ชื่อผู้ใช้นี้ซ้ำกับคนอื่น',1);
-  if(pw&&pw.length<6)return toast('รหัสผ่านต้องยาวอย่างน้อย 6 ตัว',1);
-  if(pw&&!u)return toast('ใส่ชื่อผู้ใช้ก่อนตั้งรหัสผ่าน',1);
-  if(u&&pw){try{await setPw(u,pw)}catch(err){return toast(errMsg(err),1)}}
+function renderStaff(){const s=C().staff;if(!USERS)loadUsers();$('userList').innerHTML=(USERS||[]).filter(u=>u.status==='ใช้งาน'&&!s.some(p=>(p.user||'')===u.user)).map(u=>`<option value="${esc(u.user)}">${esc(u.fullname)}</option>`).join('');
+  $('nStaff').textContent=`${s.length} คน · หัวหน้าเวรได้ ${s.filter(p=>p.lead).length} · ผูกบัญชีแล้ว ${s.filter(p=>p.user).length}`;
+  $('staff').innerHTML=s.map(p=>`<li><span class="av ${p.pos!=='RN'?'pn':''}">${esc([...p.name][0]||'?')}</span><span class="nmx">${esc(p.name)}<small>${esc(p.pos)} · ${p.user?'👤 '+esc(p.user)+(USERS&&!USERS.some(u=>u.user===p.user.toLowerCase()&&u.status==='ใช้งาน')?' <span style="color:#c62828">(ไม่มีบัญชีที่ใช้งาน)</span>':''):'<span style="color:#9ca3af">ยังไม่ผูกบัญชี</span>'}${p.lead?'<span class="tag">★ หัวหน้าเวร</span>':''}</small></span><button class="btn btn-o btn-ic" data-ren="${p.id}" aria-label="แก้ไข ${esc(p.name)}">✎</button><button class="btn btn-o btn-ic" data-del="${p.id}" aria-label="ลบ ${esc(p.name)}" style="color:#c62828">×</button></li>`).join('')||'<li style="color:var(--gray500)">ยังไม่มีพยาบาล — เพิ่มทางขวา</li>'}
+$('addf').addEventListener('submit',e=>{e.preventDefault();const n=$('nName').value.trim();if(!n)return $('nName').focus();
+  const u=$('nUser').value.trim().toLowerCase();
+  if(u&&C().staff.some(p=>(p.user||'').toLowerCase()===u))return toast('ชื่อผู้ใช้นี้ผูกกับคนอื่นแล้ว',1);
   C().staff.push({id:'p'+Date.now().toString(36),name:n.slice(0,40),user:u,pos:$('nPos').value,lead:$('nLead').checked});
-  $('nName').value='';$('nUser').value='';$('nPw').value='';$('nLead').checked=false;queueCfg();renderStaff();toast('เพิ่ม '+n+' แล้ว'+(u&&pw?' · ล็อกอินด้วย '+u:''))});
+  $('nName').value='';$('nUser').value='';$('nLead').checked=false;queueCfg();renderStaff();toast('เพิ่ม '+n+' แล้ว')});
 $('staff').addEventListener('click',e=>{
   const r=e.target.closest('[data-ren]'),x=e.target.closest('[data-del]');
   if(r){const p=byId(r.dataset.ren);
-    openModal('แก้ไขข้อมูลพยาบาล',`<form id="edf"><div class="fg"><label for="eN">ชื่อที่แสดง</label><input id="eN" value="${esc(p.name)}"></div><div class="fg"><label for="eU">ชื่อผู้ใช้ (ใช้ล็อกอิน)</label><input id="eU" value="${esc(p.user||'')}" autocapitalize="off"></div><div class="fg"><label for="eW">ตั้งรหัสผ่านใหม่ / รีเซ็ตรหัส</label><input id="eW" autocomplete="new-password" placeholder="เว้นว่างถ้าไม่เปลี่ยน"></div><div class="fg"><label for="eP">ตำแหน่ง</label><select id="eP">${['RN','PN','NA'].map(o=>`<option${o===p.pos?' selected':''}>${o}</option>`).join('')}</select></div><label class="chk"><input type="checkbox" id="eL"${p.lead?' checked':''}> เป็นหัวหน้าเวรได้ (In-charge)</label><button class="btn btn-p" style="width:100%;min-height:44px">บันทึก</button></form>`);
-    $('edf').addEventListener('submit',async ev=>{ev.preventDefault();const v=$('eN').value.trim(),u=$('eU').value.trim().toLowerCase(),pw=$('eW').value,old=(p.user||'').toLowerCase();
-      if(u&&!/^[a-z0-9._-]{3,30}$/.test(u))return toast('ชื่อผู้ใช้ใช้ a-z 0-9 . _ - ยาว 3–30 ตัว',1);
-      if(u==='admin')return toast('ชื่อ admin สงวนไว้สำหรับผู้ดูแล',1);
-      if(u&&C().staff.some(q=>q!==p&&(q.user||'').toLowerCase()===u))return toast('ชื่อผู้ใช้นี้ซ้ำกับคนอื่น',1);
-      if(pw&&pw.length<6)return toast('รหัสผ่านต้องยาวอย่างน้อย 6 ตัว',1);
-      try{if(u&&pw)await setPw(u,pw);if(old&&old!==u&&(D.hasPw||[]).includes(old))await setPw(old,'')}catch(err){return toast(errMsg(err),1)}
-      if(v)p.name=v.slice(0,40);p.user=u;p.pos=$('eP').value;p.lead=$('eL').checked;closeModal();queueCfg();renderStaff();
-      toast(pw?'บันทึกและตั้งรหัสใหม่แล้ว':old!==u&&u?'เปลี่ยนชื่อผู้ใช้แล้ว — ตั้งรหัสผ่านให้ด้วย':'บันทึกแล้ว')})}
+    openModal('แก้ไขข้อมูลพยาบาล',`<form id="edf"><div class="fg"><label for="eN">ชื่อที่แสดง</label><input id="eN" value="${esc(p.name)}"></div><div class="fg"><label for="eU">ชื่อผู้ใช้ที่ผูก</label><input id="eU" list="userList" value="${esc(p.user||'')}" autocapitalize="off"></div><div class="fg"><label for="eP">ตำแหน่ง</label><select id="eP">${['RN','PN','NA'].map(o=>`<option${o===p.pos?' selected':''}>${o}</option>`).join('')}</select></div><label class="chk"><input type="checkbox" id="eL"${p.lead?' checked':''}> เป็นหัวหน้าเวรได้ (In-charge)</label><button class="btn btn-p" style="width:100%;min-height:44px">บันทึก</button></form>`);
+    $('edf').addEventListener('submit',ev=>{ev.preventDefault();const v=$('eN').value.trim(),u=$('eU').value.trim().toLowerCase();
+      if(u&&C().staff.some(q=>q!==p&&(q.user||'').toLowerCase()===u))return toast('ชื่อผู้ใช้นี้ผูกกับคนอื่นแล้ว',1);
+      if(v)p.name=v.slice(0,40);p.user=u;p.pos=$('eP').value;p.lead=$('eL').checked;closeModal();queueCfg();renderStaff();toast('บันทึกแล้ว')})}
   if(x){const p=byId(x.dataset.del);
     openModal('ยืนยันการลบ',`<p style="margin-bottom:14px">ลบ <b>${esc(p.name)}</b> ออกจากทีม? เวรของคนนี้จะไม่แสดงในตารางอีก</p><div style="display:flex;gap:8px"><button class="btn btn-o" style="flex:1" id="dNo">ยกเลิก</button><button class="btn btn-d" style="flex:1" id="dYes">ลบ</button></div>`);
-    $('dNo').onclick=closeModal;$('dYes').onclick=()=>{if(p.user&&(D.hasPw||[]).includes(p.user.toLowerCase()))setPw(p.user.toLowerCase(),'').catch(()=>{});C().staff=C().staff.filter(q=>q.id!==p.id);closeModal();queueCfg();renderStaff();toast('ลบ '+p.name+' แล้ว')}}});
+    $('dNo').onclick=closeModal;$('dYes').onclick=()=>{C().staff=C().staff.filter(q=>q.id!==p.id);closeModal();queueCfg();renderStaff();toast('ลบ '+p.name+' แล้ว')}}});
+
+/* ======================= USERS (admin) ======================= */
+let USERS=null;
+async function loadUsers(){try{USERS=await api('users');D.pendingUsers=USERS.filter(u=>u.status==='รออนุมัติ').length;if(curSec==='users'||curSec==='staff')renderAll()}catch(e){toast(errMsg(e),1)}}
+function renderUsers(){
+  if(!USERS){$('uPend').innerHTML='<li class="empty"><span class="spin"></span> กำลังโหลด…</li>';return loadUsers()}
+  const pend=USERS.filter(u=>u.status==='รออนุมัติ'),rest=USERS.filter(u=>u.status!=='รออนุมัติ');
+  $('uPendN').textContent=pend.length;$('uAllN').textContent=rest.length;
+  $('uPend').innerHTML=pend.map(u=>`<li><span class="nmx"><b>${esc(u.fullname)}</b><small>👤 ${esc(u.user)} · ${esc(u.pos)} · สมัคร ${esc(u.created)}</small></span><span class="ubtns"><button class="btn btn-p btn-sm" data-uop="approve" data-u="${esc(u.user)}">อนุมัติ</button><button class="btn btn-o btn-sm" data-uop="reject" data-u="${esc(u.user)}">ไม่อนุมัติ</button></span></li>`).join('')||'<li class="empty">ไม่มีคำขอสมัคร</li>';
+  $('uAll').innerHTML=rest.map(u=>{const inR=C().staff.some(p=>(p.user||'')===u.user);
+    return `<li><span class="nmx"><b>${esc(u.fullname)}</b> ${u.role==='admin'?'<span class="role ad">ผู้ดูแล</span>':''}<small>👤 ${esc(u.user)} · ${esc(u.pos)}${inR?' · อยู่ในตารางเวร':' · <span style="color:#c62828">ยังไม่อยู่ในตารางเวร</span>'}</small></span><span class="rst ${u.status==='ใช้งาน'?'approved':'rejected'}">${esc(u.status)}</span><span class="ubtns"><button class="btn btn-o btn-sm" data-umenu="${esc(u.user)}">จัดการ</button></span></li>`}).join('')||'<li class="empty">ยังไม่มีบัญชี</li>'}
+async function uop(op,user,extra){try{const r=await api('userAdmin',{op,username:user,...(extra||{})});USERS=r.users;D.pendingUsers=USERS.filter(u=>u.status==='รออนุมัติ').length;return true}catch(e){toast(errMsg(e),1);return false}}
+function addToRoster(u){if(!u||C().staff.some(p=>(p.user||'')===u.user))return;C().staff.push({id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),name:u.fullname.replace(/^(พว\.|นส\.|นาง|นาย|น\.ส\.)\s*/,'').split(/\s+/)[0].slice(0,40)||u.user,user:u.user,pos:['RN','PN','NA'].includes(u.pos)?u.pos:'RN',lead:false});queueCfg()}
+$('sec-users').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-uop],[data-umenu]');if(!b)return;const user=b.dataset.u||b.dataset.umenu,u=USERS.find(x=>x.user===user);
+  if(b.dataset.uop==='approve'){openModal('อนุมัติ '+u.fullname,`<div class="fg"><label for="apPos">ตำแหน่ง</label><select id="apPos">${['RN','PN','NA','อื่นๆ'].map(o=>`<option${o===u.pos?' selected':''}>${o}</option>`).join('')}</select></div><label class="chk"><input type="checkbox" id="apR" checked> เพิ่มในรายชื่อตารางเวร</label><label class="chk"><input type="checkbox" id="apL"> เป็นหัวหน้าเวรได้ (In-charge)</label><button class="btn btn-p" style="width:100%;min-height:44px" id="apGo">อนุมัติ</button>`);
+    $('apGo').onclick=async()=>{const pos=$('apPos').value,r=$('apR').checked,l=$('apL').checked;if(await uop('approve',user,{pos})){if(r){addToRoster({...u,pos});const p=C().staff.find(x=>x.user===user);if(p)p.lead=l}closeModal();toast('อนุมัติ '+u.fullname+' แล้ว');renderAll()}};return}
+  if(b.dataset.uop==='reject'){openModal('ไม่อนุมัติ',`<p style="margin-bottom:14px">ลบคำขอสมัครของ <b>${esc(u.fullname)}</b>?</p><button class="btn btn-d" style="width:100%;min-height:44px" id="rjGo">ไม่อนุมัติและลบ</button>`);$('rjGo').onclick=async()=>{if(await uop('reject',user)){closeModal();toast('ลบคำขอแล้ว');renderAll()}};return}
+  const inR=C().staff.some(p=>(p.user||'')===u.user);
+  openModal('จัดการบัญชี '+u.fullname,`<div class="info" style="margin-bottom:10px">👤 ${esc(u.user)} · ${esc(u.pos)} · ${esc(u.status)}${u.approvedBy?' · อนุมัติโดย '+esc(u.approvedBy):''}</div>
+    <div class="fg"><label for="muPw">ตั้งรหัสผ่านใหม่ (ลืมรหัส)</label><div style="display:flex;gap:6px"><input id="muPw" placeholder="อย่างน้อย 6 ตัว" autocomplete="new-password"><button class="btn btn-p" id="muPwGo">ตั้งรหัส</button></div></div>
+    <div class="ubtns" style="margin-top:6px">
+      <button class="btn btn-o" id="muRole">${u.role==='admin'?'ยกเลิกสิทธิ์ผู้ดูแล':'ตั้งเป็นผู้ดูแล'}</button>
+      <button class="btn btn-o" id="muSus">${u.status==='ใช้งาน'?'ระงับบัญชี':'เปิดใช้งาน'}</button>
+      ${inR?'':'<button class="btn btn-o" id="muAdd">เพิ่มในตารางเวร</button>'}
+      <button class="btn btn-d" id="muDel">ลบบัญชี</button></div>
+    <p class="mnote" style="margin-top:10px">ระงับ/ลบบัญชีมีผลกับการล็อกอินครั้งถัดไป</p>`);
+  const done=m=>{closeModal();toast(m);renderAll()};
+  $('muPwGo').onclick=async()=>{const p=$('muPw').value;if(p.length<6)return toast('รหัสผ่านต้องยาวอย่างน้อย 6 ตัว',1);if(await uop('reset',user,{password:p}))done('ตั้งรหัสใหม่ให้ '+u.fullname+' แล้ว')};
+  $('muRole').onclick=async()=>{if(await uop('role',user,{role:u.role==='admin'?'staff':'admin'}))done('เปลี่ยนสิทธิ์แล้ว (มีผลเมื่อล็อกอินครั้งถัดไป)')};
+  $('muSus').onclick=async()=>{if(await uop(u.status==='ใช้งาน'?'suspend':'activate',user))done('บันทึกแล้ว')};
+  if($('muAdd'))$('muAdd').onclick=()=>{addToRoster(u);done('เพิ่มในตารางเวรแล้ว')};
+  $('muDel').onclick=()=>{openModal('ลบบัญชี',`<p style="margin-bottom:14px">ลบบัญชี <b>${esc(u.user)}</b>? (ชื่อในตารางเวรยังอยู่)</p><button class="btn btn-d" style="width:100%;min-height:44px" id="mdGo">ลบบัญชี</button>`);$('mdGo').onclick=async()=>{if(await uop('delete',user))done('ลบบัญชีแล้ว')}}});
+$('uNew').addEventListener('submit',async e=>{e.preventDefault();const n=$('unName').value.trim(),u=$('unUser').value.trim().toLowerCase(),p=$('unPw').value;
+  if(!n||!u||!p)return toast('กรอกชื่อ ชื่อผู้ใช้ และรหัสผ่าน',1);
+  if(await uop('create',u,{fullname:n,password:p,pos:$('unPos').value,role:$('unAdmin').checked?'admin':'staff'})){
+    if($('unRoster').checked)addToRoster({user:u,fullname:n,pos:$('unPos').value});
+    ['unName','unUser','unPw'].forEach(id=>$(id).value='');$('unAdmin').checked=false;toast('สร้างบัญชี '+u+' แล้ว');renderAll()}});
 
 /* ======================= SETTINGS (admin) ======================= */
 function renderSettings(){const c=C();['M','A','N'].forEach(s=>{$('n'+s).value=c.need[s];$('r'+s).value=c.needRN[s]});
-  $('mc').value=c.maxC;$('nd').checked=!!c.noNM;$('rate').value=c.rate||0;$('beds').value=c.beds||'';$('admins').value=(c.admins||[]).join(', ')}
+  $('mc').value=c.maxC;$('nd').checked=!!c.noNM;$('rate').value=c.rate||0;$('beds').value=c.beds||''}
 const num=(id,f,lo,hi)=>$(id).addEventListener('change',()=>{let v=Math.round(+$(id).value);if(!isFinite(v))v=lo;f(Math.min(hi,Math.max(lo,v)));queueCfg();renderSettings()});
 ['M','A','N'].forEach(s=>{num('n'+s,v=>C().need[s]=v,0,40);num('r'+s,v=>C().needRN[s]=v,0,40)});
 num('mc',v=>C().maxC=v,1,31);num('rate',v=>C().rate=v,0,10000);
 $('nd').onchange=()=>{C().noNM=$('nd').checked?1:0;queueCfg()};
 $('beds').onchange=()=>{C().beds=$('beds').value.trim();queueCfg()};
-$('admins').onchange=()=>{C().admins=$('admins').value.split(/[,\s]+/).map(x=>x.trim()).filter(Boolean);queueCfg();toast('มีผลเมื่อคนนั้นล็อกอินครั้งถัดไป')};
 
 /* ======================= boot ======================= */
 if(!API_URL||API_URL.startsWith('__')){$('boot').innerHTML='ยังไม่ได้ใส่ลิงก์ API_URL ในไฟล์ index.html'}
