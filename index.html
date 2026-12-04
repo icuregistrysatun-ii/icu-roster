@@ -340,6 +340,46 @@ table.rt .tk{min-height:28px;min-width:40px;font-size:13px}
 .chip.sm,.chip.xs{font-size:14px}
 .strip .ld.sm,.strip .ld.xs{font-size:9px;letter-spacing:-.3px}
 @media(max-width:767px){.g .nm{min-width:122px;max-width:132px;font-size:12px}.g .nm small{display:none}.g .nm .ix{min-width:18px}}
+
+/* ===== my schedule ===== */
+.myhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.myhead h2{font-size:18px;color:var(--pri-d)}.myhead small{color:var(--gray500)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal .dw{text-align:center;font-size:12px;font-weight:700;color:var(--gray500);padding:2px 0}
+.cal .dw.we{color:#c62828}
+.cal .dy{background:#fff;border:1px solid var(--g100);border-radius:10px;min-height:78px;padding:4px;display:flex;flex-direction:column;gap:3px;cursor:pointer;text-align:left;font-family:inherit}
+.cal .dy.emp{background:transparent;border:0;cursor:default}
+.cal .dy .n{font-size:12px;font-weight:700;color:var(--gray600);display:flex;justify-content:space-between}
+.cal .dy.we .n,.cal .dy.hol .n{color:#c62828}
+.cal .dy.td{box-shadow:0 0 0 3px #66bb6a}
+.cal .dy.past{opacity:.6}
+.tkn{display:block;font-size:12px;font-weight:800;border-radius:6px;padding:2px 4px;border:1.5px solid;text-align:center;line-height:1.2;word-break:break-all}
+.tkn.M{background:var(--M);color:var(--Mi);border-color:var(--Mb)}.tkn.A{background:var(--A);color:var(--Ai);border-color:var(--Ab)}.tkn.N{background:var(--N);color:var(--Ni);border-color:var(--Nb)}
+.tkn.oc{background:#fff;border-style:dashed}.tkn.ot{box-shadow:inset 0 -2px 0 #e65100}.tkn.rf{background:#f3e5f5;color:#6a1b9a;border-color:#ba68c8}
+.tkn.L{background:repeating-linear-gradient(135deg,var(--L) 0 5px,#fff 5px 8px);color:var(--Li);border-color:var(--Lb)}
+.tkn.O{border:0;color:#b0b7c3;font-weight:600}
+@media(max-width:600px){.cal{gap:3px}.cal .dy{min-height:62px;padding:3px;border-radius:8px}.tkn{font-size:10px;padding:1px 2px}.cal .dy .n{font-size:11px}}
+.codes{display:flex;flex-wrap:wrap;gap:6px}
+.codes span{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--g100);border-radius:8px;padding:4px 8px;font-size:13px}
+.codes b{font-size:15px}
+.uplist{list-style:none}.uplist li{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--g100)}
+.uplist .d{width:84px;flex:none;font-weight:700;color:var(--gray700)}.uplist .t{flex:1;font-size:13px;color:var(--gray600)}
+.uplist .tkn{display:inline-block;margin:0 3px 2px 0;min-width:34px}
+
+/* ===== shift confirmation ===== */
+.cell.cfd,.ld.cfd-l{background:#dcdcdc!important;color:#6b6b6b!important;border-color:#bdbdbd!important;box-shadow:none!important;border-style:solid!important}
+.cell.abs,.ld.abs-l{background:#ffcdd2!important;color:#b71c1c!important;border-color:#e53935!important;box-shadow:none!important;border-style:solid!important}
+.cfok{font-size:12px;font-weight:700;color:#616161;background:#eeeeee;border-radius:8px;padding:2px 8px;white-space:nowrap}
+.cfab{font-size:12px;font-weight:700;color:#c62828;background:#ffebee;border-radius:8px;padding:2px 8px;white-space:nowrap}
+.cfno{font-size:12px;color:var(--gray500)}
+.btn.cfok{background:#eeeeee;color:#616161;border-color:#bdbdbd}.btn.cfab{background:#ffebee;color:#c62828;border-color:#ef9a9a}
+.cfrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid var(--g100);margin-bottom:6px}
+.cfbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--gray600);margin-bottom:6px}
+.cfbar:empty{display:none}
+.nl li.cfdone .nmx{color:#757575}.nl li.cfabs{background:#fff5f5}.nl li.cfabs .nmx{color:#b71c1c;text-decoration:line-through}
+.opts .rsn{min-height:52px;font-size:15px}
+.cal .dy.cfd{background:#eeeeee}.cal .dy.cfd .tkn{filter:grayscale(1);opacity:.7}
+.cal .dy.abs{background:#ffebee;border-color:#ef9a9a}.cal .dy.abs .tkn{background:#ffcdd2;color:#b71c1c;border-color:#e53935}
 </style>
 </head>
 <body>
@@ -407,7 +447,8 @@ table.rt .tk{min-height:28px;min-width:40px;font-size:13px}
   <nav class="sidebar" id="sidebar">
     <div class="nav-sec">เมนูหลัก</div>
     <button class="nav-item" data-s="today"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm.5 5v5.25l4.5 2.67-.75 1.23L11 13V7h1.5z"/></svg>เวรวันนี้</button>
-    <button class="nav-item" data-s="roster"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V9h14v11zM7 11h5v5H7z"/></svg>ตารางเวร</button>
+    <button class="nav-item" data-s="my"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>ตารางเวรของฉัน</button>
+    <button class="nav-item" data-s="roster"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V9h14v11zM7 11h5v5H7z"/></svg>ตารางเวรทั้งหมด</button>
     <button class="nav-item ic-only" data-s="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>อินชาร์จ</button>
     <button class="nav-item" data-s="req"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>คำขอหยุด / ขอเวร<span class="cnt" id="reqCnt" hidden></span></button>
     <button class="nav-item" data-s="summary"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 9.2h3V19H5zM10.6 5h2.8v14h-2.8zm5.6 8H19v6h-2.8z"/></svg>สรุปเวร / ค่าเวร</button>
@@ -428,6 +469,17 @@ table.rt .tk{min-height:28px;min-width:40px;font-size:13px}
       <div class="card" style="margin-top:12px" id="leaveCard"></div>
     </section>
 
+    <!-- MY SCHEDULE -->
+    <section class="sec" id="sec-my">
+      <div class="fbar">
+        <div class="mnav"><button class="btn btn-o btn-ic" id="myPrev" aria-label="เดือนก่อน">‹</button><b id="myLabel"></b><button class="btn btn-o btn-ic" id="myNext" aria-label="เดือนถัดไป">›</button></div>
+        <select id="myWho" class="ad-only" aria-label="ดูเวรของ" style="min-height:40px;border:1.5px solid var(--g300);border-radius:8px;padding:0 8px;font-family:inherit;font-size:14px;max-width:220px"></select>
+        <button class="btn btn-o act" id="myCopy">📋 คัดลอก</button>
+        <button class="btn btn-o act" id="myIcs">📅 ลงปฏิทินมือถือ</button>
+      </div>
+      <div id="myBody"></div>
+    </section>
+
     <!-- ROSTER -->
     <section class="sec" id="sec-roster">
       <div class="stats" id="stats"></div>
@@ -445,6 +497,7 @@ table.rt .tk{min-height:28px;min-width:40px;font-size:13px}
         <span><span class="ld A" style="border-style:dashed;background:#fff">onบ</span>On call</span>
         <span><span class="ld rfx">Rด1</span>Refer</span><span><span class="ld L">[ล]</span>ลา</span><span><span class="ld" style="color:#9ca3af;border-color:#e5e7eb">off</span>หยุด</span>
         <span><b style="color:#e65100">★</b>หัวหน้าเวร</span>
+        <span><span class="ld cfd-l">ช</span>ขึ้นเวรแล้ว</span><span><span class="ld abs-l">ช</span>ไม่ได้ขึ้น</span>
         <span class="hint" id="hint"></span>
       </div>
       <div class="warn ad-only" id="warn"></div>
@@ -464,6 +517,7 @@ table.rt .tk{min-height:28px;min-width:40px;font-size:13px}
         <div class="card">
           <div class="ct">ทีมในเวร</div>
           <div id="icSum"></div>
+          <div class="cfbar" id="cfBar"></div>
           <ul class="nl team" id="team"></ul>
           <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn btn-o" id="addMan">＋ เพิ่มคนเข้าเวร</button><button class="btn btn-o" id="swapDay">⇄ แลกเวร</button></div>
         </div>
@@ -637,6 +691,8 @@ function cellCls(v){const ts=toks(v);if(!ts.length)return '';if(isLv(v))return '
   const is=ts.map(info),p=is.find(i=>i.b&&DUTY(i.k))||is.find(i=>i.b);if(!p)return 'O';
   let c=p.b;if(is.some(i=>i.k==='ot'))c+=' ot';if(!is.some(i=>DUTY(i.k)))c+=' oc';if(is.some(i=>i.k==='rf'))c+=' rf';
   const L=String(v).length;if(L>9)c+=' xs';else if(L>4)c+=' sm';return c}
+const RSN={cut:'ตัดออฟ',sick:'ลาป่วย',biz:'ลากิจ',meet:'ประชุม'};
+const rsnLbl=x=>RSN[x]||x;
 const RQ={O:'ขอหยุด',M:'ขอเวรเช้า',A:'ขอเวรบ่าย',N:'ขอเวรดึก'};
 const STL={pending:'รออนุมัติ',approved:'อนุมัติแล้ว',rejected:'ไม่อนุมัติ'};
 const ERR={FORBIDDEN:'ไม่มีสิทธิ์ทำรายการนี้',CONFLICT:'มีคนแก้ข้อมูลนี้ไปแล้ว — โหลดข้อมูลล่าสุดให้แล้ว',REG_AUTH:'ICU Registry ปฏิเสธบัญชีดึงผู้ป่วย — ให้ผู้ดูแลเช็ก REG_USER / REG_PASS',NO_REG_ACCOUNT:'ยังไม่ได้ตั้งค่าการดึงผู้ป่วยจาก ICU Registry',AUTH_REQUIRED:'หมดเวลาเข้าสู่ระบบ กรุณาเข้าสู่ระบบใหม่'};
@@ -677,9 +733,13 @@ const canIC=()=>isAdmin()||!!(meStaff()&&meStaff().lead);
 const byId=id=>C().staff.find(p=>p.id===id);
 const nurse=p=>p.cat!=='CL';
 const rateOf=(t,cat)=>+(((C().rates||{})[t]||{})[cat])||0;
-function MOk(k){const m=D.months[k]||(D.months[k]={});m.g=m.g||{};m.ic=m.ic||{};m.req=m.req||{};m.hol=m.hol||[];
+function MOk(k){const m=D.months[k]||(D.months[k]={});m.g=m.g||{};m.cf=m.cf||{};m.ic=m.ic||{};m.req=m.req||{};m.hol=m.hol||[];
   C().staff.forEach(p=>{const g=m.g[p.id]=m.g[p.id]||{};m.req[p.id]=m.req[p.id]||{};for(const d in g)if(OLD[g[d]])g[d]=OLD[g[d]]});return m}
 const val=(id,s)=>{const{k,d}=kOf(s);return(MOk(k).g[id]||{})[d]||''};
+const cfS=(m,id,d)=>((m.cf||{})[d]||{})[id]||{};
+const absent=(st,b)=>!!st[b]&&st[b]!=='ok';
+function cfState(m,id,d){const v=(m.g[id]||{})[d]||'',st=cfS(m,id,d),ps=parts(v);if(['M','A','N'].some(s=>absent(st,s)))return 'abs';if(ps.length&&ps.every(s=>st[s]==='ok'))return 'cfd';return ''}
+const cfDate=(ds,id)=>{const{k,d}=kOf(ds);return cfS(MOk(k),id,d)};
 const icOf=(s,sh)=>{const{k,d}=kOf(s),m=MOk(k),id=(m.ic[d]||{})[sh];return id&&has((m.g[id]||{})[d],sh)?id:null};
 
 /* ---------- ui helpers ---------- */
@@ -747,11 +807,13 @@ function applyRole(){
   document.querySelectorAll('.ad-only').forEach(e=>e.style.display=isAdmin()?'':'none');
   document.querySelectorAll('.ic-only').forEach(e=>e.style.display=canIC()?'':'none');
   $('sbAv').textContent=[...(U.fullname||'?')][0];$('sbName').textContent=U.fullname;$('sbRole').textContent=roleLabel()+' · '+U.username;
-  const B=[['today','เวรวันนี้','<path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm.5 5v5.25l4.5 2.67-.75 1.23L11 13V7h1.5z"/>'],
-    ['roster','ตารางเวร','<path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V9h14v11zM7 11h5v5H7z"/>'],
-    canIC()?['ic','อินชาร์จ','<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>']:['summary','สรุป','<path d="M5 9.2h3V19H5zM10.6 5h2.8v14h-2.8zm5.6 8H19v6h-2.8z"/>'],
-    ['req','คำขอ','<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>'],
-    ['more','เมนู','<path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>']];
+  const I={today:'<path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm.5 5v5.25l4.5 2.67-.75 1.23L11 13V7h1.5z"/>',
+    my:'<path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>',
+    roster:'<path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V9h14v11zM7 11h5v5H7z"/>',
+    ic:'<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>',
+    req:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>',
+    more:'<path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>'};
+  const B=[['today','วันนี้'],['my','เวรของฉัน'],['roster','ตารางเวร'],canIC()?['ic','อินชาร์จ']:['req','คำขอ'],['more','เมนู']].map(([s,l])=>[s,l,I[s]]);
   $('bnav').innerHTML=B.map(([s,l,p])=>`<button class="bn" data-s="${s}"><svg viewBox="0 0 24 24" fill="currentColor">${p}</svg>${l}${s==='req'?'<span class="cnt" id="reqCnt2" hidden></span>':''}</button>`).join('');
   $('bnav').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>b.dataset.s==='more'?openSb():showSec(b.dataset.s));
 }
@@ -772,19 +834,20 @@ function renderAll(){if(!D)return;
   const pend=D.requests.filter(q=>q.status==='pending').length,show=isAdmin()&&pend>0;
   [$('reqCnt'),$('reqCnt2')].forEach(e=>{if(e){e.hidden=!show;e.textContent=pend}});
   const pu=D.pendingUsers||0;$('usrCnt').hidden=!(isAdmin()&&pu);$('usrCnt').textContent=pu;
-  ({today:renderToday,roster:renderRoster,ic:renderIC,req:renderReq,summary:renderSummary,staff:renderStaff,settings:renderSettings,users:renderUsers}[curSec]||renderToday)()}
+  ({today:renderToday,my:renderMy,roster:renderRoster,ic:renderIC,req:renderReq,summary:renderSummary,staff:renderStaff,settings:renderSettings,users:renderUsers}[curSec]||renderToday)()}
 
 /* ======================= TODAY ======================= */
 function shiftCard(date,s,me){
   const st=C().staff,ns=nowShift(),ic=icOf(date,s),att=((D.days[date]||{})[s]||{}).att||{};
-  const on=st.filter(p=>has(val(p.id,date),s));
+  const on=st.filter(p=>has(val(p.id,date),s));const pres=on.filter(p=>!absent(cfDate(date,p.id),s));
   on.sort((a,b)=>(b.id===ic)-(a.id===ic)||CATS.indexOf(a.cat)-CATS.indexOf(b.cat));
   const oc=st.filter(p=>hasK(val(p.id,date),s,['on','in'])),rf=st.filter(p=>hasK(val(p.id,date),s,['rf']));
-  const anyLead=st.some(p=>p.lead),nn=on.filter(nurse),rn=on.filter(p=>p.cat==='RN').length,need=C().need[s],nr=C().needRN[s],bad=nn.length<need||rn<nr||(!ic&&anyLead);
+  const anyLead=st.some(p=>p.lead),nn=pres.filter(nurse),rn=pres.filter(p=>p.cat==='RN').length,need=C().need[s],nr=C().needRN[s],bad=nn.length<need||rn<nr||(!ic&&anyLead);
   const isNow=ns.date===date&&ns.s===s;
   return `<div class="scard ${s}${isNow?' now':''}"><h3><span>เวร${SN[s]} <small>${TIME[s]}</small></span>${isNow?'<span class="nowtag">กำลังปฏิบัติงาน</span>':''}</h3><ul class="nl">`+
     (on.map(p=>{const a=att[p.id],tg=tagOf(val(p.id,date),s).concat(parts(val(p.id,date)).length>1?['ควบ']:[]);
-      return `<li class="${me&&p.id===me.id?'me':''}">${p.id===ic?'<span class="ic">★</span>':''}<span class="nmx">${esc(p.name)}<small>${esc(posLbl(p))}${tg.length?' · '+tg.join(' · '):''}</small></span>${isNear(date)?(a?`<span class="att">✓ ${esc(a.t)}</span>`:'<span class="att no">ยังไม่เช็กชื่อ</span>'):''}</li>`}).join('')||'<li class="empty">ยังไม่มีคนในเวรนี้</li>')+
+      const cs=cfDate(date,p.id)[s];
+      return `<li class="${me&&p.id===me.id?'me':''}${cs==='ok'?' cfdone':cs?' cfabs':''}">${p.id===ic?'<span class="ic">★</span>':''}<span class="nmx">${esc(p.name)}<small>${esc(posLbl(p))}${tg.length?' · '+tg.join(' · '):''}</small></span>${cs==='ok'?'<span class="cfok">✓ ขึ้นแล้ว</span>':cs?`<span class="cfab">✕ ${esc(rsnLbl(cs))}</span>`:isNear(date)?(a?`<span class="att">✓ ${esc(a.t)}</span>`:'<span class="att no">ยังไม่เช็กชื่อ</span>'):''}</li>`}).join('')||'<li class="empty">ยังไม่มีคนในเวรนี้</li>')+
     (oc.length?`<li class="sub"><b>On call</b> ${oc.map(p=>esc(p.name)+(hasK(val(p.id,date),s,['in'])?' (I)':'')).join(', ')}</li>`:'')+
     (rf.length?`<li class="sub"><b>Refer</b> ${rf.map(p=>esc(p.name)).join(', ')}</li>`:'')+
     `</ul><div class="cnt2 ${bad?'bad':''}">${nn.length}/${need} คน · RN ${rn}/${nr}${ic||!anyLead?'':' · ยังไม่มีหัวหน้าเวร'}</div></div>`}
@@ -809,7 +872,7 @@ function renderToday(){
       right+=`<div>${i===0?'วันนี้':DW[pd(dd).getDay()]}<br>${pd(dd).getDate()}<span class="ld ${x&&x!=='off'?cellCls(x):'off'}">${x&&x!=='off'?esc(x):'–'}</span></div>`}
     right+='</div>';
     const myReq=D.requests.filter(q=>q.staffId===me.id&&q.status==='pending').length;
-    right+=`<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-o btn-sm" data-go="req">📝 ส่งคำขอหยุด/ขอเวร</button>${myReq?`<span class="rst pending">รออนุมัติ ${myReq}</span>`:''}</div>`;
+    right+=`<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-o btn-sm" data-go="my">🗓️ ดูเวรทั้งเดือน</button><button class="btn btn-o btn-sm" data-go="req">📝 ส่งคำขอหยุด/ขอเวร</button>${myReq?`<span class="rst pending">รออนุมัติ ${myReq}</span>`:''}</div>`;
     h=`<div class="mine"><div class="card">${left}</div><div class="card">${right}</div></div>`;
   }
   $('mine').innerHTML=h;
@@ -824,6 +887,59 @@ $('mine').addEventListener('click',async e=>{
   const b=e.target.closest('[data-chk],[data-unchk]');if(!b)return;b.disabled=true;
   try{const day=await api('checkin',{date:b.dataset.d,shift:b.dataset.chk||b.dataset.unchk,undo:!!b.dataset.unchk});D.days[b.dataset.d]=day;toast(b.dataset.chk?'เช็กชื่อเข้าเวรแล้ว ✓':'ยกเลิกการเช็กชื่อแล้ว')}
   catch(err){toast(errMsg(err),1)}renderToday()});
+
+/* ======================= MY SCHEDULE ======================= */
+let MY=null,myWho=null;
+function myPerson(){if(isAdmin()&&myWho)return byId(myWho)||meStaff();return meStaff()}
+function myTok(v,cls){return toks(v).map(t=>{const i=info(t);let c=t==='[ล]'?'L':t==='off'?'O':i.b||'';if(i.k==='ot')c+=' ot';if(i.k==='on'||i.k==='in')c+=' oc';if(i.k==='rf')c+=' rf';return `<span class="tkn ${c}">${esc(t)}</span>`}).join('')}
+function renderMy(){
+  if(!MY){const n=new Date();MY={y:n.getFullYear(),m:n.getMonth()}}
+  const p=myPerson(),k=MY.y+'-'+MY.m,m=MOk(k),Dn=new Date(MY.y,MY.m+1,0).getDate(),t0=today();
+  $('myLabel').textContent=MON[MY.m]+' '+(MY.y+543);
+  if(isAdmin()){$('myWho').innerHTML=C().staff.map(q=>`<option value="${q.id}"${p&&q.id===p.id?' selected':''}>${esc(q.name)}</option>`).join('');}
+  $('myCopy').disabled=$('myIcs').disabled=!p;
+  if(!p){$('myBody').innerHTML=`<div class="banner">บัญชี <b>${esc(U.username)}</b> ยังไม่ได้ผูกกับรายชื่อในตารางเวร ${isAdmin()?'— เลือกชื่อบุคลากรจากช่องด้านบนเพื่อดูเวรของคนนั้น':'— แจ้งหัวหน้าตึกให้ผูกชื่อผู้ใช้นี้กับชื่อของคุณ'}</div>`;return}
+  const sv=[RY,RM];RY=MY.y;RM=MY.m;const r=counts(m,Dn).find(x=>x.p.id===p.id);[RY,RM]=sv;const c=r?r.c:{tot:0,money:0,ot:0,oc:0,L:0,ic:0,t:{}};
+  let off=0;for(let d=1;d<=Dn;d++){const v=(m.g[p.id]||{})[d]||'';if(!works(v)&&!isLv(v))off++}
+  let h=`<div class="card myhead"><span class="av ${p.cat!=='RN'?'pn':''}" style="width:44px;height:44px;font-size:18px">${esc([...p.name.replace(/^(นางสาว|นาง|นาย)/,'')][0]||'?')}</span><div style="flex:1"><h2>${esc(p.name)}</h2><small>${esc(p.title||CAT[p.cat])}${p.lead?' · ★ หัวหน้าเวรได้':''}</small></div></div>`;
+  h+=`<div class="stats">
+    <div class="sc c1"><div class="sh top"><div class="sl">🗓️ เวรทั้งเดือน</div><div class="sv">${c.tot}</div></div><div class="sh bot"><div class="sl">💰 ค่าเวร (บาท)</div><div class="sv" style="font-size:18px">${baht(c.money)}</div></div></div>
+    <div class="sc c2"><div class="sh top"><div class="sl">☀️ เช้า · 🌤️ บ่าย</div><div class="sv">${c.M||0}<small> · ${c.A||0}</small></div></div><div class="sh bot"><div class="sl">🌙 ดึก</div><div class="sv">${c.N||0}</div></div></div>
+    <div class="sc c3"><div class="sh top"><div class="sl">⏱️ OT</div><div class="sv">${c.ot}</div></div><div class="sh bot"><div class="sl">📞 On call</div><div class="sv">${c.oc}</div></div></div>
+    <div class="sc c4 good"><div class="sh top"><div class="sl">🛌 วันหยุด</div><div class="sv">${off}</div></div><div class="sh bot"><div class="sl">🏖️ ลา · ★ หัวหน้าเวร</div><div class="sv">${c.L}<small> · ${c.ic}</small></div></div></div></div>`;
+  h+='<div class="card"><div class="cal">'+DW.map((w,i)=>`<div class="dw${i%6?'':' we'}">${w}</div>`).join('');
+  const first=new Date(MY.y,MY.m,1).getDay();for(let i=0;i<first;i++)h+='<div class="dy emp"></div>';
+  for(let d=1;d<=Dn;d++){const v=(m.g[p.id]||{})[d]||'',ds=MY.y+'-'+pad(MY.m+1)+'-'+pad(d),wd=new Date(MY.y,MY.m,d).getDay(),icd=m.ic[d]||{};
+    const star=Object.keys(icd).some(s=>icd[s]===p.id&&has(v,s)),rq=(m.req[p.id]||{})[d];
+    const cs=cfState(m,p.id,d);
+    h+=`<button class="dy${cs?' '+cs:''}${wd%6?'':' we'}${m.hol.includes(d)?' hol':''}${ds===t0?' td':''}${ds<t0?' past':''}" data-day="${d}" aria-label="${d} ${esc(v||'ว่าง')}"><span class="n">${d}${star?'<span class="ic">★</span>':''}${rq?'<span title="มีคำขอ">📝</span>':''}</span>${myTok(v)}</button>`}
+  h+='</div></div>';
+  const used=sortT(Object.keys(c.t));
+  h+=`<div class="grid2"><div class="card"><div class="ct">นับตามรหัสเวร</div><div class="codes">${used.map(u=>`<span><span class="tkn ${info(u).b} ${info(u).k==='ot'?'ot':''} ${info(u).k==='on'||info(u).k==='in'?'oc':''} ${info(u).k==='rf'?'rf':''}" style="display:inline-block;min-width:38px">${esc(u)}</span><b>${c.t[u]}</b><small>${rateOf(u,p.cat)?baht(c.t[u]*rateOf(u,p.cat))+' ฿':''}</small></span>`).join('')||'<span style="color:var(--gray400)">ยังไม่มีเวรเดือนนี้</span>'}</div></div>`;
+  const up=[];for(let i=0;i<14&&up.length<7;i++){const ds=addD(t0,i),v=val(p.id,ds);if(works(v)||isLv(v))up.push([ds,v])}
+  h+=`<div class="card"><div class="ct">เวรที่จะถึง</div><ul class="uplist">${up.map(([ds,v])=>`<li><span class="d">${ds===t0?'วันนี้':ths(ds)}</span><span style="width:70px">${myTok(v)}</span><span class="t">${toks(v).filter(t=>info(t).b).map(t=>timeOf(t,p.cat)).join(' · ')||'ลา'}</span></li>`).join('')||'<li class="empty">ไม่มีเวรใน 2 สัปดาห์นี้</li>'}</ul></div></div>`;
+  $('myBody').innerHTML=h;
+}
+$('myPrev').onclick=()=>{MY.m--;if(MY.m<0){MY.m=11;MY.y--}renderMy()};$('myNext').onclick=()=>{MY.m++;if(MY.m>11){MY.m=0;MY.y++}renderMy()};
+$('myWho').onchange=()=>{myWho=$('myWho').value;renderMy()};
+$('myBody').addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(!b)return;const p=myPerson(),d=+b.dataset.day,ds=MY.y+'-'+pad(MY.m+1)+'-'+pad(d),v=val(p.id,ds),me=meStaff();
+  let h=`<div class="info"><b>${esc(v||'ว่าง')}</b><br>${toks(v).map(t=>`${esc(info(t).d)}${timeOf(t,p.cat)?' · '+timeOf(t,p.cat):''}`).join('<br>')}</div>`;
+  const others=['N','M','A'].filter(s=>has(v,s)).map(s=>`<div class="ml" style="margin-top:10px">เพื่อนร่วมเวร${SN[s]}</div><div style="font-size:13px">${C().staff.filter(q=>q.id!==p.id&&has(val(q.id,ds),s)).map(q=>(icOf(ds,s)===q.id?'★':'')+esc(q.name)).join(', ')||'-'}</div>`).join('');
+  h+=others;if(me&&me.id===p.id&&ds>=today())h+=`<button class="btn btn-p" style="width:100%;min-height:44px;margin-top:12px" id="goReq2">📝 ส่งคำขอสำหรับวันนี้</button>`;
+  openModal(`${ths(ds)} ${MY.y+543}`,h);const g=$('goReq2');if(g)g.onclick=()=>{closeModal();showSec('req');$('rqDate').value=ds}});
+$('myCopy').onclick=async()=>{const p=myPerson();if(!p)return;const Dn=new Date(MY.y,MY.m+1,0).getDate();
+  let t=`📅 เวรของ ${p.name} · ${MON[MY.m]} ${MY.y+543}`;
+  for(let d=1;d<=Dn;d++){const v=val(p.id,MY.y+'-'+pad(MY.m+1)+'-'+pad(d));if(v&&v!=='off')t+=`\n${pad(d)} ${DW[new Date(MY.y,MY.m,d).getDay()]}  ${v}`}
+  try{await navigator.clipboard.writeText(t);toast('คัดลอกเวรของฉันแล้ว')}catch(e){openModal('คัดลอกข้อความนี้','<textarea id="cpy" readonly></textarea>');$('cpy').value=t;$('cpy').select()}};
+$('myIcs').onclick=()=>{const p=myPerson();if(!p)return;const Dn=new Date(MY.y,MY.m+1,0).getDate(),ev=[];
+  const st=(ds,hm)=>ds.replace(/-/g,'')+'T'+hm.replace('.','')+'00';
+  for(let d=1;d<=Dn;d++){const ds=MY.y+'-'+pad(MY.m+1)+'-'+pad(d);toks(val(p.id,ds)).forEach((t,i)=>{const i2=info(t);if(!i2.b)return;
+    const [a,b2]=timeOf(t,p.cat).split('–');let e2=ds;if(b2<=a||b2==='24.00'){e2=addD(ds,1)}const end=b2==='24.00'?'00.00':b2;
+    ev.push(['BEGIN:VEVENT',`UID:${p.id}-${ds}-${i}@icu-personnel`,`DTSTAMP:${st(today(),'00.00')}`,`DTSTART;TZID=Asia/Bangkok:${st(ds,a)}`,`DTEND;TZID=Asia/Bangkok:${st(e2,end)}`,`SUMMARY:เวร ${t} (${i2.d})`,'END:VEVENT'].join('\r\n'))})}
+  if(!ev.length)return toast('เดือนนี้ไม่มีเวร',1);
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ICU Personnel//TH','CALSCALE:GREGORIAN',...ev,'END:VCALENDAR'].join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download=`เวร ${MS[MY.m]} ${MY.y+543}.ics`;document.body.appendChild(a);a.click();a.remove();
+  toast(`ดาวน์โหลด ${ev.length} เวรแล้ว — เปิดไฟล์เพื่อเพิ่มลงปฏิทิน`)};
 
 /* ======================= ROSTER ======================= */
 const rk=()=>RY+'-'+RM;
@@ -885,9 +1001,9 @@ function check(m,Dn){
   return{probs,foot,bad};
 }
 const reqMet=(v,r)=>r==='O'?!works(v):has(v,r);
-function counts(m,Dn){return C().staff.map(p=>{const c={M:0,A:0,N:0,L:0,ot:0,oc:0,ic:0,rq:0,rqOk:0,t:{},tot:0,money:0};
-  for(let d=1;d<=Dn;d++){const v=(m.g[p.id]||{})[d]||'';if(isLv(v))c.L++;parts(v).forEach(s=>c[s]++);
-    toks(v).forEach(t=>{if(t==='off'||t==='[ล]')return;c.t[t]=(c.t[t]||0)+1;c.tot++;c.money+=rateOf(t,p.cat);const k=info(t).k;if(k==='ot')c.ot++;if(k==='on'||k==='in')c.oc++});
+function counts(m,Dn){return C().staff.map(p=>{const c={M:0,A:0,N:0,L:0,ot:0,oc:0,ic:0,rq:0,rqOk:0,ab:0,cf:0,t:{},tot:0,money:0};
+  for(let d=1;d<=Dn;d++){const v=(m.g[p.id]||{})[d]||'',st=cfS(m,p.id,d);if(isLv(v))c.L++;parts(v).forEach(s=>{if(absent(st,s))c.ab++;else{c[s]++;if(st[s]==='ok')c.cf++}});
+    toks(v).forEach(t=>{if(t==='off'||t==='[ล]'||absent(st,info(t).b))return;c.t[t]=(c.t[t]||0)+1;c.tot++;c.money+=rateOf(t,p.cat);const k=info(t).k;if(k==='ot')c.ot++;if(k==='on'||k==='in')c.oc++});
     const r=(m.req[p.id]||{})[d];if(r){c.rq++;if(reqMet(v,r))c.rqOk++}
     for(const s in m.ic[d]||{})if(m.ic[d][s]===p.id&&has(v,s))c.ic++}
   return{p,c}})}
@@ -903,8 +1019,9 @@ function renderRoster(){
     if(p.cat!==lastCat){h+=`<tr class="grp"><td class="nm">${esc(CAT[p.cat])}</td><td colspan="${Dn}"></td></tr>`;lastCat=p.cat}
     h+=`<tr class="${p.cat!=='RN'?'pnrow':''}${me&&p.id===me.id?' me':''}"><td class="nm" title="${esc(p.name)} · ${esc(p.title||'')}"><span class="ix">${i+1}</span>${esc(p.name)}<small>${esc(p.title||CAT[p.cat])}${p.lead?' · ★':''}</small></td>`;
     for(let d=1;d<=Dn;d++){const v=m.g[p.id][d]||'',r=m.req[p.id][d],icd=m.ic[d]||{},isIc=Object.keys(icd).some(s=>icd[s]===p.id&&has(v,s));
-      const cls=['cell',cellCls(v),swapA&&swapA.id===p.id&&swapA.d===d?'sel':'',r&&ad?'rq'+(reqMet(v,r)?'':' miss'):'',ad&&chk.bad.has(p.id+':'+d)?'bad':''].join(' ');
-      h+=`<td class="${m.hol.includes(d)?'holc':rwd(d)%6?'':'wec'}"><button class="${cls}" data-id="${p.id}" data-d="${d}" aria-label="${esc(p.name)} ${d} ${esc(v||'ว่าง')}${isIc?' หัวหน้าเวร':''}">${esc(v==='off'?'off':v)}${isIc?'<i class="st">★</i>':''}</button></td>`}
+      const cs=cfState(m,p.id,d),stt=cfS(m,p.id,d),why=['N','M','A'].filter(s=>absent(stt,s)).map(s=>SN[s]+': '+rsnLbl(stt[s])).join(', ');
+      const cls=['cell',cellCls(v),cs,swapA&&swapA.id===p.id&&swapA.d===d?'sel':'',r&&ad?'rq'+(reqMet(v,r)?'':' miss'):'',ad&&chk.bad.has(p.id+':'+d)?'bad':''].join(' ');
+      h+=`<td class="${m.hol.includes(d)?'holc':rwd(d)%6?'':'wec'}"><button class="${cls}" data-id="${p.id}" data-d="${d}" aria-label="${esc(p.name)} ${d} ${esc(v||'ว่าง')}${isIc?' หัวหน้าเวร':''}${cs==='cfd'?' ขึ้นเวรแล้ว':''}${why?' ไม่ได้ขึ้น '+esc(why):''}" title="${esc(why||(cs==='cfd'?'ยืนยันขึ้นเวรแล้ว':''))}">${esc(v==='off'?'off':v)}${isIc?'<i class="st">★</i>':''}</button></td>`}
     h+='</tr>'});
   if(!c.staff.length)h+=`<tr><td class="nm" style="color:var(--gray500)">ยังไม่มีบุคลากร</td></tr>`;
   h+='</tbody><tfoot>';
@@ -923,6 +1040,26 @@ function renderRoster(){
   $('swap').classList.toggle('on',swapMode);
   $('hint').textContent=ad?(swapMode?(swapA?'แตะอีกช่องเพื่อสลับ':'โหมดสลับ: แตะช่องแรก'):'แตะช่องเพื่อแก้เวร · แตะวันที่เพื่อตั้งวันหยุดนักขัตฯ'):'แตะช่องเพื่อดูรายละเอียด';
 }
+/* ---------- ยืนยันการขึ้นเวร (อินชาร์จ) ---------- */
+const canConfirm=ds=>isAdmin()||(canIC()&&isNear(ds));
+async function confirmItems(ds,items,msg){
+  try{if(dirty.size||cfgDirty)await flush();const r=await api('confirm',{date:ds,items});D.months[r.key]=r.month;toast(msg)}
+  catch(e){toast(errMsg(e),1);if(e.message==='CONFLICT')await reload(true)}renderAll()}
+function reasonModal(ds,id,s,after){const p=byId(id);
+  openModal(`${p.name} ไม่ได้ขึ้นเวร${SN[s]} · ${ths(ds)}`,`<div class="opts o3" style="grid-template-columns:repeat(2,minmax(0,1fr))">${Object.keys(RSN).map(k=>`<button class="rsn" data-rsn="${k}"><b>${RSN[k]}</b></button>`).join('')}</div>
+    <div class="fg"><label for="rsnTx">เหตุผลอื่น</label><div style="display:flex;gap:6px"><input id="rsnTx" maxlength="40" placeholder="พิมพ์เหตุผล"><button class="btn btn-p" id="rsnGo">บันทึก</button></div></div>`);
+  const go=x=>{closeModal();confirmItems(ds,[{staffId:id,shift:s,status:x}],`บันทึก: ${p.name} ไม่ได้ขึ้นเวร${SN[s]} (${rsnLbl(x)})`).then(()=>after&&after())};
+  $('mBody').querySelectorAll('[data-rsn]').forEach(b=>b.onclick=()=>go(b.dataset.rsn));
+  $('rsnGo').onclick=()=>{const t=$('rsnTx').value.trim();if(t)go(t)}}
+function cfSection(ds,id){const v=val(id,ds),st=cfDate(ds,id),ps=parts(v);if(!ps.length||!canConfirm(ds))return '';
+  return '<div class="ml">ยืนยันการขึ้นเวร (อินชาร์จ)</div>'+ps.map(s=>`<div class="cfrow"><b>${SN[s]}</b>${st[s]==='ok'?'<span class="cfok">✓ ขึ้นเวรแล้ว</span>':absent(st,s)?`<span class="cfab">✕ ${esc(rsnLbl(st[s]))}</span>`:'<span class="cfno">ยังไม่ยืนยัน</span>'}
+    <span class="ubtns">${st[s]!=='ok'?`<button class="btn btn-p btn-sm" data-cfok="${s}" data-cfid="${id}" data-cfd="${ds}">✓ ขึ้นจริง</button>`:''}<button class="btn btn-o btn-sm" data-cfno="${s}" data-cfid="${id}" data-cfd="${ds}">✕ ไม่ได้ขึ้น</button>${st[s]?`<button class="btn btn-o btn-sm" data-cfclr="${s}" data-cfid="${id}" data-cfd="${ds}">ล้าง</button>`:''}</span></div>`).join('')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cfok],[data-cfno],[data-cfclr]');if(!b)return;e.stopPropagation();
+  const id=b.dataset.cfid,ds=b.dataset.cfd,p=byId(id);
+  if(b.dataset.cfok){closeModal();confirmItems(ds,[{staffId:id,shift:b.dataset.cfok,status:'ok'}],`ยืนยัน ${p.name} ขึ้นเวร${SN[b.dataset.cfok]}แล้ว`)}
+  else if(b.dataset.cfno)reasonModal(ds,id,b.dataset.cfno);
+  else{closeModal();confirmItems(ds,[{staffId:id,shift:b.dataset.cfclr,status:''}],'ล้างการยืนยันแล้ว')}},true);
+
 const CM_GROUPS=[['ปกติ',['n','mt']],['OT',['ot']],['On call',['on']],['On call โรคติดเชื้อ',['in']],['Refer',['rf']]];
 function cmCodes(cat,ks){const out=[];['M','A','N'].forEach(b=>ks.forEach(k=>{
   if(k==='n'||k==='ot'||k==='on'||k==='in')out.push(codeFor(b,k,cat));else if(k==='mt'&&b==='M')out.push('ปช');else if(k==='rf')out.push('R'+{M:'ช',A:'บ',N:'ด'}[b]+'1','R'+{M:'ช',A:'บ',N:'ด'}[b]+'2')}));return[...new Set(out)]}
@@ -930,7 +1067,9 @@ function cellModal(id,d,draftV){
   const m=MOk(rk()),p=byId(id),v0=m.g[id][d]||'',v=draftV!=null?draftV:v0,r=m.req[id][d]||'',icd=m.ic[d]||{},date=RY+'-'+pad(RM+1)+'-'+pad(d);
   const title=`${p.name} · ${d} ${MS[RM]} ${DW[rwd(d)]}`;
   if(!isAdmin()){const me=meStaff(),ics=Object.keys(icd).filter(s=>icd[s]===id&&has(v,s));
-    let h=`<div class="info"><b>${esc(v||'ว่าง')}</b><br>${toks(v).map(t=>`${esc(info(t).d)}${timeOf(t,p.cat)?' · '+timeOf(t,p.cat):''}`).join('<br>')}${ics.length?'<br><span class="ic">★ หัวหน้าเวร'+ics.map(s=>SN[s]).join('/')+'</span>':''}</div>`;
+    const st0=cfS(m,id,d);
+    let h=`<div class="info"><b>${esc(v||'ว่าง')}</b><br>${toks(v).map(t=>`${esc(info(t).d)}${timeOf(t,p.cat)?' · '+timeOf(t,p.cat):''}${info(t).b&&st0[info(t).b]==='ok'?' · <span class="cfok">✓ ขึ้นแล้ว</span>':info(t).b&&absent(st0,info(t).b)?' · <span class="cfab">✕ '+esc(rsnLbl(st0[info(t).b]))+'</span>':''}`).join('<br>')}${ics.length?'<br><span class="ic">★ หัวหน้าเวร'+ics.map(s=>SN[s]).join('/')+'</span>':''}</div>`;
+    h+=cfSection(date,id);
     if(me&&me.id===id&&date>=today())h+=`<button class="btn btn-p" style="width:100%;min-height:44px;margin-top:12px" id="goReq">📝 ส่งคำขอสำหรับวันนี้</button>`;
     openModal(title,h);const g=$('goReq');if(g)g.onclick=()=>{closeModal();showSec('req');$('rqDate').value=date};return}
   cur={id,d,v};const ts=toks(v);
@@ -942,6 +1081,7 @@ function cellModal(id,d,draftV){
   if(ps.length){h+='<div class="ml">หัวหน้าเวร (In-charge)</div><div class="opts o3">'+ps.map(s=>{const on=icd[s]===id,o=icd[s]&&icd[s]!==id&&has((m.g[icd[s]]||{})[d],s)?byId(icd[s]):null;
       return `<button class="${on?'on':''}" data-ic="${s}"><b>★ ${SN[s]}</b>${on?'เป็นอยู่ · แตะเพื่อยกเลิก':o?'แทน '+esc(o.name):'ตั้งเป็นหัวหน้า'}</button>`}).join('')+'</div>';
     if(!p.lead)h+='<p class="mnote">คนนี้ยังไม่ได้ตั้งเป็น "หัวหน้าเวรได้" ในหน้ารายชื่อ</p>'}
+  h+=cfSection(date,id);
   h+='<div class="ml">คำขอ (อนุมัติแล้ว)</div><div class="opts o5">'+['','O','M','A','N'].map(k=>`<button class="${k&&k!=='O'?k:k?'L':''}${k===r?' cur':''}" data-rq="${k}"><b>${k?(k==='O'?'หยุด':{M:'ช',A:'บ',N:'ด'}[k]):'–'}</b>${k?RQ[k].replace('เวร',''):'ไม่มี'}</button>`).join('')+'</div>';
   openModal(title,h);
 }
@@ -1002,11 +1142,12 @@ $('xlExport').onclick=async()=>{
     const A=[padR([c.org||'โรงพยาบาล']),padR(['ตารางการปฏิบัติงาน']),padR([c.ward||'หอผู้ป่วยหนัก(ICU)']),
       padR([`วันที่ 1 ${MON[RM]} พ.ศ. ${RY+543} ถึง ${Dn} ${MON[RM]} พ.ศ. ${RY+543}`]),head.concat(['หมายเหตุ'],used,['รวม','จำนวนเงิน'])];
     let gt=0,gm=0;const ct=used.map(()=>0);
-    rs.forEach((r,i)=>{const row=[i+1,r.p.name,r.p.title||CAT[r.p.cat]];for(let d=1;d<=Dn;d++)row.push(m.g[r.p.id][d]||'');row.push('');
+    rs.forEach((r,i)=>{const row=[i+1,r.p.name,r.p.title||CAT[r.p.cat]];for(let d=1;d<=Dn;d++)row.push(m.g[r.p.id][d]||'');
+      const nt=[];for(let d=1;d<=Dn;d++){const st=cfS(m,r.p.id,d);['N','M','A'].forEach(s=>{if(absent(st,s))nt.push(d+{M:'ช',A:'บ',N:'ด'}[s]+' '+rsnLbl(st[s]))})}row.push(nt.join(', '));
       used.forEach((u,j)=>{const n=r.c.t[u]||0;row.push(n);ct[j]+=n});row.push(r.c.tot,Math.round(r.c.money*100)/100);gt+=r.c.tot;gm+=r.c.money;A.push(row)});
     const tr=padR(['','รวม']);used.forEach((u,j)=>tr[head.length+1+j]=ct[j]);tr[W-2]=gt;tr[W-1]=Math.round(gm*100)/100;A.push(tr);A.push(padR([]));
     used.forEach(u=>CATS.forEach(cat=>{const ps=c.staff.filter(p=>p.cat===cat);let tot=0;const row=['',`${u} = ${info(u).d} (${CAT[cat]}) ${timeOf(u,cat)}`,''];
-      for(let d=1;d<=Dn;d++){const n=ps.filter(p=>toks(m.g[p.id][d]).includes(u)).length;row.push(n);tot+=n}row.push(tot);if(tot)A.push(padR(row))}));
+      for(let d=1;d<=Dn;d++){const n=ps.filter(p=>toks(m.g[p.id][d]).includes(u)&&!absent(cfS(m,p.id,d),info(u).b)).length;row.push(n);tot+=n}row.push(tot);if(tot)A.push(padR(row))}));
     const ws=X.utils.aoa_to_sheet(A);ws['!merges']=[0,1,2,3].map(r=>({s:{r,c:0},e:{r,c:head.length}}));
     ws['!cols']=[{wch:5},{wch:28},{wch:26}].concat(Array(Dn).fill({wch:8}),[{wch:8}],used.map(()=>({wch:6})),[{wch:6},{wch:11}]);
     const wb=X.utils.book_new();X.utils.book_append_sheet(wb,ws,'Worksheet');X.writeFile(wb,`ตารางเวร ${MS[RM]} ${RY+543}.xlsx`);toast('ส่งออก Excel แล้ว')}
@@ -1063,14 +1204,18 @@ function renderIC(){
   $('iSeg').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.sh===icShift));
   const tm=team(),ic=icOf(icDate,icShift),att=((D.days[icDate]||{})[icShift]||{}).att||{},c=C();
   tm.sort((a,b)=>(b.id===ic)-(a.id===ic)||CATS.indexOf(a.cat)-CATS.indexOf(b.cat));
-  const nn=tm.filter(nurse),rn=tm.filter(p=>p.cat==='RN').length,inn=tm.filter(p=>att[p.id]).length,bad=nn.length<c.need[icShift]||rn<c.needRN[icShift]||(!ic&&c.staff.some(p=>p.lead));
+  const ok=p=>!absent(cfDate(icDate,p.id),icShift),nn=tm.filter(p=>nurse(p)&&ok(p)),rn=tm.filter(p=>p.cat==='RN'&&ok(p)).length,inn=tm.filter(p=>att[p.id]).length,bad=nn.length<c.need[icShift]||rn<c.needRN[icShift]||(!ic&&c.staff.some(p=>p.lead));
   const oc=c.staff.filter(p=>nurse(p)&&hasK(val(p.id,icDate),icShift,['on','in']));
   $('icSum').innerHTML=`<div class="${bad?'banner':'note'}" style="${bad?'':'padding:0 0 8px'}">เวร${SN[icShift]} ${TIME[icShift]} · ${nn.length}/${c.need[icShift]} คน · RN ${rn}/${c.needRN[icShift]} · เช็กชื่อแล้ว ${inn}/${tm.length}${ic?` · ★ ${esc(byId(ic).name)}`:c.staff.some(p=>p.lead)?' · <b>ยังไม่มีหัวหน้าเวร</b>':''}${oc.length?'<br>On call: '+oc.map(p=>esc(p.name)).join(', '):''}</div>`;
   $('team').innerHTML=tm.map(p=>{const a=att[p.id],tg=tagOf(val(p.id,icDate),icShift).concat(parts(val(p.id,icDate)).length>1?['ควบ']:[]);
-    return `<li>${p.id===ic?'<span class="ic">★</span>':''}<span class="nmx">${esc(p.name)}<small>${esc(posLbl(p))}${tg.length?' · '+tg.join(' · '):''}</small></span>
-      <span class="acts">${near?(a?`<button class="btn btn-o btn-sm" data-unatt="${p.id}" title="ยกเลิก">✓ ${esc(a.t)}</button>`:`<button class="btn btn-p btn-sm" data-att="${p.id}">เช็กชื่อ</button>`):''}
+    const st=cfDate(icDate,p.id)[icShift];
+    return `<li class="${st==='ok'?'cfdone':st?'cfabs':''}">${p.id===ic?'<span class="ic">★</span>':''}<span class="nmx">${esc(p.name)}<small>${esc(posLbl(p))}${tg.length?' · '+tg.join(' · '):''}${a?' · เช็กชื่อ '+esc(a.t):''}</small></span>
+      <span class="acts">${canConfirm(icDate)?(st==='ok'?`<button class="btn btn-o btn-sm cfok" data-cfclr="${icShift}" data-cfid="${p.id}" data-cfd="${icDate}" title="แตะเพื่อยกเลิก">✓ ขึ้นแล้ว</button>`:st?`<button class="btn btn-o btn-sm cfab" data-cfno="${icShift}" data-cfid="${p.id}" data-cfd="${icDate}" title="แตะเพื่อเปลี่ยนเหตุผล">✕ ${esc(rsnLbl(st))}</button>`:`<button class="btn btn-p btn-sm" data-cfok="${icShift}" data-cfid="${p.id}" data-cfd="${icDate}">✓ ขึ้นจริง</button><button class="btn btn-o btn-sm" data-cfno="${icShift}" data-cfid="${p.id}" data-cfd="${icDate}">✕ ไม่ขึ้น</button>`):''}
       ${p.id!==ic&&near&&nurse(p)?`<button class="btn btn-o btn-sm" data-star="${p.id}" title="ตั้งเป็นหัวหน้าเวร">★</button>`:''}
-      ${near?`<button class="btn btn-o btn-sm" data-rep="${p.id}">เปลี่ยนตัว</button>`:''}</span></li>`}).join('')||'<li class="empty">ยังไม่มีคนในเวรนี้</li>';
+      ${near&&!st?`<button class="btn btn-o btn-sm" data-rep="${p.id}">เปลี่ยนตัว</button>`:''}</span></li>`}).join('')||'<li class="empty">ยังไม่มีคนในเวรนี้</li>';
+  const pend=tm.filter(p=>!cfDate(icDate,p.id)[icShift]),okN=tm.filter(p=>cfDate(icDate,p.id)[icShift]==='ok').length,abN=tm.length-pend.length-okN;
+  $('cfBar').innerHTML=tm.length?`<span>ยืนยันแล้ว <b>${okN}</b> · ไม่ได้ขึ้น <b style="color:#c62828">${abN}</b> · รอยืนยัน <b>${pend.length}</b></span>${pend.length&&canConfirm(icDate)?`<button class="btn btn-p btn-sm" id="cfAll">✓ ยืนยันที่เหลือทั้งหมด (${pend.length})</button>`:''}`:'';
+  const ca=$('cfAll');if(ca)ca.onclick=()=>confirmItems(icDate,pend.map(p=>({staffId:p.id,shift:icShift,status:'ok'})),`ยืนยันขึ้นเวร${SN[icShift]} ${pend.length} คนแล้ว`);
   $('addMan').disabled=$('swapDay').disabled=!near;
   const prev=icShift==='N'?{d:addD(icDate,-1),s:'A'}:{d:icDate,s:icShift==='M'?'N':'M'};
   const ph=((D.days[prev.d]||{})[prev.s])||{};
