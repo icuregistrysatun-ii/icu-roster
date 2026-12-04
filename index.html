@@ -563,7 +563,7 @@ $('lShow').onclick=()=>{const i=$('lPass');i.type=i.type==='password'?'text':'pa
 $('loginForm').addEventListener('submit',async e=>{e.preventDefault();const u=$('lUser').value.trim(),p=$('lPass').value;
   if(!u||!p){$('lErr').textContent='กรุณากรอกชื่อผู้ใช้และรหัสผ่าน';$('lErr').style.display='block';return}
   const b=$('lBtn');b.disabled=true;b.textContent='กำลังเข้าสู่ระบบ…';$('lErr').style.display='none';
-  try{const r=await api('login',{username:u,password:p});SESS={sid:r.sid,exp:r.exp,user:r.user};ls.set(LSK+'-sess',SESS);$('lPass').value='';await start()}
+  try{const r=await api('login',{username:u,password:p});if(!r||!r.sid)throw Error('Apps Script ยังรันโค้ดเวอร์ชันเก่า — ไปที่ Deploy → Manage deployments → ✎ → Version: New → Deploy');SESS={sid:r.sid,exp:r.exp,user:r.user};ls.set(LSK+'-sess',SESS);$('lPass').value='';await start()}
   catch(err){$('lErr').textContent=errMsg(err);$('lErr').style.display='block'}
   b.disabled=false;b.textContent='เข้าสู่ระบบ'});
 $('logout').onclick=async()=>{if(dirty.size||cfgDirty)await flush();try{await api('logout')}catch(e){}toLogin('ออกจากระบบแล้ว')};
