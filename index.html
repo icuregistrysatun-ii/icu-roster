@@ -302,6 +302,7 @@ textarea.ho{min-height:140px;background:#fff}
 @keyframes sp{to{transform:rotate(360deg)}}
 #boot{display:flex;align-items:center;justify-content:center;min-height:100vh;gap:10px;color:var(--g800)}
 .pt td,.pt th{text-align:left!important;white-space:normal!important}.pt tbody tr:nth-child(even) td{background:none}.pt tbody tr{border-bottom:1px solid var(--g100)}
+@media(max-width:767px){.sidebar{z-index:170;top:0;padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:env(safe-area-inset-bottom)}.overlay-sb{z-index:165}}
 </style>
 </head>
 <body>
@@ -312,12 +313,12 @@ textarea.ho{min-height:140px;background:#fff}
   <form class="config-box" id="loginForm">
     <div class="c-icon"><svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V9h14v11zM7 11h5v5H7z"/></svg></div>
     <div class="c-title">ICU Personnel</div>
-    <div class="c-sub">เข้าสู่ระบบด้วยบัญชีเดียวกับ ICU Registry</div>
+    <div class="c-sub">ตารางเวรพยาบาล ICU</div>
     <div class="err-box" id="lErr"></div>
     <div class="fg"><label for="lUser">ชื่อผู้ใช้</label><input id="lUser" autocomplete="username" autocapitalize="off"></div>
     <div class="fg"><label for="lPass">รหัสผ่าน</label><div class="pw"><input id="lPass" type="password" autocomplete="current-password"><button type="button" id="lShow">แสดง</button></div></div>
     <button class="btn-big" id="lBtn">เข้าสู่ระบบ</button>
-    <div class="login-foot">ยังไม่มีบัญชี? สมัครในแอป ICU Registry แล้วรอ Admin อนุมัติ</div>
+    <div class="login-foot">ยังไม่มีบัญชีหรือลืมรหัสผ่าน? ติดต่อหัวหน้าตึก</div>
   </form>
 </div>
 
@@ -342,7 +343,7 @@ textarea.ho{min-height:140px;background:#fff}
     <div class="nav-sec ad-only">ผู้ดูแล</div>
     <button class="nav-item ad-only" data-s="staff"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>รายชื่อพยาบาล</button>
     <button class="nav-item ad-only" data-s="settings"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z"/></svg>ตั้งค่า</button>
-    <div class="sb-user"><span class="av" id="sbAv">?</span><span class="nmx"><span id="sbName"></span><small id="sbRole"></small></span><button class="btn btn-o btn-sm" id="logout">ออก</button></div>
+    <div class="sb-user"><span class="av" id="sbAv">?</span><span class="nmx"><span id="sbName"></span><small id="sbRole"></small></span><button class="btn btn-o btn-sm btn-ic" id="chpw" title="เปลี่ยนรหัสผ่าน" aria-label="เปลี่ยนรหัสผ่าน">🔑</button><button class="btn btn-o btn-sm" id="logout">ออก</button></div>
   </nav>
 
   <main class="main">
@@ -442,11 +443,12 @@ textarea.ho{min-height:140px;background:#fff}
         <form class="card" id="addf">
           <div class="ct">เพิ่มพยาบาล</div>
           <div class="fg"><label for="nName">ชื่อที่แสดงในตาราง</label><input id="nName" autocomplete="off" placeholder="เช่น อรุณี"></div>
-          <div class="fg"><label for="nUser">ชื่อผู้ใช้ ICU Registry</label><input id="nUser" autocomplete="off" autocapitalize="off" placeholder="ใช้ผูกบัญชีตอนล็อกอิน"></div>
+          <div class="fg"><label for="nUser">ชื่อผู้ใช้ (ใช้ล็อกอิน)</label><input id="nUser" autocomplete="off" autocapitalize="off" placeholder="ภาษาอังกฤษ เช่น arunee"></div>
+          <div class="fg"><label for="nPw">รหัสผ่านเริ่มต้น</label><input id="nPw" autocomplete="new-password" placeholder="อย่างน้อย 6 ตัว"></div>
           <div class="fg"><label for="nPos">ตำแหน่ง</label><select id="nPos"><option>RN</option><option>PN</option><option>NA</option></select></div>
           <label class="chk"><input type="checkbox" id="nLead"> เป็นหัวหน้าเวรได้ (In-charge)</label>
           <button class="btn btn-p" style="width:100%;min-height:44px">＋ เพิ่ม</button>
-          <p class="note" style="padding:10px 0 0">ใส่ชื่อผู้ใช้ให้ตรงกับที่ใช้ล็อกอิน ICU Registry เพื่อให้แต่ละคนเห็นเวรของตัวเอง เช็กชื่อ และส่งคำขอได้</p>
+          <p class="note" style="padding:10px 0 0">บอกชื่อผู้ใช้และรหัสเริ่มต้นให้พยาบาลแต่ละคน แล้วให้เปลี่ยนรหัสเองที่ปุ่ม 🔑 หลังล็อกอิน</p>
         </form>
       </div>
     </section>
@@ -470,8 +472,8 @@ textarea.ho{min-height:140px;background:#fff}
         <div class="card">
           <div class="ct">หอผู้ป่วยและสิทธิ์</div>
           <div class="fg"><label for="beds">เตียง (ใช้เมื่อโหลดผู้ป่วยจาก Registry ไม่ได้)</label><input id="beds" placeholder="เช่น 1-12 หรือ 1,2,3,4A"></div>
-          <div class="fg"><label for="admins">ผู้ดูแลตารางเวร (ชื่อผู้ใช้ Registry คั่นด้วย ,)</label><input id="admins" autocapitalize="off" placeholder="เช่น headnurse, supervisor"></div>
-          <p class="note" style="padding:0">Admin ของ ICU Registry เป็นผู้ดูแลตารางเวรอัตโนมัติ</p>
+          <div class="fg"><label for="admins">ผู้ดูแลตารางเวร (ชื่อผู้ใช้ คั่นด้วย ,)</label><input id="admins" autocapitalize="off" placeholder="เช่น headnurse, supervisor"></div>
+          <p class="note" style="padding:0">ผู้ใช้ admin เป็นผู้ดูแลเสมอ · คนในรายชื่อนี้มีสิทธิ์จัดเวรเหมือน admin (มีผลเมื่อล็อกอินครั้งถัดไป)</p>
         </div>
       </div>
     </section>
@@ -499,7 +501,7 @@ const TIME={M:'08.00–16.00',A:'16.00–24.00',N:'24.00–08.00'};
 const PARTS={M:['M'],A:['A'],N:['N'],MA:['M','A'],AN:['A','N'],L:[]};
 const RQ={O:'ขอหยุด',M:'ขอเวรเช้า',A:'ขอเวรบ่าย',N:'ขอเวรดึก'};
 const STL={pending:'รออนุมัติ',approved:'อนุมัติแล้ว',rejected:'ไม่อนุมัติ'};
-const ERR={FORBIDDEN:'ไม่มีสิทธิ์ทำรายการนี้',CONFLICT:'มีคนแก้ข้อมูลนี้ไปแล้ว — โหลดข้อมูลล่าสุดให้แล้ว',REG_AUTH:'เซสชัน ICU Registry หมดอายุ — กรุณาออกจากระบบแล้วเข้าใหม่',AUTH_REQUIRED:'หมดเวลาเข้าสู่ระบบ กรุณาเข้าสู่ระบบใหม่'};
+const ERR={FORBIDDEN:'ไม่มีสิทธิ์ทำรายการนี้',CONFLICT:'มีคนแก้ข้อมูลนี้ไปแล้ว — โหลดข้อมูลล่าสุดให้แล้ว',REG_AUTH:'ICU Registry ปฏิเสธบัญชีดึงผู้ป่วย — ให้ผู้ดูแลเช็ก REG_USER / REG_PASS',NO_REG_ACCOUNT:'ยังไม่ได้ตั้งค่าการดึงผู้ป่วยจาก ICU Registry',AUTH_REQUIRED:'หมดเวลาเข้าสู่ระบบ กรุณาเข้าสู่ระบบใหม่'};
 const has=(v,s)=>!!v&&(PARTS[v]||[]).includes(s);
 const works=v=>!!v&&v!=='L';
 const MON=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
@@ -566,6 +568,10 @@ $('loginForm').addEventListener('submit',async e=>{e.preventDefault();const u=$(
   try{const r=await api('login',{username:u,password:p});if(!r||!r.sid)throw Error('Apps Script ยังรันโค้ดเวอร์ชันเก่า — ไปที่ Deploy → Manage deployments → ✎ → Version: New → Deploy');SESS={sid:r.sid,exp:r.exp,user:r.user};ls.set(LSK+'-sess',SESS);$('lPass').value='';await start()}
   catch(err){$('lErr').textContent=errMsg(err);$('lErr').style.display='block'}
   b.disabled=false;b.textContent='เข้าสู่ระบบ'});
+$('chpw').onclick=()=>{closeSb();if(U.username.toLowerCase()==='admin')return toast('รหัสของ admin เปลี่ยนได้ที่ Apps Script → Script properties → ADMIN_PASSWORD',1);
+  openModal('เปลี่ยนรหัสผ่าน',`<form id="cpf"><div class="fg"><label for="cpO">รหัสผ่านเดิม</label><input id="cpO" type="password" autocomplete="current-password"></div><div class="fg"><label for="cpN">รหัสผ่านใหม่ (อย่างน้อย 6 ตัว)</label><input id="cpN" type="password" autocomplete="new-password"></div><div class="fg"><label for="cpC">ยืนยันรหัสผ่านใหม่</label><input id="cpC" type="password" autocomplete="new-password"></div><button class="btn btn-p" style="width:100%;min-height:44px">บันทึกรหัสใหม่</button></form>`);
+  $('cpf').addEventListener('submit',async e=>{e.preventDefault();if($('cpN').value.length<6)return toast('รหัสผ่านใหม่ต้องยาวอย่างน้อย 6 ตัว',1);if($('cpN').value!==$('cpC').value)return toast('รหัสผ่านใหม่ไม่ตรงกัน',1);
+    try{await api('changePassword',{old:$('cpO').value,password:$('cpN').value});closeModal();toast('เปลี่ยนรหัสผ่านแล้ว ✓')}catch(err){toast(errMsg(err),1)}})};
 $('logout').onclick=async()=>{if(dirty.size||cfgDirty)await flush();try{await api('logout')}catch(e){}toLogin('ออกจากระบบแล้ว')};
 
 async function start(){
@@ -618,7 +624,7 @@ function renderToday(){
   $('hName').textContent='สวัสดี '+U.fullname;$('hDate').textContent=thd(t0);
   $('hRole').textContent=roleLabel();$('hRole').className='role'+(isAdmin()?' ad':'');
   let h='';
-  if(!me){h=`<div class="banner">${isAdmin()?'บัญชีนี้เป็นผู้ดูแล ไม่ได้อยู่ในรายชื่อเวร — ':''}ยังไม่ได้ผูกบัญชี <b>${esc(U.username)}</b> กับรายชื่อในตารางเวร ${isAdmin()?'ใส่ชื่อผู้ใช้ในหน้า "รายชื่อพยาบาล"':'แจ้งหัวหน้าตึกให้ใส่ชื่อผู้ใช้นี้ในรายชื่อพยาบาล'} เพื่อเห็นเวรของตัวเองและเช็กชื่อได้</div>`}
+  if(!me){h=`<div class="banner">${isAdmin()?'บัญชีนี้เป็นผู้ดูแล ไม่ได้อยู่ในรายชื่อเวร — ':''}ยังไม่ได้ผูกบัญชี <b>${esc(U.username)}</b> กับรายชื่อในตารางเวร ${isAdmin()?'ถ้าคุณขึ้นเวรด้วย ให้ใส่ชื่อผู้ใช้นี้ให้ตัวเองในหน้า "รายชื่อพยาบาล"':'แจ้งหัวหน้าตึก'} เพื่อเห็นเวรของตัวเองและเช็กชื่อได้</div>`}
   else{
     // my shift: show the shift happening now if I'm on it, else today's
     let d=t0,v=val(me.id,t0);
@@ -938,22 +944,34 @@ $('sPrev').onclick=()=>{SMo--;if(SMo<0){SMo=11;SY--}renderSummary()};$('sNext').
 
 /* ======================= STAFF (admin) ======================= */
 function renderStaff(){const s=C().staff;
-  $('nStaff').textContent=`${s.length} คน · หัวหน้าเวรได้ ${s.filter(p=>p.lead).length} · ผูกบัญชีแล้ว ${s.filter(p=>p.user).length}`;
-  $('staff').innerHTML=s.map(p=>`<li><span class="av ${p.pos!=='RN'?'pn':''}">${esc([...p.name][0]||'?')}</span><span class="nmx">${esc(p.name)}<small>${esc(p.pos)} · ${p.user?'👤 '+esc(p.user):'<span style="color:#c62828">ยังไม่ผูกบัญชี</span>'}${p.lead?'<span class="tag">★ หัวหน้าเวร</span>':''}</small></span><button class="btn btn-o btn-ic" data-ren="${p.id}" aria-label="แก้ไข ${esc(p.name)}">✎</button><button class="btn btn-o btn-ic" data-del="${p.id}" aria-label="ลบ ${esc(p.name)}" style="color:#c62828">×</button></li>`).join('')||'<li style="color:var(--gray500)">ยังไม่มีพยาบาล — เพิ่มทางขวา</li>'}
-$('addf').addEventListener('submit',e=>{e.preventDefault();const n=$('nName').value.trim();if(!n)return $('nName').focus();
-  const u=$('nUser').value.trim();if(u&&C().staff.some(p=>(p.user||'').toLowerCase()===u.toLowerCase()))return toast('ชื่อผู้ใช้นี้ผูกกับคนอื่นแล้ว',1);
+  $('nStaff').textContent=`${s.length} คน · หัวหน้าเวรได้ ${s.filter(p=>p.lead).length} · มีรหัสผ่านแล้ว ${s.filter(p=>p.user&&(D.hasPw||[]).includes(p.user.toLowerCase())).length}`;
+  $('staff').innerHTML=s.map(p=>`<li><span class="av ${p.pos!=='RN'?'pn':''}">${esc([...p.name][0]||'?')}</span><span class="nmx">${esc(p.name)}<small>${esc(p.pos)} · ${p.user?'👤 '+esc(p.user)+((D.hasPw||[]).includes(p.user.toLowerCase())?' · 🔑':' · <span style="color:#c62828">ยังไม่ตั้งรหัส</span>'):'<span style="color:#c62828">ยังไม่มีชื่อผู้ใช้</span>'}${p.lead?'<span class="tag">★ หัวหน้าเวร</span>':''}</small></span><button class="btn btn-o btn-ic" data-ren="${p.id}" aria-label="แก้ไข ${esc(p.name)}">✎</button><button class="btn btn-o btn-ic" data-del="${p.id}" aria-label="ลบ ${esc(p.name)}" style="color:#c62828">×</button></li>`).join('')||'<li style="color:var(--gray500)">ยังไม่มีพยาบาล — เพิ่มทางขวา</li>'}
+async function setPw(u,pw){const r=await api('setPassword',{user:u,password:pw});D.hasPw=r.hasPw}
+$('addf').addEventListener('submit',async e=>{e.preventDefault();const n=$('nName').value.trim();if(!n)return $('nName').focus();
+  const u=$('nUser').value.trim().toLowerCase(),pw=$('nPw').value;
+  if(u&&!/^[a-z0-9._-]{3,30}$/.test(u))return toast('ชื่อผู้ใช้ใช้ a-z 0-9 . _ - ยาว 3–30 ตัว',1);
+  if(u==='admin')return toast('ชื่อ admin สงวนไว้สำหรับผู้ดูแล',1);
+  if(u&&C().staff.some(p=>(p.user||'').toLowerCase()===u))return toast('ชื่อผู้ใช้นี้ซ้ำกับคนอื่น',1);
+  if(pw&&pw.length<6)return toast('รหัสผ่านต้องยาวอย่างน้อย 6 ตัว',1);
+  if(pw&&!u)return toast('ใส่ชื่อผู้ใช้ก่อนตั้งรหัสผ่าน',1);
+  if(u&&pw){try{await setPw(u,pw)}catch(err){return toast(errMsg(err),1)}}
   C().staff.push({id:'p'+Date.now().toString(36),name:n.slice(0,40),user:u,pos:$('nPos').value,lead:$('nLead').checked});
-  $('nName').value='';$('nUser').value='';$('nLead').checked=false;queueCfg();renderStaff();toast('เพิ่ม '+n+' แล้ว')});
+  $('nName').value='';$('nUser').value='';$('nPw').value='';$('nLead').checked=false;queueCfg();renderStaff();toast('เพิ่ม '+n+' แล้ว'+(u&&pw?' · ล็อกอินด้วย '+u:''))});
 $('staff').addEventListener('click',e=>{
   const r=e.target.closest('[data-ren]'),x=e.target.closest('[data-del]');
   if(r){const p=byId(r.dataset.ren);
-    openModal('แก้ไขข้อมูลพยาบาล',`<form id="edf"><div class="fg"><label for="eN">ชื่อที่แสดง</label><input id="eN" value="${esc(p.name)}"></div><div class="fg"><label for="eU">ชื่อผู้ใช้ ICU Registry</label><input id="eU" value="${esc(p.user||'')}" autocapitalize="off"></div><div class="fg"><label for="eP">ตำแหน่ง</label><select id="eP">${['RN','PN','NA'].map(o=>`<option${o===p.pos?' selected':''}>${o}</option>`).join('')}</select></div><label class="chk"><input type="checkbox" id="eL"${p.lead?' checked':''}> เป็นหัวหน้าเวรได้ (In-charge)</label><button class="btn btn-p" style="width:100%;min-height:44px">บันทึก</button></form>`);
-    $('edf').addEventListener('submit',ev=>{ev.preventDefault();const v=$('eN').value.trim(),u=$('eU').value.trim();
-      if(u&&C().staff.some(q=>q!==p&&(q.user||'').toLowerCase()===u.toLowerCase()))return toast('ชื่อผู้ใช้นี้ผูกกับคนอื่นแล้ว',1);
-      if(v)p.name=v.slice(0,40);p.user=u;p.pos=$('eP').value;p.lead=$('eL').checked;closeModal();queueCfg();renderStaff()})}
+    openModal('แก้ไขข้อมูลพยาบาล',`<form id="edf"><div class="fg"><label for="eN">ชื่อที่แสดง</label><input id="eN" value="${esc(p.name)}"></div><div class="fg"><label for="eU">ชื่อผู้ใช้ (ใช้ล็อกอิน)</label><input id="eU" value="${esc(p.user||'')}" autocapitalize="off"></div><div class="fg"><label for="eW">ตั้งรหัสผ่านใหม่ / รีเซ็ตรหัส</label><input id="eW" autocomplete="new-password" placeholder="เว้นว่างถ้าไม่เปลี่ยน"></div><div class="fg"><label for="eP">ตำแหน่ง</label><select id="eP">${['RN','PN','NA'].map(o=>`<option${o===p.pos?' selected':''}>${o}</option>`).join('')}</select></div><label class="chk"><input type="checkbox" id="eL"${p.lead?' checked':''}> เป็นหัวหน้าเวรได้ (In-charge)</label><button class="btn btn-p" style="width:100%;min-height:44px">บันทึก</button></form>`);
+    $('edf').addEventListener('submit',async ev=>{ev.preventDefault();const v=$('eN').value.trim(),u=$('eU').value.trim().toLowerCase(),pw=$('eW').value,old=(p.user||'').toLowerCase();
+      if(u&&!/^[a-z0-9._-]{3,30}$/.test(u))return toast('ชื่อผู้ใช้ใช้ a-z 0-9 . _ - ยาว 3–30 ตัว',1);
+      if(u==='admin')return toast('ชื่อ admin สงวนไว้สำหรับผู้ดูแล',1);
+      if(u&&C().staff.some(q=>q!==p&&(q.user||'').toLowerCase()===u))return toast('ชื่อผู้ใช้นี้ซ้ำกับคนอื่น',1);
+      if(pw&&pw.length<6)return toast('รหัสผ่านต้องยาวอย่างน้อย 6 ตัว',1);
+      try{if(u&&pw)await setPw(u,pw);if(old&&old!==u&&(D.hasPw||[]).includes(old))await setPw(old,'')}catch(err){return toast(errMsg(err),1)}
+      if(v)p.name=v.slice(0,40);p.user=u;p.pos=$('eP').value;p.lead=$('eL').checked;closeModal();queueCfg();renderStaff();
+      toast(pw?'บันทึกและตั้งรหัสใหม่แล้ว':old!==u&&u?'เปลี่ยนชื่อผู้ใช้แล้ว — ตั้งรหัสผ่านให้ด้วย':'บันทึกแล้ว')})}
   if(x){const p=byId(x.dataset.del);
     openModal('ยืนยันการลบ',`<p style="margin-bottom:14px">ลบ <b>${esc(p.name)}</b> ออกจากทีม? เวรของคนนี้จะไม่แสดงในตารางอีก</p><div style="display:flex;gap:8px"><button class="btn btn-o" style="flex:1" id="dNo">ยกเลิก</button><button class="btn btn-d" style="flex:1" id="dYes">ลบ</button></div>`);
-    $('dNo').onclick=closeModal;$('dYes').onclick=()=>{C().staff=C().staff.filter(q=>q.id!==p.id);closeModal();queueCfg();renderStaff();toast('ลบ '+p.name+' แล้ว')}}});
+    $('dNo').onclick=closeModal;$('dYes').onclick=()=>{if(p.user&&(D.hasPw||[]).includes(p.user.toLowerCase()))setPw(p.user.toLowerCase(),'').catch(()=>{});C().staff=C().staff.filter(q=>q.id!==p.id);closeModal();queueCfg();renderStaff();toast('ลบ '+p.name+' แล้ว')}}});
 
 /* ======================= SETTINGS (admin) ======================= */
 function renderSettings(){const c=C();['M','A','N'].forEach(s=>{$('n'+s).value=c.need[s];$('r'+s).value=c.needRN[s]});
