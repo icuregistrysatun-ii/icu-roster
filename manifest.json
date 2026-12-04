@@ -1,6 +1,6 @@
 {
-  "name": "ตารางเวร",
-  "short_name": "ตารางเวร",
+  "name": "ICU Personnel",
+  "short_name": "ICU Personnel",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
