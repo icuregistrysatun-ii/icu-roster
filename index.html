@@ -477,6 +477,7 @@ table.rt .tk{min-height:28px;min-width:40px;font-size:13px}
 .c-logo{width:84px;height:84px;border-radius:22px;display:block;margin:0 auto 12px;box-shadow:0 10px 24px rgba(13,60,120,.25)}
 .logo-img{width:40px;height:40px;border-radius:11px;flex:none;box-shadow:0 2px 8px rgba(0,0,0,.25)}
 .dsec{border-top:1px solid #eef1f5;padding-top:8px}.mchk .chk{align-items:flex-start;font-size:14px;line-height:1.4}.dpv{display:block;max-width:100%;max-height:220px;border-radius:10px;margin-top:8px}
+.ckst{font-size:13px;font-weight:800;border-radius:999px;padding:3px 10px;white-space:nowrap}.ckst.y{background:#e3f0fc;color:#1565c0}.ckst.n{background:#ffebee;color:#c62828}
 </style>
 </head>
 <body>
@@ -1551,6 +1552,9 @@ function renderAsg(){
   let h=`<div class="asgHead"><div><div class="asgT">Assign เวร${SN[s]}</div><div class="asgD">${thd(d)} · ${TIME[s]} น.</div></div><div class="asgR">${ic?`<span class="ic">★ อินชาร์จ ${esc(byId(ic).name)}</span>`:''}<small>${wait?`เวร${SN[wait.s]}จะแสดงเมื่ออินชาร์จกด assign (หรือ ${wait.force} น.)`:'assign ล่าสุด'}</small></div></div>`;
   const dr=docOn(s==='N'&&new Date().getHours()>=17?today():d);if(dr.length)h+=`<div class="docline">🩺 แพทย์ราว ICU: <b>${dr.map(x=>esc(x.name)).join(', ')}</b></div>`;
   h+='<div id="asgCen" style="margin-bottom:12px"></div>';
+  {const G=checksOf().filter(g=>!g.ic),ck=sh.chk||{},can=icOk()||!!(me&&(has(val(me.id,d),s)||pres(val(me.id,d),s))),open=!sh.lock&&isNear(d);
+   if(G.length)h+=`<div class="card" style="margin-bottom:12px"><div class="ct">เช็คประจำเวร${SN[s]} — Defib · รถ Emergency</div><div class="ckgrid">${G.map(g=>{const c=ck[g.id],fm=g.id==='defib'?dfLine(g,d,s):{},ok=!!(c||fm.ok),who=resp(sh,g);
+     return `<div class="ckrow${c?(c.ok?' ok':' bad'):fm.ok?' ok':''}"><div class="ckl"><b>${ckName(g)}</b><small>${fm.h||''}${fm.h&&!c?'':ckSum(g,c)}${who?'<br><span class="resp">👤 '+who+'</span>':''}</small></div>${can&&open?`<span class="ubtns"><button class="btn ${ok?'btn-o':'btn-p'} btn-sm" data-ack="${esc(g.id)}">${ok?(g.id==='defib'?'เช็คเพิ่ม':'✎ แก้'):'เช็ค'}</button></span>`:`<span class="ckst ${ok?'y':'n'}">${ok?'✓ เช็คแล้ว':'✗ ยังไม่เช็ค'}</span>`}</div>`}).join('')}</div></div>`}
   if(!tm.length)h+='<div class="banner">ยังไม่มีคนในเวรนี้</div>';
   else if(!Object.keys(as).length)h+='<div class="banner">อินชาร์จยังไม่ได้ assign เตียงเวรนี้</div>';
   const card=p=>{const B=sortB(byP[p.id]||[]),myT=T.filter(t=>du[t.k]===p.id),st=cfDate(d,p.id)[s],ab=absent({[s]:st},s);
@@ -1562,7 +1566,8 @@ function renderAsg(){
   const all=bedList().map(b=>b.key),un=all.filter(b=>!as[b]);
   if(Object.keys(as).length&&un.length)h+=`<div class="card" style="margin-top:12px"><div class="ct">เตียงที่ยังไม่มีคนดูแล (${un.length})</div><div class="beds">${sortB(un).map(b=>{const x=pt(b);return `<span class="bed">เตียง ${esc(bed(b))}${x?`<small>${esc(x.name||'')}</small>`:''}</span>`}).join('')}</div></div>`;
   if(sh.handover)h+=`<div class="card" style="margin-top:12px"><div class="ct">บันทึกส่งเวร</div><div style="white-space:pre-wrap">${esc(sh.handover)}</div></div>`;
-  $('asgBody').innerHTML=h;renderCen('asgCen',d,s)}
+  $('asgBody').innerHTML=h;renderCen('asgCen',d,s);
+  $('asgBody').querySelectorAll('[data-ack]').forEach(b=>b.onclick=()=>{const g=checksOf().find(x=>x.id===b.dataset.ack);if(g){icDate=d;icShift=s;ckModal(g)}})}
 let asgPoll=0;setInterval(()=>{if(curSec!=='asg')return;const a=asgShift();if(a.d+a.s!==asgKey)return renderAsg();
   if(a.wait&&a.wait.from<=new Date().toTimeString().slice(0,5)&&++asgPoll%4===0)reload(true)},30000);
 function draft(){const k=icDate+icShift;if(!drafts[k]||!drafts[k].dirty){const sh=((D.days[icDate]||{})[icShift])||{};
@@ -1635,23 +1640,24 @@ const ckName=g=>'เช็ค'+(/^[A-Za-z0-9]/.test(g.name)?' ':'')+g.name;
 function prevRows(id){const pv=prevOf(icDate,icShift),c=(shOf(pv.d,pv.s).chk||{})[id];return c&&c.rows||[]}
 function ckSum(g,c){if(!c)return 'ยังไม่ได้เช็ค';
   const r=(c.rows||[]).map(x=>g.type==='unit'?`${x.ok?'✓':'✗'} ${esc(x.n)}${x.note?' ('+esc(x.note)+')':''}`:`${esc(x.n)} ${x.left}${x.q?'/'+x.q:''}`).join(' · ');
-  return `${c.ok?'✓ ปกติ':'⚠ พบปัญหา'}${c.note?' · '+esc(c.note):''}${r?'<br>'+r:''}<br>${esc(c.by||'')} ${esc(c.at||'')} น.${c.tg?' · 📨 Telegram':''}`}
+  return `${c.ok?'✓ ปกติ':'⚠ พบปัญหา'}${c.note?' · '+esc(c.note):''}${r?'<br>'+r:''}<br>${esc(c.by||'')} ${esc(c.at||'')} น.`}
 function renderChk(){
   const sh=shOf(icDate,icShift),ck=sh.chk||{},ed=icEdit(),G=checksOf();
   $('chk').innerHTML=G.map(g=>{const c=ck[g.id];
     const who=g.ic?'อินชาร์จเช็คเอง':resp(sh,g),fm=g.id==='defib'?dfLine(g):'';
     return `<div class="ckrow${c?(c.ok?' ok':' bad'):fm.ok?' ok':''}"><div class="ckl"><b>${ckName(g)}</b><small>${fm.h||''}${fm.h&&!c?'':ckSum(g,c)}${who?'<br><span class="resp">👤 '+who+'</span>':''}</small></div>
-      ${ed?`<span class="ubtns"><button class="btn ${c?'btn-o':'btn-p'} btn-sm" data-ckg="${esc(g.id)}">${c?'✎ แก้':'เช็ค'}</button>${c?`<button class="btn btn-o btn-sm" data-ckclr="${esc(g.id)}">ล้าง</button>`:''}</span>`:''}</div>`}).join('')+
-    `<div class="note" style="padding:6px 0 0;grid-column:1/-1">เวร${SN[icShift]} ${ths(icDate)} · เช็คแล้ว ${G.filter(g=>ck[g.id]).length}/${G.length} — ผลเช็คส่งเข้า Telegram อัตโนมัติ (ถ้าตั้งค่าไว้)</div>`}
+      ${!g.ic?`<span class="ckst ${c||fm.ok?'y':'n'}">${c||fm.ok?'✓ เช็คแล้ว':'✗ ยังไม่เช็ค'}</span>`:ed?`<span class="ubtns"><button class="btn ${c?'btn-o':'btn-p'} btn-sm" data-ckg="${esc(g.id)}">${c?'✎ แก้':'เช็ค'}</button>${c?`<button class="btn btn-o btn-sm" data-ckclr="${esc(g.id)}">ล้าง</button>`:''}</span>`:''}</div>`}).join('')+
+    `<div class="note" style="padding:6px 0 0;grid-column:1/-1">เวร${SN[icShift]} ${ths(icDate)} · เช็คแล้ว ${G.filter(g=>ck[g.id]||g.id==='defib'&&dfLine(g).ok).length}/${G.length} · Defib และรถ Emergency ให้คนที่ได้รับมอบหมายเช็คในหน้า Assign</div>`}
 async function doCheck(item,body){
-  try{D.days[icDate]=await api('check',Object.assign({date:icDate,shift:icShift,item},body));toast(body.clear?'ล้างผลเช็คแล้ว':'บันทึกผลเช็คแล้ว ✓')}catch(e){toast(errMsg(e),1)}if(curSec==='today')renderToday();else renderIC()}
+  try{D.days[icDate]=await api('check',Object.assign({date:icDate,shift:icShift,item},body));toast(body.clear?'ล้างผลเช็คแล้ว':'บันทึกผลเช็คแล้ว ✓')}catch(e){toast(errMsg(e),1)}if(curSec==='today')renderToday();else if(curSec==='asg')renderAsg();else renderIC()}
 const nm=id=>{const p=byId(id);return p?p.name.replace(/^(นางสาว|นาง|นาย)/,''):'?'};
 function resp(sh,g){const d=sh.duty||{};return g.type==='unit'?g.items.map((it,i)=>d[g.id+':'+i]?`${esc(it.n)}: ${esc(nm(d[g.id+':'+i]))}`:'').filter(Boolean).join(' · '):d[g.id]?esc(nm(d[g.id])):''}
 /* Defib: อ่านจากชีทฟอร์ม */
 const DF={},dfBusy={};
-async function loadDF(d,s,refresh){const k=d+s;if(dfBusy[k])return;dfBusy[k]=1;try{DF[k]=await api('defibForm',{date:d,shift:s,refresh:!!refresh})}catch(e){DF[k]={err:errMsg(e)}}dfBusy[k]=0;if(curSec==='ic')renderChk();else if(curSec==='today')renderToday()}
+const rerenderCk=()=>{if(curSec==='ic')renderChk();else if(curSec==='today')renderToday();else if(curSec==='asg')renderAsg()};
+async function loadDF(d,s,refresh){const k=d+s;if(dfBusy[k])return;dfBusy[k]=1;try{DF[k]=await api('defibForm',{date:d,shift:s,refresh:!!refresh})}catch(e){DF[k]={err:errMsg(e),_t:Date.now()}}dfBusy[k]=0;rerenderCk()}
 const numOf=x=>(String(x).match(/(\d+)(?!.*\d)/)||[])[1];
-function dfLine(g,d,s){d=d||icDate;s=s||icShift;const r=DF[d+s];if(!r){if(isNear(d))loadDF(d,s);return {h:''}}
+function dfLine(g,d,s){d=d||icDate;s=s||icShift;const r=DF[d+s];if(!r||r.err&&Date.now()-r._t>20e3){if(isNear(d))loadDF(d,s);if(!r)return {h:''}}
   if(r.none)return {h:''};if(r.err)return {h:`<span style="color:#c62828">${esc(r.err)}</span><br>`};
   const L=r.list||[],hit=g.items.map(it=>{const n=numOf(it.n);return L.filter(x=>!x.mc||g.items.length===1||numOf(x.mc)===n)});
   const ok=hit.every(x=>x.length);
@@ -1721,7 +1727,7 @@ async function defibModal(g,n){
       else if(c.type==='file'){if(pics[c.i])files[c.i]={data:pics[c.i]};else if(c.req)return toast('กรุณาถ่ายรูป: '+L,1)}}
     $('dfGo').disabled=true;$('dfGo').textContent='กำลังบันทึก…';
     try{DF[d+s]=await api('defibSubmit',{date:d,shift:s,n,ans,files,summary:sum.join('\n'),bad});closeModal();toast(`บันทึกเช็ค Defib เครื่องที่ ${n} แล้ว ✓`)}catch(e){toast(errMsg(e),1);$('dfGo').disabled=false;$('dfGo').textContent='บันทึกผลเช็ค Defib';return}
-    if(curSec==='today')renderToday();else renderIC()}}
+    if(curSec==='today')renderToday();else if(curSec==='asg')renderAsg();else renderIC()}}
 function ckModal(g){
   if(g.id==='defib'&&!g._manual)return defibModal(g);
   const cur=(shOf(icDate,icShift).chk||{})[g.id],old=cur&&cur.rows||[],pr=prevRows(g.id),find=(L,n)=>L.find(x=>x.n===n);
@@ -1739,7 +1745,7 @@ function ckModal(g){
   const bad=cur&&!cur.ok&&g.type!=='unit';
   h+=`${g.type==='unit'?'':`<label class="chk" style="margin-top:10px"><input type="checkbox" id="ckBad"${bad?' checked':''}> พบปัญหา / จำนวนไม่ตรง</label>`}
     <label class="fg"><span>หมายเหตุ</span><input id="ckNote" value="${esc(cur&&cur.note||'')}" placeholder="เช่น เบิกเพิ่มแล้ว, ส่งซ่อม"></label>
-    <button class="btn btn-p" style="width:100%;min-height:46px" id="ckGo">บันทึก + แจ้ง Telegram</button>`;
+    <button class="btn btn-p" style="width:100%;min-height:46px" id="ckGo">บันทึก</button>`;
   openModal(`${ckName(g)} · เวร${SN[icShift]} ${ths(icDate)}`,h);
   const lim=q=>{q.querySelectorAll('tr[data-i]').forEach(tr=>{const a=+tr.querySelector('[data-has]').value||0,u=+tr.querySelector('[data-use]').value||0,l=Math.round((a-u)*100)/100,it=g.items[+tr.dataset.i];
     const td=tr.querySelector('[data-left]');td.textContent=l<0?'!':l;td.className='lf'+(l<0||it.q&&l<it.q?' low':'')})};
@@ -1762,7 +1768,7 @@ function renderLockBan(){
   const u=sh.unreq;
   $('lockBan').innerHTML=`<div class="lockban"><div>🔒 <b>เวร${SN[icShift]} ${ths(icDate)} ล็อกแล้ว</b> · ยืนยันโดย ${esc(sh.lock.by)} ${esc(sh.lock.at)} น. — ${isAdmin()?'ผู้ดูแลระบบแก้ไขได้':'แก้ไขไม่ได้'}${u?`<br><small>📝 ขอแก้ไขโดย ${esc(u.by)} ${esc(u.at)} น.: ${esc(u.why)} — รอผู้ดูแลอนุมัติ</small>`:''}</div>
     <span class="ubtns">${isAdmin()?`<button class="btn btn-o btn-sm" data-unl="1">ปลดล็อก</button>${u?'<button class="btn btn-o btn-sm" data-unl="0">ไม่อนุมัติ</button>':''}`:u?'<button class="btn btn-o btn-sm" id="ureqX">ยกเลิกคำขอ</button>':'<button class="btn btn-p btn-sm" id="ureq">📝 ขอแก้ไข</button>'}</span></div>`;
-  const r=$('ureq');if(r)r.onclick=()=>{openModal('ขอแก้ไขเวรที่ล็อกแล้ว',`<div class="info">เวร${SN[icShift]} ${thd(icDate)}<br>ผู้ดูแลระบบจะได้รับคำขอ (และแจ้งใน Telegram) เมื่ออนุมัติแล้วเวรนี้จะกลับมาแก้ไขได้</div><label class="fg"><span>ต้องการแก้อะไร / เพราะอะไร</span><textarea id="uWhy" rows="3" style="width:100%"></textarea></label><button class="btn btn-p" style="width:100%;min-height:46px" id="uGo">ส่งคำขอ</button>`);
+  const r=$('ureq');if(r)r.onclick=()=>{openModal('ขอแก้ไขเวรที่ล็อกแล้ว',`<div class="info">เวร${SN[icShift]} ${thd(icDate)}<br>ผู้ดูแลระบบจะได้รับคำขอ เมื่ออนุมัติแล้วเวรนี้จะกลับมาแก้ไขได้</div><label class="fg"><span>ต้องการแก้อะไร / เพราะอะไร</span><textarea id="uWhy" rows="3" style="width:100%"></textarea></label><button class="btn btn-p" style="width:100%;min-height:46px" id="uGo">ส่งคำขอ</button>`);
     $('uGo').onclick=async()=>{const w=$('uWhy').value.trim();if(!w)return toast('กรุณาใส่เหตุผล',1);try{D.days[icDate]=await api('unlockReq',{date:icDate,shift:icShift,why:w});toast('ส่งคำขอแก้ไขแล้ว — รอผู้ดูแลอนุมัติ')}catch(e){toast(errMsg(e),1)}closeModal();renderIC()}};
   const x=$('ureqX');if(x)x.onclick=async()=>{try{D.days[icDate]=await api('unlockReq',{date:icDate,shift:icShift,cancel:true});toast('ยกเลิกคำขอแล้ว')}catch(e){toast(errMsg(e),1)}renderIC()};
 }
