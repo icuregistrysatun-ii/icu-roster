@@ -10,8 +10,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="ICU Personnel">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png?v=3">
+<link rel="apple-touch-icon" href="icon-512.png?v=3">
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -189,7 +189,7 @@ td{border-bottom:1px solid var(--g100);vertical-align:middle}
 .mnote{font-size:12px;color:var(--gray500);margin-top:-4px;margin-bottom:10px}
 textarea{width:100%;min-height:220px;border:1.5px solid var(--g200);border-radius:8px;padding:10px;font:13px/1.6 'Sarabun',sans-serif;background:var(--g50)}
 .toast{position:fixed;bottom:20px;right:12px;z-index:999;background:var(--pri-d);color:#fff;padding:10px 16px;border-radius:9px;font-size:14px;font-weight:500;box-shadow:0 8px 24px rgba(0,0,0,.2);transform:translateY(80px);opacity:0;transition:all .3s;max-width:calc(100vw - 24px)}
-.toast.show{transform:none;opacity:1}.toast.err{background:#c62828}
+.toast{pointer-events:none}.toast.show{transform:none;opacity:1}.toast.err{background:#c62828}
 @media(max-width:767px){
   .sidebar{transform:translateX(calc(-1 * var(--sw)))}
   .sidebar.open{transform:none;box-shadow:4px 0 20px rgba(0,0,0,.15)}
@@ -469,6 +469,14 @@ table.rt .tk{min-height:28px;min-width:40px;font-size:13px}
 .opts button.on{background:#1e88e5;color:#fff;border-color:#1e88e5}
 .rdays{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:6px}.rdays button{min-height:44px;border:1.5px solid #d6e6f7;border-radius:8px;background:#fff;font:inherit;font-weight:700;line-height:1.1}
 .rdays button small{display:block;font-size:10.5px;font-weight:500;color:#78909c}.rdays button.on{background:#7b1fa2;border-color:#7b1fa2;color:#fff}.rdays button.on small{color:#fff}
+
+.sumtx{white-space:pre-wrap;font-family:inherit;font-size:15.5px;line-height:1.6;background:#f4f8fd;border:1.5px solid #d6e6f7;border-radius:12px;padding:10px 14px;margin:6px 0;color:#0d2a4f}
+.cdet{margin-top:6px}.cdet summary{cursor:pointer;font-weight:700;color:#1a5fa8;padding:4px 0}
+.sumtx{width:100%;margin-top:6px;border:1.5px solid #b9d3f0;border-radius:10px;padding:10px 12px;font:inherit;font-size:15px;line-height:1.6;background:#f8fbff;resize:vertical}
+.seg2.wrap{flex-wrap:wrap}.seg2.wrap button{flex:1 1 auto;padding:6px 12px}.seg2 button.on.badopt{background:#e53935;border-color:#e53935}.fg .fl{display:flex;align-items:center;gap:8px;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:4px}.mchk{display:grid;gap:4px}
+.c-logo{width:84px;height:84px;border-radius:22px;display:block;margin:0 auto 12px;box-shadow:0 10px 24px rgba(13,60,120,.25)}
+.logo-img{width:40px;height:40px;border-radius:11px;flex:none;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.dsec{border-top:1px solid #eef1f5;padding-top:8px}.mchk .chk{align-items:flex-start;font-size:14px;line-height:1.4}.dpv{display:block;max-width:100%;max-height:220px;border-radius:10px;margin-top:8px}
 </style>
 </head>
 <body>
@@ -477,7 +485,7 @@ table.rt .tk{min-height:28px;min-width:40px;font-size:13px}
 <!-- LOGIN -->
 <div id="loginPage">
   <form class="config-box" id="loginForm">
-    <div class="c-icon"><svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V9h14v11zM7 11h5v5H7z"/></svg></div>
+    <img src="icon-192.png?v=3" alt="" class="c-logo">
     <div class="c-title">ICU Personnel</div>
     <div class="c-sub">ตารางเวรพยาบาล ICU</div>
     <div class="err-box" id="lErr"></div>
@@ -526,7 +534,7 @@ table.rt .tk{min-height:28px;min-width:40px;font-size:13px}
   <div class="topbar">
     <div class="tl">
       <button class="burger" id="burger" aria-label="เมนู">☰</button>
-      <div class="logo"><svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V9h14v11zM7 11h5v5H7z"/></svg></div>
+      <img class="logo-img" src="icon-192.png?v=3" alt="">
       <div><div class="t1">ICU Personnel</div></div>
     </div>
     <div class="tr"><div class="sync" id="sync"><i></i><span id="syncT">ออนไลน์</span></div><button class="tbtn" id="refresh" aria-label="โหลดข้อมูลล่าสุด">↻</button></div>
@@ -1443,6 +1451,23 @@ const EVL=[['new','รับใหม่'],['tin','รับย้าย'],['wel
 async function loadCen(d,s,refresh){const k=d+s;if(cenBusy[k])return;cenBusy[k]=1;
   try{CEN[k]=await api('census',{date:d,shift:s,refresh:!!refresh});CEN[k]._t=Date.now()}catch(e){CEN[k]={err:errMsg(e),_t:Date.now()}}cenBusy[k]=0;
   if(curSec==='asg')renderAsg();else if(curSec==='ic')renderCen('icCen',icDate,icShift)}
+const TTL={RN:'พว',NA:'ผช',PA:'พนง',CL:'แม่บ้าน'};
+const short=p=>{const n=String(p.name||'').replace(/^(นางสาว|น\.ส\.|นาง|นาย|พว\.?|ผช\.?)\s*/,'').trim();return n.split(/\s+/)[0]||n};
+const dash=n=>n?n:'-';
+const BIGR=['MDR','Fall สูง','แผลกดทับ','NEWS2 ≥7','CPR'];
+function autoRisk(c){const L=(c.list||[]).map(p=>({p,r:(p.risks||[]).filter(x=>BIGR.includes(x))})).filter(x=>x.r.length);return L.length?'Risk: '+L.map(({p,r})=>`${p.bed?'เตียง '+p.bed:'HN '+p.hn} ${r.join(', ')}`).join(' ; '):'No risk'}
+function cenText(c,d,s){
+  const L=[],bw=(c.book||[]).filter(x=>x.status==='wait'),ev=c.ev||{},n=k=>(ev[k]||{s:[]}).s.length,br=c.breath||{},pt=c.ptype||{};
+  L.push(`ยอด ${c.admit}${bw.length?` จอง ${bw.length} (${bw.map(x=>x.dx||x.name).filter(Boolean).join(', ')})`:' ไม่มีจอง'}`);
+  let i=0;C().staff.filter(p=>p.cat!=='CL').forEach(p=>{const v=val(p.id,d),T=toks(v);if(!T.some(t=>info(t).b===s&&info(t).k==='ot'))return;
+    const solo=!['N','M','A'].some(x=>x!==s&&pres(v,x));L.push(`${solo?'Off OT':'OT'} ${++i} ${TTL[p.cat]||''} ${short(p)}`.replace(/\s+/g,' '))});
+  const P=Object.keys(pt).sort((a,b)=>pt[b]-pt[a]);if(P.length)L.push(P.map(k=>`${k} ${pt[k]}`).join(' , '));
+  L.push(`รับใหม่/รับย้าย  ${dash(n('new'))} / ${dash(n('tin'))} ราย`);
+  L.push(`จำหน่าย/ย้าย  ${dash(n('dead')+n('refer')+n('ama')+n('pall'))} / ${dash(n('well')+n('bed'))} ราย`);
+  const BL={Ventilator:'Vent',HFNC:'HFNC',Canular:'canular',BiPAP:'BiPAP','T-piece':'T-piece'},B=Object.keys(BL).filter(k=>br[k]);
+  if(B.length)L.push(B.map(k=>`${BL[k]} ${br[k]}`).join(' ,  '));
+  L.push(shOf(d,s).rnote||autoRisk(c));
+  return L.join('\n')}
 function renderCen(el,d,s){
   const k=d+s,c=CEN[k];if(!c||Date.now()-c._t>90e3)loadCen(d,s);
   if(!c){$(el).innerHTML='<div class="card"><div class="note"><span class="spin"></span> กำลังโหลดยอดผู้ป่วยจาก ICU Registry…</div></div>';return}
@@ -1450,6 +1475,8 @@ function renderCen(el,d,s){
   let h='<div class="card cen">';
   if(c.err)h+=`<div class="banner">${esc(c.err)}</div>`;
   else{
+    const tx=cenText(c,d,s),rn=shOf(d,s).rnote;
+    h+=`<div class="ml" style="display:flex;align-items:center;gap:8px">📝 สรุปเวร${SN[s]} ${ths(d)}<span style="margin-left:auto;display:flex;gap:6px">${ed?'<button class="btn btn-o btn-sm" data-rn="1">✎ เขียน Risk</button>':''}<button class="btn btn-p btn-sm" data-cp="1">📋 คัดลอก</button></span></div><pre class="sumtx">${esc(tx)}</pre>${rn?'':'<div class="note" style="padding:0 0 4px">บรรทัด Risk สร้างจากข้อมูลใน Registry — ถ้ามี risk ใหญ่ ให้อินชาร์จกด "✎ เขียน Risk" อธิบายเพิ่ม</div>'}<details class="cdet"><summary>รายละเอียด</summary>`;
     const tile=(n,l,cl)=>`<div class="ct2 ${cl||''}"><b>${n}</b><span>${l}</span></div>`;
     h+=`<div class="cenTop">${tile(c.admit,'Admit ตอนนี้','a')}${tile(br.Ventilator||0,'On vent','v')}${tile(br.HFNC||0,'HFNC','h')}${tile(br.Canular||0,'Canular','h')}${tile(bw.length,'เคสจอง','b')}</div>`;
     const other=Object.keys(br).filter(x=>!['Ventilator','HFNC','Canular'].includes(x));
@@ -1460,12 +1487,17 @@ function renderCen(el,d,s){
     const rk=c.risk||{},rl=(c.list||[]).filter(p=>p.risks&&p.risks.length);
     h+=`<div class="ml" style="margin-top:10px">⚠️ Risk ${rl.length?`${rl.length} ราย`:'— ไม่มี'}</div>`;
     if(rl.length)h+=`<div class="rtags">${Object.keys(rk).map(x=>`<span class="rtag">${esc(x)} ${rk[x]}</span>`).join('')}</div><ul class="rlist">${rl.map(p=>`<li><b>${p.bed?'เตียง '+esc(p.bed):'HN '+esc(p.hn)}</b> ${esc(p.name)}${p.breath?` <span class="bm">${esc(p.breath)}</span>`:''} — <span class="rk">${p.risks.map(esc).join(', ')}</span></li>`).join('')}</ul>`;
+    h+='</details>';
   }
   h+=`<div class="ml" style="margin-top:10px;display:flex;align-items:center;gap:8px">📋 เคสจอง (${bw.length})${ed?'<button class="btn btn-o btn-sm" data-bk="new" style="margin-left:auto">＋ เพิ่มเคสจอง</button>':''}</div>`;
   h+=B.length?`<ul class="bklist">${B.map(x=>`<li class="${x.status}"><div><b>${esc(x.name||'(ไม่ระบุชื่อ)')}</b>${x.hn?' · HN '+esc(x.hn):''}<small>${[x.dx,x.from&&'จาก '+x.from,x.when&&'คาดว่า '+x.when,x.note].filter(Boolean).map(esc).join(' · ')}${x.status!=='wait'?` · <b>${x.status==='admit'?'✓ รับแล้ว':'✕ ยกเลิก'}</b>`:''}</small></div>${ed&&x.status==='wait'?`<span class="ubtns"><button class="btn btn-p btn-sm" data-bk="${x.id}" data-st="admit">รับแล้ว</button><button class="btn btn-o btn-sm" data-bk="${x.id}" data-st="cancel">ยกเลิก</button></span>`:''}</li>`).join('')}</ul>`:'<div class="note">ไม่มีเคสจอง</div>';
   h+=`<div class="note" style="padding:8px 0 0">อัปเดต ${esc(c.at||'')} น. · ICU Registry <a href="#" data-cenr="1">↻ โหลดใหม่</a></div></div>`;
   $(el).innerHTML=h;
   $(el).onclick=async e=>{const r=e.target.closest('[data-cenr]');if(r){e.preventDefault();return loadCen(d,s,true)}
+    if(e.target.closest('[data-cp]')){const t=cenText(CEN[d+s],d,s);try{await navigator.clipboard.writeText(t);toast('คัดลอกแล้ว — วางใน LINE ได้เลย')}catch(x){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast('คัดลอกแล้ว')}return}
+    if(e.target.closest('[data-rn]')){const cur=shOf(d,s).rnote||autoRisk(CEN[d+s]);openModal(`Risk เวร${SN[s]} ${ths(d)}`,`<p class="note" style="padding:0 0 6px">อธิบาย risk ใหญ่ ๆ เช่น "เตียง 5 on vent FiO2 0.8 เสี่ยง arrest, เตียง 2 GI bleed รอ scope" · ถ้าไม่มี พิมพ์ No risk</p><textarea id="rnTx" rows="5" style="width:100%">${esc(cur)}</textarea><div style="display:flex;gap:8px;margin-top:8px"><button class="btn btn-o" id="rnAuto">ใช้ข้อความอัตโนมัติ</button><button class="btn btn-p" style="flex:1;min-height:46px" id="rnGo">บันทึก</button></div>`);
+      $('rnAuto').onclick=()=>{$('rnTx').value=autoRisk(CEN[d+s])};
+      $('rnGo').onclick=async()=>{let v=$('rnTx').value.trim();if(v===autoRisk(CEN[d+s]))v='';try{D.days[d]=await api('cenNote',{date:d,shift:s,text:v});closeModal();toast('บันทึก Risk แล้ว')}catch(x){toast(errMsg(x),1)}renderCen(el,d,s)};return}
     const b=e.target.closest('[data-bk]');if(!b)return;
     if(b.dataset.bk==='new'){openModal('เพิ่มเคสจอง',`${[['bkName','ชื่อผู้ป่วย'],['bkHn','HN'],['bkFrom','มาจาก (Ward / รพ.)'],['bkDx','การวินิจฉัย / เคสอะไร'],['bkWhen','คาดว่าจะมา (เช่น 14:00, หลังผ่าตัด)'],['bkNote','หมายเหตุ']].map(([i,l])=>`<label class="fg"><span>${l}</span><input id="${i}"></label>`).join('')}<button class="btn btn-p" style="width:100%;min-height:46px" id="bkGo">บันทึกเคสจอง</button>`);
       $('bkGo').onclick=async()=>{const v=i=>$(i).value.trim();if(!v('bkName')&&!v('bkDx'))return toast('ใส่ชื่อหรือการวินิจฉัย',1);
@@ -1653,7 +1685,45 @@ $('duty').addEventListener('click',async e=>{const b=e.target.closest('button');
     dr.duty={};tasksOf().forEach((t,i)=>dr.duty[t.k]=o[i%o.length].id);dr.dirty=true;renderDuty();return toast('แบ่งงานแล้ว — ตรวจแล้วกดบันทึก')}
   if(b.id==='dutySave'){b.disabled=true;try{D.days[nx.d]=await api('saveDuty',{date:nx.d,shift:nx.s,duty:dr.duty});delete dutyDr[k];toast(`บันทึกการมอบหมายงานเวร${SN[nx.s]}แล้ว ✓`)}catch(err){toast(errMsg(err),1)}renderDuty()}});
 
+const DFS={};
+const shrink=f=>new Promise((ok,no)=>{const r=new FileReader();r.onerror=no;r.onload=()=>{const im=new Image();im.onerror=no;im.onload=()=>{const k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.8))};im.src=r.result};r.readAsDataURL(f)});
+async function defibModal(g,n){
+  const d=icDate,s=icShift,df=DF[d+s]||{},done=(df.list||[]).map(x=>numOf(x.mc));
+  if(df.none)return ckModal({...g,_manual:1});
+  if(!n){const M=df.machines||g.items.map((_,i)=>i+1);if(M.length===1)n=M[0];
+    else return openModal(`เช็ค Defibrillator · เวร${SN[s]} ${ths(d)}`,`<div class="opts" style="grid-template-columns:1fr 1fr">${M.map(x=>`<button data-mn="${x}"><b>เครื่องที่ ${x}</b><small>${done.includes(String(x))?'✓ เช็คแล้วเวรนี้':'ยังไม่ได้เช็ค'}</small></button>`).join('')}</div>`),$('mBody').querySelectorAll('[data-mn]').forEach(b=>b.onclick=()=>defibModal(g,+b.dataset.mn))}
+  if(!DFS[n]){openModal(`Defib เครื่องที่ ${n}`,'<div class="note"><span class="spin"></span> กำลังโหลดแบบฟอร์ม…</div>');try{DFS[n]=await api('defibSchema',{n})}catch(e){DFS[n]={err:errMsg(e)}}}
+  const S=DFS[n];if(S.none||S.err||!(S.cols||[]).length){if(S.err)toast(S.err,1);return ckModal({...g,_manual:1})}
+  const me=meStaff(),myN=me?fname(me.name):'',lab=h=>esc(h.replace(/^\s*\d+\s*[.)]?\s*/,''));
+  const F=S.cols.filter(c=>c.type!=='email').map(c=>{const id='df'+c.i;
+    if(c.type==='date')return `<div class="fg"><span class="fl">${lab(c.h)}</span><div class="note">${thd(d)} (ใส่ให้อัตโนมัติ)</div></div>`;
+    if(c.type==='name'){const pre=c.opts.find(o=>myN&&o.includes(myN));
+      return c.opts.length?`<label class="fg"><span>${lab(c.h)}</span><select id="${id}">${c.opts.map(o=>`<option${o===pre?' selected':''}>${esc(o)}</option>`).join('')}<option value=""${pre?'':' selected'}>อื่นๆ (พิมพ์ชื่อ)</option></select><input id="${id}x" placeholder="พิมพ์ชื่อ" style="display:${pre?'none':'block'};margin-top:6px" value="${pre?'':esc(me?me.name:U.fullname)}"></label>`
+        :`<label class="fg"><span>${lab(c.h)}</span><input id="${id}" value="${esc(me?me.name:U.fullname)}"></label>`}
+    if(c.type==='multi')return `<div class="fg dsec"><span class="fl">${lab(c.h)} <button type="button" class="btn btn-o btn-sm" data-all="${c.i}">ผ่านทุกข้อ</button></span><div class="mchk" data-mu="${c.i}">${c.opts.map(o=>`<label class="chk"><input type="checkbox" value="${esc(o)}" checked> ${esc(o)}</label>`).join('')}</div></div>`;
+    if(c.type==='choice')return `<div class="fg dsec"><span class="fl">${lab(c.h)}</span><div class="seg2 wrap" data-ch="${c.i}">${c.opts.map((o,j)=>`<button type="button" class="${j?'':'on'}${/ไม่|ผิด|ชำรุด|เสีย|ต่ำ/.test(o)?' badopt':''}" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div></div>`;
+    if(c.type==='file')return `<div class="fg dsec"><span class="fl">📷 ${lab(c.h)}${c.req?' <b style="color:#c62828">*</b>':''}</span><input type="file" accept="image/*" capture="environment" data-fl="${c.i}"><img data-pv="${c.i}" class="dpv" hidden alt=""></div>`;
+    return `<label class="fg"><span>${lab(c.h)}</span><input id="${id}"></label>`}).join('');
+  openModal(`Defib เครื่องที่ ${n} · เวร${SN[s]} ${ths(d)}`,`<p class="note" style="padding:0 0 8px">บันทึกลงชีทเดียวกับฟอร์มเดิม · เอาติ๊กออกในข้อที่ไม่ผ่าน</p>${F}<button class="btn btn-p" style="width:100%;min-height:48px;margin-top:6px" id="dfGo">บันทึกผลเช็ค Defib เครื่องที่ ${n}</button>`);
+  const mb=$('mBody'),pics={};
+  mb.querySelectorAll('select[id^="df"]').forEach(x=>x.onchange=()=>{const t=$(x.id+'x');if(t)t.style.display=x.value?'none':'block'});
+  mb.querySelectorAll('[data-ch] button').forEach(b=>b.onclick=()=>{b.parentNode.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on')});
+  mb.querySelectorAll('[data-all]').forEach(b=>b.onclick=()=>mb.querySelectorAll(`[data-mu="${b.dataset.all}"] input`).forEach(x=>x.checked=true));
+  mb.querySelectorAll('[data-fl]').forEach(x=>x.onchange=async()=>{const f=x.files[0];if(!f)return;try{pics[x.dataset.fl]=await shrink(f);const p=mb.querySelector(`[data-pv="${x.dataset.fl}"]`);p.src=pics[x.dataset.fl];p.hidden=false}catch(e){toast('อ่านรูปไม่ได้',1)}});
+  $('dfGo').onclick=async()=>{const ans={},files={},sum=[];let bad=false;
+    for(const c of S.cols){const L=lab(c.h).replace(/&amp;/g,'&');
+      if(c.type==='date')ans[c.i]='@date';
+      else if(c.type==='name'){const x=$('df'+c.i);ans[c.i]=x&&x.tagName==='SELECT'?(x.value||$('df'+c.i+'x').value.trim()):(x?x.value.trim():'')}
+      else if(c.type==='text'){const x=$('df'+c.i);ans[c.i]=x?x.value.trim():'';if(ans[c.i])sum.push(L+': '+ans[c.i])}
+      else if(c.type==='choice'){const b=mb.querySelector(`[data-ch="${c.i}"] button.on`);ans[c.i]=b?b.dataset.v:'';if(b&&/ไม่|ผิด|ชำรุด|เสีย|ต่ำ/.test(b.dataset.v))bad=true;sum.push((b&&!/ไม่|ผิด|ชำรุด|เสีย|ต่ำ/.test(b.dataset.v)?'✓ ':'✗ ')+L)}
+      else if(c.type==='multi'){const all=[...mb.querySelectorAll(`[data-mu="${c.i}"] input`)],on=all.filter(x=>x.checked);ans[c.i]=on.map(x=>x.value).join(', ');
+        if(on.length===all.length)sum.push('✓ '+L);else{bad=true;sum.push('✗ '+L+' — ไม่ผ่าน: '+all.filter(x=>!x.checked).map(x=>x.value).join(' / '))}}
+      else if(c.type==='file'){if(pics[c.i])files[c.i]={data:pics[c.i]};else if(c.req)return toast('กรุณาถ่ายรูป: '+L,1)}}
+    $('dfGo').disabled=true;$('dfGo').textContent='กำลังบันทึก…';
+    try{DF[d+s]=await api('defibSubmit',{date:d,shift:s,n,ans,files,summary:sum.join('\n'),bad});closeModal();toast(`บันทึกเช็ค Defib เครื่องที่ ${n} แล้ว ✓`)}catch(e){toast(errMsg(e),1);$('dfGo').disabled=false;$('dfGo').textContent='บันทึกผลเช็ค Defib';return}
+    if(curSec==='today')renderToday();else renderIC()}}
 function ckModal(g){
+  if(g.id==='defib'&&!g._manual)return defibModal(g);
   const cur=(shOf(icDate,icShift).chk||{})[g.id],old=cur&&cur.rows||[],pr=prevRows(g.id),find=(L,n)=>L.find(x=>x.n===n);
   let h='';
   if(g.type==='unit'){
