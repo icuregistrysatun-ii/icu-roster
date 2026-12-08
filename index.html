@@ -1590,7 +1590,7 @@ const OT_DEF={rn:[[13,0],[11,1],[9,2],[6,3],[0,4]],ast:7};
 const otRule=()=>C().otRule||OT_DEF;
 function otNeed(cen){const R=otRule(),r=(R.rn||[]).slice().sort((a,b)=>b[0]-a[0]).find(x=>cen>=x[0]);return {rn:r?r[1]:0,ast:cen<=R.ast}}
 const OTC={};
-function otWant(nd,nr,na){return `แนะนำ: RN OT ออฟ <b>${Math.min(nd.rn,nr)}</b> คน${na?` · ผู้ช่วย OT ${nd.ast?'<b>ออฟ</b>':'<b>ขึ้นได้</b>'} <small>(ผช ออฟเมื่อยอด ≤ ${otRule().ast})</small>`:''}`}
+function otWant(nd,nr,na){const r=Math.min(nd.rn,nr),L=[];if(r>0)L.push(`RN OT ออฟ <b>${r}</b> คน`);if(na&&nd.ast)L.push(`ผู้ช่วย OT <b>ออฟ</b> <small>(ยอด ≤ ${otRule().ast})</small>`);return L.length?'แนะนำ: '+L.join(' · '):'OT ขึ้นครบ'}
 function otCard(c,d,s){
   const ots=C().staff.filter(p=>p.cat!=='CL'&&toks(val(p.id,d)).some(t=>info(t).b===s&&info(t).k==='ot'));if(!ots.length)return '';
   const k=d+s,plan=shOf(d,s).otPlan||[],cen=OTC[k]!=null&&OTC[k]!==''?OTC[k]:(c.admit!=null&&!c.err?c.admit:(shOf(d,s).otCen||null)),rn=ots.filter(p=>p.cat==='RN'),as=ots.filter(p=>p.cat!=='RN'),st=p=>cfDate(d,p.id)[s]==='cut'||plan.includes(p.id)?'cut':'',ed=isShiftIC(d,s)&&isNear(d)&&!shOf(d,s).lock;
