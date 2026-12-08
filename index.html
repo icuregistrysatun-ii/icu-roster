@@ -1708,7 +1708,10 @@ function asgShift(){const h=new Date().getHours(),t=today(),T=addD(t,1),hh=x=>(x
   if(h<17)return step({d:t,s:'M'},{d:t,s:'A'},9,15);
   return step({d:t,s:'A'},{d:T,s:'N'},17,23)}
 let asgKey='',asgPts=false;
-function renderAsg(){
+function dfsLocal(n){try{const o=JSON.parse(localStorage.getItem('dfs'+n)||'null');return o&&Date.now()-o.t<7*864e5&&o.r&&(o.r.cols||[]).length?o.r:null}catch(e){return null}}
+const DFS={},DFP={};async function dfsFetch(n){if(DFP[n])return DFP[n];DFP[n]=(async()=>{try{const r=await api('defibSchema',{n});DFS[n]=r;if((r.cols||[]).length)try{localStorage.setItem('dfs'+n,JSON.stringify({t:Date.now(),r}))}catch(e){}}catch(e){if(!DFS[n])DFS[n]={err:errMsg(e)}}finally{DFP[n]=null}})();return DFP[n]}
+function dfsPrefetch(){[1,2].forEach(n=>{if(!DFS[n]){const c=dfsLocal(n);if(c)DFS[n]=c;else dfsFetch(n)}})}
+function renderAsg(){dfsPrefetch();
   const {d,s,wait}=asgShift(),sh=shOf(d,s),as=sh.assign||{},du=sh.duty||{},me=meStaff(),ic=icOf(d,s);asgKey=d+s;
   if(!PTS&&!asgPts){asgPts=true;api('patients',{}).then(r=>{PTS=r;if(curSec==='asg')renderAsg()}).catch(()=>{})}
   const tm=C().staff.filter(p=>has(val(p.id,d),s)),pt=b=>PTS&&PTS.list&&PTS.list.find(x=>bk(x)===b),bed=b=>b.replace(/^HN:/,'');
@@ -1875,14 +1878,14 @@ $('duty').addEventListener('click',async e=>{const b=e.target.closest('button');
     dr.duty={};tasksOf().forEach((t,i)=>dr.duty[t.k]=o[i%o.length].id);dr.dirty=true;renderDuty();return toast('แบ่งงานแล้ว — ตรวจแล้วกดบันทึก')}
   if(b.id==='dutySave'){b.disabled=true;try{D.days[nx.d]=await api('saveDuty',{date:nx.d,shift:nx.s,duty:dr.duty});delete dutyDr[k];toast(`บันทึกการมอบหมายงานเวร${SN[nx.s]}แล้ว ✓`)}catch(err){toast(errMsg(err),1)}renderDuty()}});
 
-const DFS={};
+
 const shrink=f=>new Promise((ok,no)=>{const r=new FileReader();r.onerror=no;r.onload=()=>{const im=new Image();im.onerror=no;im.onload=()=>{const k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.8))};im.src=r.result};r.readAsDataURL(f)});
 async function defibModal(g,n){
   const d=icDate,s=icShift,df=DF[d+s]||{},done=(df.list||[]).map(x=>numOf(x.mc));
   if(df.none)return ckModal({...g,_manual:1});
   if(!n){const M=df.machines||g.items.map((_,i)=>i+1);if(M.length===1)n=M[0];
     else return openModal(`เช็ค Defibrillator · เวร${SN[s]} ${ths(d)}`,`<div class="opts" style="grid-template-columns:1fr 1fr">${M.map(x=>`<button data-mn="${x}"><b>เครื่องที่ ${x}</b><small>${done.includes(String(x))?'✓ เช็คแล้วเวรนี้':'ยังไม่ได้เช็ค'}</small></button>`).join('')}</div>`),$('mBody').querySelectorAll('[data-mn]').forEach(b=>b.onclick=()=>defibModal(g,+b.dataset.mn))}
-  if(!DFS[n]){openModal(`Defib เครื่องที่ ${n}`,'<div class="note"><span class="spin"></span> กำลังโหลดแบบฟอร์ม…</div>');try{DFS[n]=await api('defibSchema',{n})}catch(e){DFS[n]={err:errMsg(e)}}}
+  if(!DFS[n]){const c=dfsLocal(n);if(c){DFS[n]=c;dfsFetch(n)}else{openModal(`Defib เครื่องที่ ${n}`,'<div class="note"><span class="spin"></span> กำลังโหลดแบบฟอร์ม… (ครั้งแรกจะช้าหน่อย ครั้งต่อไปเปิดทันที)</div>');await dfsFetch(n)}}
   const S=DFS[n];if(S.none||S.err||!(S.cols||[]).length){if(S.err)toast(S.err,1);return ckModal({...g,_manual:1})}
   const me=meStaff(),myN=me?fname(me.name):'',lab=h=>esc(h.replace(/^\s*\d+\s*[.)]?\s*/,''));
   const F=S.cols.filter(c=>c.type!=='email').map(c=>{const id='df'+c.i;
