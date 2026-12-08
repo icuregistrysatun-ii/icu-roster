@@ -532,6 +532,8 @@ table.rt .tk{min-height:28px;min-width:40px;font-size:13px}
 .mychips button{border:1.5px solid var(--g300);background:#fff;border-radius:16px;min-height:34px;padding:0 12px;font-family:inherit;font-size:14px;cursor:pointer}
 .mychips button:active{background:#e3f2fd}
 textarea.mynote{min-height:84px!important;height:84px}
+.mydl{padding:0;background:none;margin-top:10px}
+.cal+.mydl{margin-top:12px;padding-top:10px;border-top:1px solid var(--g100)}
 </style>
 </head>
 <body>
@@ -1198,20 +1200,20 @@ function renderMy(){
     <div class="sc c2"><div class="sh top"><div class="sl">☀️ เช้า · 🌤️ บ่าย</div><div class="sv">${c.M||0}<small> · ${c.A||0}</small></div></div><div class="sh bot"><div class="sl">🌙 ดึก</div><div class="sv">${c.N||0}</div></div></div>
     <div class="sc c3"><div class="sh top"><div class="sl">⏱️ OT</div><div class="sv">${c.ot}</div></div><div class="sh bot"><div class="sl">📞 On call</div><div class="sv">${c.oc}</div></div></div>
     <div class="sc c4 good"><div class="sh top"><div class="sl">🛌 วันหยุด</div><div class="sv">${off}</div></div><div class="sh bot"><div class="sl">🏖️ ลา · ★ หัวหน้าเวร</div><div class="sv">${c.L}<small> · ${c.ic}</small></div></div></div></div>`;
-  const own=isOwn(p);let dl=[];
+  const own=isOwn(p);let dl=[],myBtns='';
   if(own){const Dn2=Dn;for(let d=1;d<=Dn2;d++){const ds=MY.y+'-'+pad(MY.m+1)+'-'+pad(d);if(myDiff(p,ds)!==null)dl.push(ds)}
     const fut=dl.filter(ds=>ds>=t0),toSend=fut.filter(ds=>{const q=pendX(p,ds);return !q||q.to!==MYD().c[ds]});
+    myBtns=`${dl.length?`<div class="mydl"><span style="display:flex;gap:6px;flex-wrap:wrap">${toSend.length?`<button class="btn btn-p btn-sm" id="mySendAll">📤 ส่งให้แอดมินอนุมัติขึ้นจริง (${toSend.length})</button>`:''}<button class="btn btn-o btn-sm" id="myResetAll">↺ ล้างที่แก้ทั้งเดือน</button></span></div>`:''}`;
     h+=`<div class="card mymode"><div class="mseg"><button class="${myReal?'':'on'}" data-mym="0">✏️ ตารางของฉัน (แก้ได้)</button><button class="${myReal?'on':''}" data-mym="1">📋 ตารางจริง</button></div>
       <div class="note" style="padding:6px 0 0">แตะวันที่เพื่อแก้เวรของตัวเอง หรือเขียนช่วยจำ (เห็นคนเดียว) · แก้แล้วตารางจริงยังไม่เปลี่ยน จนกว่าแอดมินจะอนุมัติ</div>
-      ${dl.length?`<div class="mydl">✎ เดือนนี้แก้เอง ${dl.length} วัน${toSend.length?` · ยังไม่ได้ส่ง ${toSend.length} วัน`:''}
-        <span style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">${toSend.length?`<button class="btn btn-p btn-sm" id="mySendAll">📤 ส่งให้แอดมินอนุมัติ (${toSend.length})</button>`:''}<button class="btn btn-o btn-sm" id="myResetAll">↺ ล้างที่แก้ทั้งเดือน</button></span></div>`:''}</div>`}
+</div>`}
   h+='<div class="card"><div class="cal">'+DW.map((w,i)=>`<div class="dw${i%6?'':' we'}">${w}</div>`).join('');
   const first=new Date(MY.y,MY.m,1).getDay();for(let i=0;i<first;i++)h+='<div class="dy emp"></div>';
   for(let d=1;d<=Dn;d++){const v=(m.g[p.id]||{})[d]||'',ds=MY.y+'-'+pad(MY.m+1)+'-'+pad(d),wd=new Date(MY.y,MY.m,d).getDay(),icd=m.ic[d]||{};
     const star=Object.keys(icd).some(s=>icd[s]===p.id&&has(v,s)),rq=(m.req[p.id]||{})[d];
     const cs=cfState(m,p.id,d),mine=myReal?null:myDiff(p,ds),memo=own&&MYD().n[ds],px=own&&pendX(p,ds);
     h+=`<button class="dy${cs?' '+cs:''}${mine!==null?' mine':''}${wd%6?'':' we'}${m.hol.includes(d)?' hol':''}${ds===t0?' td':''}${ds<t0?' past':''}" data-day="${d}" aria-label="${d} ${esc(v||'ว่าง')}"><span class="n">${d}${star?'<span class="ic">★</span>':''}${rq?'<span title="มีคำขอ">📝</span>':''}${px?'<span title="รอแอดมินอนุมัติ">⏳</span>':''}${memo?'<span title="ช่วยจำ">🗒️</span>':''}</span>${mine!==null?`${myTok(mine)||'<span class="tkn O">ว่าง</span>'}<span class="was">${esc(v||'ว่าง')}</span>`:myTok(v)}${memo?`<span class="memo">${esc(memo)}</span>`:''}</button>`}
-  h+='</div></div>';
+  h+='</div>'+myBtns+'</div>';
   const used=sortT(Object.keys(c.t));
   h+=`<div class="grid2"><div class="card"><div class="ct">นับตามรหัสเวร</div><div class="codes">${used.map(u=>`<span><span class="tkn ${info(u).b} ${info(u).k==='ot'?'ot':''} ${info(u).k==='on'||info(u).k==='in'?'oc':''} ${info(u).k==='rf'?'rf':''} ${info(u).k==='mt'?'mt':''}" style="display:inline-block;min-width:38px">${esc(u)}</span><b>${c.t[u]}</b><small>${rateOf(u,p.cat)?baht(c.t[u]*rateOf(u,p.cat))+' ฿':''}</small></span>`).join('')||'<span style="color:var(--gray400)">ยังไม่มีเวรเดือนนี้</span>'}</div></div>`;
   const up=[];for(let i=0;i<14&&up.length<7;i++){const ds=addD(t0,i),v=val(p.id,ds);if(works(v)||isLv(v))up.push([ds,v])}
@@ -1572,6 +1574,8 @@ const short=p=>{const n=String(p.name||'').replace(/^(นางสาว|น\.�
 const dash=n=>n?n:'-';
 const BIGR=['MDR','Fall สูง','แผลกดทับ','NEWS2 ≥7','CPR'];
 function autoRisk(c){const L=(c.list||[]).map(p=>({p,r:(p.risks||[]).filter(x=>BIGR.includes(x))})).filter(x=>x.r.length);return L.length?'Risk: '+L.map(({p,r})=>`${p.bed?'เตียง '+p.bed:'HN '+p.hn} ${r.join(', ')}`).join(' ; '):'No risk'}
+function sumText(d,s){const SM=shOf(d,s).sum;if(!SM)return cenText(CEN[d+s]||{},d,s,true);const L=String(SM.t).split('\n'),rn=shOf(d,s).rnote;if(rn)L[L.length-1]=rn;return L.join('\n')}
+function snapSum(d,s){const pv=prevOf(d,s),c=CEN[pv.d+pv.s]||CEN[d+s];return c&&!c.err&&c.admit!=null?cenText(c,d,s,true):''}
 function cenText(c,d,s,noOT){
   const pv=prevOf(d,s),pc=CEN[pv.d+pv.s];if(!pc&&!cenBusy[pv.d+pv.s])setTimeout(()=>loadCen(pv.d,pv.s),0);
   const L=[],bw=(c.book||[]).filter(x=>x.status==='wait'),ev=(pc&&!pc.err&&pc.ev)||{},n=k=>(ev[k]||{s:[]}).s.length,br=c.breath||{},pt=c.ptype||{};
@@ -1610,9 +1614,9 @@ function renderCen(el,d,s){
   if(!c){$(el).innerHTML='<div class="card"><div class="note"><span class="spin"></span> กำลังโหลดยอดผู้ป่วยจาก ICU Registry…</div></div>';return}
   const ed=isShiftIC(d,s),B=(c.book||[]),bw=B.filter(x=>x.status==='wait'),br=c.breath||{},ev=c.ev||{};
   let h='<div class="card cen">';
-  {const tx=cenText(c,d,s,el==='asgCen'),rn=shOf(d,s).rnote;
+  {const SM=shOf(d,s).sum,tx=sumText(d,s),rn=shOf(d,s).rnote;
     if(c.err)h+=`<div class="banner">${esc(c.err)} — ยอดผู้ป่วย/รับใหม่/จำหน่ายจะขึ้น "-" จนกว่าจะเชื่อม ICU Registry</div>`;
-    h+=`<div class="ml" style="display:flex;align-items:center;gap:8px">📝 สรุปเวร${SN[s]} ${ths(d)} <small style="font-weight:500;color:var(--gray500)">(รับ/จำหน่าย = เวร${SN[prevOf(d,s).s]})</small><span style="margin-left:auto;display:flex;gap:6px">${ed?'<button class="btn btn-o btn-sm" data-rn="1">✎ เขียน Risk</button>':''}<button class="btn btn-p btn-sm" data-cp="1">📋 คัดลอก</button></span></div><pre class="sumtx">${esc(tx)}</pre>${rn?'':'<div class="note" style="padding:0 0 4px">บรรทัด Risk สร้างจากข้อมูลใน Registry — ถ้ามี risk ใหญ่ ให้อินชาร์จกด "✎ เขียน Risk" อธิบายเพิ่ม</div>'}<details class="cdet"><summary>รายละเอียด</summary>`;
+    h+=`<div class="ml" style="display:flex;align-items:center;gap:8px">📝 สรุปเวร${SN[s]} ${ths(d)} <small style="font-weight:500;color:var(--gray500)">${SM?`(ข้อมูลเวร${SN[prevOf(d,s).s]} ณ ${esc(SM.at)} น. ตอนกด assign)`:`(รับ/จำหน่าย = เวร${SN[prevOf(d,s).s]} · ตัวเลขล่าสุด จนกว่าจะกด assign)`}</small><span style="margin-left:auto;display:flex;gap:6px">${ed?'<button class="btn btn-o btn-sm" data-rn="1">✎ เขียน Risk</button>':''}<button class="btn btn-p btn-sm" data-cp="1">📋 คัดลอก</button></span></div><pre class="sumtx">${esc(tx)}</pre>${rn?'':'<div class="note" style="padding:0 0 4px">บรรทัด Risk สร้างจากข้อมูลใน Registry — ถ้ามี risk ใหญ่ ให้อินชาร์จกด "✎ เขียน Risk" อธิบายเพิ่ม</div>'}<details class="cdet"><summary>รายละเอียด</summary>`;
     if(!c.err){const tile=(n,l,cl)=>`<div class="ct2 ${cl||''}"><b>${n}</b><span>${l}</span></div>`;
     h+=`<div class="cenTop">${tile(c.admit,'Admit ตอนนี้','a')}${tile(br.Ventilator||0,'On vent','v')}${tile(br.HFNC||0,'HFNC','h')}${tile(br.Canular||0,'Canular','h')}${tile(bw.length,'เคสจอง','b')}</div>`;
     const other=Object.keys(br).filter(x=>!['Ventilator','HFNC','Canular'].includes(x));
@@ -1631,7 +1635,7 @@ function renderCen(el,d,s){
   h+=`<div class="note" style="padding:8px 0 0">อัปเดต ${esc(c.at||'')} น. · ICU Registry <a href="#" data-cenr="1">↻ โหลดใหม่</a></div></div>`;
   $(el).innerHTML=h;
   $(el).onclick=async e=>{const r=e.target.closest('[data-cenr]');if(r){e.preventDefault();return loadCen(d,s,true)}
-    if(e.target.closest('[data-cp]')){const t=cenText(CEN[d+s],d,s,el==='asgCen');try{await navigator.clipboard.writeText(t);toast('คัดลอกแล้ว — วางใน LINE ได้เลย')}catch(x){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast('คัดลอกแล้ว')}return}
+    if(e.target.closest('[data-cp]')){const t=sumText(d,s);try{await navigator.clipboard.writeText(t);toast('คัดลอกแล้ว — วางใน LINE ได้เลย')}catch(x){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast('คัดลอกแล้ว')}return}
     if(e.target.closest('[data-rn]')){const cur=shOf(d,s).rnote||autoRisk(CEN[d+s]);openModal(`Risk เวร${SN[s]} ${ths(d)}`,`<p class="note" style="padding:0 0 6px">อธิบาย risk ใหญ่ ๆ เช่น "เตียง 5 on vent FiO2 0.8 เสี่ยง arrest, เตียง 2 GI bleed รอ scope" · ถ้าไม่มี พิมพ์ No risk</p><textarea id="rnTx" rows="5" style="width:100%">${esc(cur)}</textarea><div style="display:flex;gap:8px;margin-top:8px"><button class="btn btn-o" id="rnAuto">ใช้ข้อความอัตโนมัติ</button><button class="btn btn-p" style="flex:1;min-height:46px" id="rnGo">บันทึก</button></div>`);
       $('rnAuto').onclick=()=>{$('rnTx').value=autoRisk(CEN[d+s])};
       $('rnGo').onclick=async()=>{let v=$('rnTx').value.trim();if(v===autoRisk(CEN[d+s]))v='';try{D.days[d]=await api('cenNote',{date:d,shift:s,text:v});closeModal();toast('บันทึก Risk แล้ว')}catch(x){toast(errMsg(x),1)}renderCen(el,d,s)};return}
@@ -1877,7 +1881,7 @@ $('duty').addEventListener('click',async e=>{const b=e.target.closest('button');
   if(b.id==='dutyX'){delete dutyDr[k];return renderDuty()}
   if(b.id==='dutyAuto'){const tm=C().staff.filter(p=>nurse(p)&&p.cat!=='PA'&&has(val(p.id,nx.d),nx.s)),ic=icOf(nx.d,nx.s),o=[...tm.filter(p=>p.id!==ic),...tm.filter(p=>p.id===ic)];if(!o.length)return toast('ยังไม่มีพยาบาลในเวรถัดไป',1);
     dr.duty={};tasksOf().forEach((t,i)=>dr.duty[t.k]=o[i%o.length].id);dr.dirty=true;renderDuty();return toast('แบ่งงานแล้ว — ตรวจแล้วกดบันทึก')}
-  if(b.id==='dutySave'){b.disabled=true;try{D.days[nx.d]=await api('saveDuty',{date:nx.d,shift:nx.s,duty:dr.duty});delete dutyDr[k];toast(`บันทึกการมอบหมายงานเวร${SN[nx.s]}แล้ว ✓`)}catch(err){toast(errMsg(err),1)}renderDuty()}});
+  if(b.id==='dutySave'){b.disabled=true;try{D.days[nx.d]=await api('saveDuty',{date:nx.d,shift:nx.s,duty:dr.duty,sum:snapSum(nx.d,nx.s)});delete dutyDr[k];toast(`บันทึกการมอบหมายงานเวร${SN[nx.s]}แล้ว ✓`)}catch(err){toast(errMsg(err),1)}renderDuty()}});
 
 
 const shrink=f=>new Promise((ok,no)=>{const r=new FileReader();r.onerror=no;r.onload=()=>{const im=new Image();im.onerror=no;im.onload=()=>{const k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.8))};im.src=r.result};r.readAsDataURL(f)});
@@ -2095,7 +2099,7 @@ $('ptAuto').onclick=()=>{const all=team().filter(nurse),tm=all.filter(p=>p.cat==
   if(at.length){const n=beds.length,k=at.length;let st=0;at.forEach((p,j)=>{const c=Math.floor(n/k)+(j<n%k?1:0);beds.slice(st,st+c).forEach(b=>dr.assignA[b.key]=p.id);st+=c})}
   dr.dirty=true;renderPts();toast(left?`แบ่งแล้ว — เหลือ ${left} เตียงที่ยังไม่มี RN ดูแล (RN ≤ ${bedMax({cat:'RN'})} เตียง)`:'แบ่งผู้ป่วยแล้ว — ตรวจแล้วกดบันทึก',left?1:0)};
 $('icSave').onclick=async()=>{const dr=draft(),b=$('icSave');b.disabled=true;
-  try{const day=await api('saveDay',{date:icDate,shift:icShift,assign:dr.assign,assignA:dr.assignA||{},notes:dr.notes,handover:dr.handover});D.days[icDate]=day;delete drafts[icDate+icShift];toast('บันทึกแบ่งผู้ป่วยและส่งเวรแล้ว ✓')}
+  try{const day=await api('saveDay',{date:icDate,shift:icShift,sum:(()=>{const me=meStaff(),p=prevOf(icDate,icShift);return me&&icOf(p.d,p.s)===me.id?snapSum(icDate,icShift):''})(),assign:dr.assign,assignA:dr.assignA||{},notes:dr.notes,handover:dr.handover});D.days[icDate]=day;delete drafts[icDate+icShift];toast('บันทึกแบ่งผู้ป่วยและส่งเวรแล้ว ✓')}
   catch(e){toast(errMsg(e),1)}b.disabled=false;renderIC()};
 $('iSeg').addEventListener('click',e=>{const b=e.target.closest('[data-sh]');if(b){icShift=b.dataset.sh;renderIC()}});
 $('iPrev').onclick=()=>{icDate=addD(icDate,-1);renderIC()};$('iNext').onclick=()=>{icDate=addD(icDate,1);renderIC()};
