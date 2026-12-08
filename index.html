@@ -519,6 +519,19 @@ table.rt .tk{min-height:28px;min-width:40px;font-size:13px}
 .htab small{display:block;color:#78909c;font-size:10.5px}.hok{color:#1565c0;font-weight:800}.hbad{color:#c62828;font-weight:800;background:#ffebee}.hx{color:#cfd8dc}.hft th,.hft td{background:#f8fbff}
 .htab tbody th{color:#263238!important;font-size:12.5px}.htab tbody th small{display:inline}
 .dchip.du{background:#fff3e0;color:#b23c00}.dlab{font-size:11px;font-weight:800;color:#b23c00;margin-right:2px;align-self:center}.dsub{flex-basis:100%;font-size:12px;color:#546e7a}
+.icwho.vo{background:#fff8e1;color:#7a4b00}
+
+.mymode .mseg{display:flex;background:var(--g100);border-radius:10px;padding:3px;gap:3px}
+.mymode .mseg button{flex:1;border:0;background:transparent;border-radius:8px;min-height:38px;font-family:inherit;font-size:14px;font-weight:600;color:var(--gray600);cursor:pointer}
+.mymode .mseg button.on{background:#fff;color:#0d47a1;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.mydl{margin-top:8px;padding:8px 10px;background:#e3f2fd;border-radius:8px;font-size:13px;color:#0d47a1}
+.cal .dy.mine{border:1.5px dashed #1e88e5;background:#f3f8ff}
+.cal .dy .was{font-size:10px;color:#90a4ae;text-decoration:line-through;line-height:1.1}
+.cal .dy .memo{font-size:10px;color:#5d4037;background:#fff8e1;border-radius:4px;padding:1px 3px;line-height:1.2;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word}
+.mychips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.mychips button{border:1.5px solid var(--g300);background:#fff;border-radius:16px;min-height:34px;padding:0 12px;font-family:inherit;font-size:14px;cursor:pointer}
+.mychips button:active{background:#e3f2fd}
+textarea.mynote{min-height:84px!important;height:84px}
 </style>
 </head>
 <body>
@@ -930,7 +943,8 @@ function C(){const c=D.config||(D.config={});c.staff=c.staff||[];c.need=c.need||
 const isAdmin=()=>U&&U.role==='admin';
 const meStaff=()=>{if(!U||!D)return null;const u=U.username.toLowerCase();return C().staff.find(p=>p.user&&p.user.toLowerCase()===u)||null};
 const icOk=()=>!!(D&&D.icUntil>Date.now());
-const canIC=()=>{if(isAdmin())return true;const me=meStaff();if(!me)return false;return [addD(today(),-1),today(),addD(today(),1)].some(d=>['N','M','A'].some(s=>icOf(d,s)===me.id))};
+const nearIC=()=>{const me=meStaff();if(!me)return false;return [addD(today(),-1),today(),addD(today(),1)].some(d=>['N','M','A'].some(s=>icOf(d,s)===me.id))};
+const canIC=()=>{if(isAdmin())return true;const me=meStaff();if(!me)return false;if(me.lead)return true;return [addD(today(),-1),today(),addD(today(),1)].some(d=>['N','M','A'].some(s=>icOf(d,s)===me.id))};
 const nextOf=(d,s)=>s==='N'?{d,s:'M'}:s==='M'?{d,s:'A'}:{d:addD(d,1),s:'N'};
 const prevOf=(d,s)=>s==='N'?{d:addD(d,-1),s:'A'}:s==='M'?{d,s:'N'}:{d,s:'M'};
 const shOf=(d,s)=>((D.days[d]||{})[s])||{};
@@ -1164,6 +1178,11 @@ $('mine').addEventListener('click',async e=>{
 let MY=null,myWho=null;
 function myPerson(){if(isAdmin()&&myWho)return byId(myWho)||meStaff();return meStaff()}
 function myTok(v,cls){return toks(v).map(t=>{const i=info(t);let c=t==='[ล]'?'L':t==='off'?'O':i.b||'';if(i.k==='ot')c+=' ot';if(i.k==='on'||i.k==='in')c+=' oc';if(i.k==='rf')c+=' rf';if(i.k==='mt')c+=' mt';return `<span class="tkn ${c}">${esc(t)}</span>`}).join('')}
+let myReal=false;
+const MYD=()=>{if(!D.my)D.my={};D.my.c=D.my.c||{};D.my.n=D.my.n||{};return D.my};
+const isOwn=p=>{const me=meStaff();return !!(me&&p&&me.id===p.id)};
+const pendX=(p,ds)=>D.requests.find(q=>q.type==='X'&&q.date===ds&&q.staffId===p.id&&q.status==='pending');
+const myDiff=(p,ds)=>{if(!isOwn(p))return null;const c=MYD().c;if(!(ds in c))return null;const v=val(p.id,ds)||'';return c[ds]!==v?c[ds]:null};
 function renderMy(){
   if(!MY){const n=new Date();MY={y:n.getFullYear(),m:n.getMonth()}}
   const p=myPerson(),k=MY.y+'-'+MY.m,m=MOk(k),Dn=new Date(MY.y,MY.m+1,0).getDate(),t0=today();
@@ -1179,26 +1198,62 @@ function renderMy(){
     <div class="sc c2"><div class="sh top"><div class="sl">☀️ เช้า · 🌤️ บ่าย</div><div class="sv">${c.M||0}<small> · ${c.A||0}</small></div></div><div class="sh bot"><div class="sl">🌙 ดึก</div><div class="sv">${c.N||0}</div></div></div>
     <div class="sc c3"><div class="sh top"><div class="sl">⏱️ OT</div><div class="sv">${c.ot}</div></div><div class="sh bot"><div class="sl">📞 On call</div><div class="sv">${c.oc}</div></div></div>
     <div class="sc c4 good"><div class="sh top"><div class="sl">🛌 วันหยุด</div><div class="sv">${off}</div></div><div class="sh bot"><div class="sl">🏖️ ลา · ★ หัวหน้าเวร</div><div class="sv">${c.L}<small> · ${c.ic}</small></div></div></div></div>`;
+  const own=isOwn(p);let dl=[];
+  if(own){const Dn2=Dn;for(let d=1;d<=Dn2;d++){const ds=MY.y+'-'+pad(MY.m+1)+'-'+pad(d);if(myDiff(p,ds)!==null)dl.push(ds)}
+    const fut=dl.filter(ds=>ds>=t0),toSend=fut.filter(ds=>{const q=pendX(p,ds);return !q||q.to!==MYD().c[ds]});
+    h+=`<div class="card mymode"><div class="mseg"><button class="${myReal?'':'on'}" data-mym="0">✏️ ตารางของฉัน (แก้ได้)</button><button class="${myReal?'on':''}" data-mym="1">📋 ตารางจริง</button></div>
+      <div class="note" style="padding:6px 0 0">แตะวันที่เพื่อแก้เวรของตัวเอง หรือเขียนช่วยจำ (เห็นคนเดียว) · แก้แล้วตารางจริงยังไม่เปลี่ยน จนกว่าแอดมินจะอนุมัติ</div>
+      ${dl.length?`<div class="mydl">✎ เดือนนี้แก้เอง ${dl.length} วัน${toSend.length?` · ยังไม่ได้ส่ง ${toSend.length} วัน`:''}
+        <span style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">${toSend.length?`<button class="btn btn-p btn-sm" id="mySendAll">📤 ส่งให้แอดมินอนุมัติ (${toSend.length})</button>`:''}<button class="btn btn-o btn-sm" id="myResetAll">↺ ล้างที่แก้ทั้งเดือน</button></span></div>`:''}</div>`}
   h+='<div class="card"><div class="cal">'+DW.map((w,i)=>`<div class="dw${i%6?'':' we'}">${w}</div>`).join('');
   const first=new Date(MY.y,MY.m,1).getDay();for(let i=0;i<first;i++)h+='<div class="dy emp"></div>';
   for(let d=1;d<=Dn;d++){const v=(m.g[p.id]||{})[d]||'',ds=MY.y+'-'+pad(MY.m+1)+'-'+pad(d),wd=new Date(MY.y,MY.m,d).getDay(),icd=m.ic[d]||{};
     const star=Object.keys(icd).some(s=>icd[s]===p.id&&has(v,s)),rq=(m.req[p.id]||{})[d];
-    const cs=cfState(m,p.id,d);
-    h+=`<button class="dy${cs?' '+cs:''}${wd%6?'':' we'}${m.hol.includes(d)?' hol':''}${ds===t0?' td':''}${ds<t0?' past':''}" data-day="${d}" aria-label="${d} ${esc(v||'ว่าง')}"><span class="n">${d}${star?'<span class="ic">★</span>':''}${rq?'<span title="มีคำขอ">📝</span>':''}</span>${myTok(v)}</button>`}
+    const cs=cfState(m,p.id,d),mine=myReal?null:myDiff(p,ds),memo=own&&MYD().n[ds],px=own&&pendX(p,ds);
+    h+=`<button class="dy${cs?' '+cs:''}${mine!==null?' mine':''}${wd%6?'':' we'}${m.hol.includes(d)?' hol':''}${ds===t0?' td':''}${ds<t0?' past':''}" data-day="${d}" aria-label="${d} ${esc(v||'ว่าง')}"><span class="n">${d}${star?'<span class="ic">★</span>':''}${rq?'<span title="มีคำขอ">📝</span>':''}${px?'<span title="รอแอดมินอนุมัติ">⏳</span>':''}${memo?'<span title="ช่วยจำ">🗒️</span>':''}</span>${mine!==null?`${myTok(mine)||'<span class="tkn O">ว่าง</span>'}<span class="was">${esc(v||'ว่าง')}</span>`:myTok(v)}${memo?`<span class="memo">${esc(memo)}</span>`:''}</button>`}
   h+='</div></div>';
   const used=sortT(Object.keys(c.t));
   h+=`<div class="grid2"><div class="card"><div class="ct">นับตามรหัสเวร</div><div class="codes">${used.map(u=>`<span><span class="tkn ${info(u).b} ${info(u).k==='ot'?'ot':''} ${info(u).k==='on'||info(u).k==='in'?'oc':''} ${info(u).k==='rf'?'rf':''} ${info(u).k==='mt'?'mt':''}" style="display:inline-block;min-width:38px">${esc(u)}</span><b>${c.t[u]}</b><small>${rateOf(u,p.cat)?baht(c.t[u]*rateOf(u,p.cat))+' ฿':''}</small></span>`).join('')||'<span style="color:var(--gray400)">ยังไม่มีเวรเดือนนี้</span>'}</div></div>`;
   const up=[];for(let i=0;i<14&&up.length<7;i++){const ds=addD(t0,i),v=val(p.id,ds);if(works(v)||isLv(v))up.push([ds,v])}
-  h+=`<div class="card"><div class="ct">เวรที่จะถึง</div><ul class="uplist">${up.map(([ds,v])=>`<li><span class="d">${ds===t0?'วันนี้':ths(ds)}</span><span style="width:70px">${myTok(v)}</span><span class="t">${toks(v).filter(t=>info(t).b).map(t=>timeOf(t,p.cat)).join(' · ')||'ลา'}</span></li>`).join('')||'<li class="empty">ไม่มีเวรใน 2 สัปดาห์นี้</li>'}</ul></div></div>`;
+  h+=`<div class="card"><div class="ct">เวรที่จะถึง</div><ul class="uplist">${up.map(([ds,v])=>`<li><span class="d">${ds===t0?'วันนี้':ths(ds)}</span><span style="width:70px">${myTok(v)}</span><span class="t">${toks(v).filter(t=>info(t).b).map(t=>timeOf(t,p.cat)).join(' · ')||'ลา'}${isOwn(p)&&MYD().n[ds]?`<br><small>🗒️ ${esc(MYD().n[ds])}</small>`:''}</span></li>`).join('')||'<li class="empty">ไม่มีเวรใน 2 สัปดาห์นี้</li>'}</ul></div></div>`;
   $('myBody').innerHTML=h;
+  if($('mySendAll'))$('mySendAll').onclick=async e=>{const b=e.target;b.disabled=true;let n=0;
+    for(const ds of dl.filter(ds=>ds>=t0)){const q=pendX(p,ds),to=MYD().c[ds];if(q&&q.to===to)continue;try{await sendX(p,ds,to);n++}catch(err){toast(errMsg(err),1)}}
+    toast(`ส่งให้แอดมินแล้ว ${n} วัน`);renderMy()};
+  if($('myResetAll'))$('myResetAll').onclick=async e=>{if(!confirm('ล้างเวรที่แก้เองทั้งเดือนนี้ กลับไปใช้ตามตารางจริง? (ข้อความช่วยจำยังอยู่)'))return;e.target.disabled=true;
+    try{D.my=await api('mySave',{items:dl.map(ds=>({date:ds,code:null}))});toast('ล้างแล้ว')}catch(err){toast(errMsg(err),1)}renderMy()};
 }
+async function sendX(p,ds,to){const q=await api('addRequest',{date:ds,type:'X',to,note:'แก้จากตารางเวรของฉัน'});
+  D.requests=D.requests.filter(x=>!(x.staffId===q.staffId&&x.date===q.date&&x.status==='pending'));D.requests.push(q);return q}
 $('myPrev').onclick=()=>{MY.m--;if(MY.m<0){MY.m=11;MY.y--}renderMy()};$('myNext').onclick=()=>{MY.m++;if(MY.m>11){MY.m=0;MY.y++}renderMy()};
 $('myWho').onchange=()=>{myWho=$('myWho').value;renderMy()};
+$('myBody').addEventListener('click',e=>{const b=e.target.closest('[data-mym]');if(b){myReal=b.dataset.mym==='1';renderMy()}});
 $('myBody').addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(!b)return;const p=myPerson(),d=+b.dataset.day,ds=MY.y+'-'+pad(MY.m+1)+'-'+pad(d),v=val(p.id,ds),me=meStaff();
   let h=`<div class="info"><b>${esc(v||'ว่าง')}</b><br>${toks(v).map(t=>`${esc(info(t).d)}${timeOf(t,p.cat)?' · '+timeOf(t,p.cat):''}`).join('<br>')}</div>`;
   const others=['N','M','A'].filter(s=>has(v,s)).map(s=>`<div class="ml" style="margin-top:10px">เพื่อนร่วมเวร${SN[s]}</div><div style="font-size:13px">${C().staff.filter(q=>q.id!==p.id&&has(val(q.id,ds),s)).map(q=>(icOf(ds,s)===q.id?'★':'')+esc(q.name)).join(', ')||'-'}</div>`).join('');
-  h+=others;if(me&&me.id===p.id&&ds>=today())h+=`<button class="btn btn-p" style="width:100%;min-height:44px;margin-top:12px" id="goReq2">📝 ส่งคำขอสำหรับวันนี้</button>`;
-  openModal(`${ths(ds)} ${MY.y+543}`,h);const g=$('goReq2');if(g)g.onclick=()=>{closeModal();showSec('req');$('rqDate').value=ds}});
+  h+=others;const own=isOwn(p);
+  if(own){const my=MYD(),cur=ds in my.c?my.c[ds]:v,px=pendX(p,ds),fut=ds>=today();
+    h=`${h}<div class="myedit"><div class="ml" style="margin-top:12px">✏️ เวรของฉัน <small style="font-weight:400">(แก้ได้อิสระ — ตารางจริงยังไม่เปลี่ยน)</small></div>
+      <input id="myCode" list="codeDl" value="${esc(cur)}" placeholder="ว่าง" autocomplete="off" style="width:100%;min-height:42px;border:1.5px solid var(--g300);border-radius:8px;padding:0 10px;font-family:inherit;font-size:16px">
+      <datalist id="codeDl">${CODE_LIST.map(c=>`<option value="${esc(c[0])}">${esc(c[3])}</option>`).join('')}</datalist>
+      <div class="mychips">${['ช','บ','ด','ช/บ','บ/ด','ชot','บot','ดot','onช1','off','[ล]',''].map(c=>`<button type="button" data-mc="${esc(c)}">${c?esc(c):'ล้าง'}</button>`).join('')}</div>
+      <div class="ml" style="margin-top:10px">🗒️ ช่วยจำ <small style="font-weight:400">(เห็นคนเดียว)</small></div>
+      <textarea id="myNote" maxlength="500" rows="3" class="mynote" placeholder="เช่น แลกเวรกับพี่..., นัดหมอฟัน, ประชุม 13.00" style="width:100%;border:1.5px solid var(--g300);border-radius:8px;padding:8px;font-family:inherit;font-size:15px">${esc(my.n[ds]||'')}</textarea>
+      ${px?`<div class="note" style="padding:6px 0 0">⏳ ส่งให้แอดมินแล้ว: ${esc(px.from||'ว่าง')} → <b>${esc(px.to||'ว่าง')}</b> รออนุมัติ</div>`:''}
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn btn-p" id="mySave" style="flex:1;min-height:44px">💾 บันทึก</button>
+      ${ds in my.c?'<button class="btn btn-o" id="myBack" style="min-height:44px">↺ ใช้ตามตารางจริง</button>':''}</div>
+      ${fut?'<button class="btn btn-o" id="mySend" style="width:100%;min-height:44px;margin-top:8px">📤 บันทึก + ส่งให้แอดมินอนุมัติ (ขึ้นจริง)</button>':''}</div>`}
+  if(me&&me.id===p.id&&ds>=today())h+=`<button class="btn btn-o" style="width:100%;min-height:44px;margin-top:8px" id="goReq2">📝 ขอหยุด / ขอเวร (ให้ระบบจัดเวร)</button>`;
+  openModal(`${ths(ds)} ${MY.y+543}`,h);const g=$('goReq2');if(g)g.onclick=()=>{closeModal();showSec('req');$('rqDate').value=ds};
+  if(!own)return;
+  document.querySelectorAll('[data-mc]').forEach(x=>x.onclick=()=>{const i=$('myCode'),c=x.dataset.mc;i.value=!c?'':(c==='off'||c==='[ล]'||!i.value||i.value==='off'||i.value==='[ล]'||toks(i.value).includes(c))?c:i.value+'/'+c});
+  const save=async()=>{const code=$('myCode').value.trim(),note=$('myNote').value;
+    D.my=await api('mySave',{items:[{date:ds,code:code===(v||'')?null:code,note}]});return code};
+  $('mySave').onclick=async e=>{e.target.disabled=true;try{await save();toast('บันทึกแล้ว (เห็นคนเดียว)');closeModal();renderMy()}catch(err){toast(errMsg(err),1);e.target.disabled=false}};
+  if($('myBack'))$('myBack').onclick=async e=>{e.target.disabled=true;try{D.my=await api('mySave',{items:[{date:ds,code:null}]});toast('กลับไปใช้ตามตารางจริงแล้ว');closeModal();renderMy()}catch(err){toast(errMsg(err),1);e.target.disabled=false}};
+  if($('mySend'))$('mySend').onclick=async e=>{const code=$('myCode').value.trim();if(code===(v||''))return toast('เวรเหมือนตารางจริงอยู่แล้ว',1);e.target.disabled=true;
+    try{await save();await sendX(p,ds,code);toast('ส่งให้แอดมินอนุมัติแล้ว ⏳');closeModal();renderMy()}catch(err){toast(errMsg(err),1);e.target.disabled=false}};
+});
 $('myCopy').onclick=async()=>{const p=myPerson();if(!p)return;const Dn=new Date(MY.y,MY.m+1,0).getDate();
   let t=`📅 เวรของ ${p.name} · ${MON[MY.m]} ${MY.y+543}`;
   for(let d=1;d<=Dn;d++){const v=val(p.id,MY.y+'-'+pad(MY.m+1)+'-'+pad(d));if(v&&v!=='off')t+=`\n${pad(d)} ${DW[new Date(MY.y,MY.m,d).getDay()]}  ${v}`}
@@ -1521,7 +1576,7 @@ function cenText(c,d,s){
   const L=[],bw=(c.book||[]).filter(x=>x.status==='wait'),ev=c.ev||{},n=k=>(ev[k]||{s:[]}).s.length,br=c.breath||{},pt=c.ptype||{};
   L.push(`ยอด ${c.admit!=null?c.admit:'-'}${bw.length?` จอง ${bw.length} (${bw.map(x=>x.dx||x.name).filter(Boolean).join(', ')})`:' ไม่มีจอง'}`);
   let i=0;C().staff.filter(p=>p.cat!=='CL').forEach(p=>{const v=val(p.id,d),T=toks(v);if(!T.some(t=>info(t).b===s&&info(t).k==='ot'))return;
-    const off=cfDate(d,p.id)[s]==='cut';L.push(`${off?'Off OT':'OT'} ${++i} ${TTL[p.cat]||''} ${short(p)}`.replace(/\s+/g,' '))});
+    const off=cfDate(d,p.id)[s]==='cut'||(shOf(d,s).otPlan||[]).includes(p.id);L.push(`${off?'Off OT':'OT'} ${++i} ${TTL[p.cat]||''} ${short(p)}`.replace(/\s+/g,' '))});
   const P=Object.keys(pt).sort((a,b)=>pt[b]-pt[a]);if(P.length)L.push(P.map(k=>`${k} ${pt[k]}`).join(' , '));
   L.push(`รับใหม่/รับย้าย  ${dash(n('new'))} / ${dash(n('tin'))} ราย`);
   L.push(`จำหน่าย/ย้าย  ${dash(n('dead')+n('refer')+n('ama')+n('pall'))} / ${dash(n('well')+n('bed'))} ราย`);
@@ -1537,21 +1592,21 @@ function otNeed(cen){const R=otRule(),r=(R.rn||[]).slice().sort((a,b)=>b[0]-a[0]
 const OTC={};
 function otCard(c,d,s){
   const ots=C().staff.filter(p=>p.cat!=='CL'&&toks(val(p.id,d)).some(t=>info(t).b===s&&info(t).k==='ot'));if(!ots.length)return '';
-  const k=d+s,cen=OTC[k]!=null?OTC[k]:c.admit,rn=ots.filter(p=>p.cat==='RN'),as=ots.filter(p=>p.cat!=='RN'),st=p=>cfDate(d,p.id)[s],ed=(icOk()||isAdmin())&&isNear(d)&&!shOf(d,s).lock;
+  const k=d+s,plan=shOf(d,s).otPlan||[],cen=OTC[k]!=null?OTC[k]:(shOf(d,s).otCen||c.admit),rn=ots.filter(p=>p.cat==='RN'),as=ots.filter(p=>p.cat!=='RN'),st=p=>cfDate(d,p.id)[s]==='cut'||plan.includes(p.id)?'cut':'',ed=isShiftIC(d,s)&&isNear(d)&&!shOf(d,s).lock;
   const nd=cen!=null&&cen!==''?otNeed(+cen):null,offRN=rn.filter(p=>st(p)==='cut').length,offAS=as.filter(p=>st(p)==='cut').length;
-  const want=nd?`RN OT ออฟ <b>${Math.min(nd.rn,rn.length)}</b> คน${as.length?` · ผู้ช่วย OT ${nd.ast?'<b>ออฟ</b>':'ขึ้นได้'}`:''}`:'ใส่ยอดผู้ป่วยเพื่อคำนวณ';
-  const row=p=>`<label class="otp${st(p)==='cut'?' off':''}"><input type="checkbox" data-otc="${p.id}"${st(p)==='cut'?' checked':''}${ed?'':' disabled'}> ${esc(p.name)} <small>${esc(val(p.id,d))}${st(p)==='cut'?' · ออฟแล้ว':''}</small></label>`;
+  const want=nd?`แนะนำ: RN OT ออฟ <b>${Math.min(nd.rn,rn.length)}</b> คน${as.length?` · ผู้ช่วย OT ${nd.ast?'<b>ออฟ</b>':'ขึ้นได้'}`:''}`:'ใส่ยอดผู้ป่วยเพื่อคำนวณ';
+  const row=p=>`<label class="otp${st(p)==='cut'?' off':''}"><input type="checkbox" data-otc="${p.id}"${st(p)==='cut'?' checked':''}${ed?'':' disabled'}> ${esc(p.name)} <small>${esc(val(p.id,d))}${cfDate(d,p.id)[s]==='cut'?' · ยืนยันตัดออฟแล้ว':st(p)==='cut'?' · วางแผนออฟ':''}</small></label>`;
   return `<div class="otcard"><div class="ml" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">⏱️ OT ตามยอด <span class="otcen">ยอด <input type="number" min="0" data-otcen value="${cen!=null?cen:''}" ${ed?'':'readonly'}></span> <span class="otw">→ ${want}</span></div>
-    ${rn.length?`<div class="otg"><small>RN OT (${rn.length}) · ออฟแล้ว ${offRN}</small>${rn.map(row).join('')}</div>`:''}${as.length?`<div class="otg"><small>ผู้ช่วย OT (${as.length}) · ออฟแล้ว ${offAS}</small>${as.map(row).join('')}</div>`:''}
-    ${ed?'<button class="btn btn-p btn-sm" data-otgo="1">บันทึก OT ออฟ (ติ๊ก = ออฟ)</button>':''}</div>`}
-document.addEventListener('input',e=>{const x=e.target.closest('[data-otcen]');if(!x)return;const host=x.closest('#icCen')?['icCen',icDate,icShift]:['asgCen',asgShift().d,asgShift().s];OTC[host[1]+host[2]]=x.value;const c=CEN[host[1]+host[2]];if(c){const w=x.closest('.otcard').querySelector('.otw');const nd=x.value!==''?otNeed(+x.value):null;if(w&&nd)w.innerHTML='→ RN OT ออฟ <b>'+nd.rn+'</b> คน'+(nd.ast?' · ผู้ช่วย OT <b>ออฟ</b>':'')}});
+    ${rn.length?`<div class="otg"><small>RN OT (${rn.length}) · วางแผนออฟ ${offRN}</small>${rn.map(row).join('')}</div>`:''}${as.length?`<div class="otg"><small>ผู้ช่วย OT (${as.length}) · วางแผนออฟ ${offAS}</small>${as.map(row).join('')}</div>`:''}
+    ${ed?'<div class="note" style="padding:2px 0 6px">ระบบแค่แนะนำ — ติ๊กคนที่จะออฟแล้วกดบันทึก (ยังไม่ขีดฆ่าในตาราง เผื่อตามขึ้นทีหลัง) · ถ้าออฟจริง ให้กด ✕ ไม่ขึ้น → ตัดออฟ ที่ทีมในเวร</div><button class="btn btn-p btn-sm" data-otgo="1">บันทึกแผน OT ออฟ</button>':'<div class="note" style="padding:2px 0 0">อินชาร์จเป็นคนเลือกว่าใครออฟ</div>'}</div>`}
+document.addEventListener('input',e=>{const x=e.target.closest('[data-otcen]');if(!x)return;const host=x.closest('#icCen')?['icCen',icDate,icShift]:['asgCen',asgShift().d,asgShift().s];OTC[host[1]+host[2]]=x.value;const c=CEN[host[1]+host[2]];if(c){const w=x.closest('.otcard').querySelector('.otw');const nd=x.value!==''?otNeed(+x.value):null;if(w&&nd)w.innerHTML='→ แนะนำ: RN OT ออฟ <b>'+nd.rn+'</b> คน'+(nd.ast?' · ผู้ช่วย OT <b>ออฟ</b>':'')}});
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-otgo]');if(!b)return;const card=b.closest('.otcard'),inIC=!!b.closest('#icCen'),d=inIC?icDate:asgShift().d,s=inIC?icShift:asgShift().s;
-  const items=[...card.querySelectorAll('[data-otc]')].map(x=>({staffId:x.dataset.otc,shift:s,status:x.checked?'cut':(cfDate(d,x.dataset.otc)[s]==='cut'?'':null)})).filter(x=>x.status!==null);
-  if(!items.length)return toast('ไม่มีอะไรเปลี่ยน');b.disabled=true;await confirmItems(d,items,'บันทึก OT ออฟแล้ว');if(curSec==='ic')renderIC();else renderAsg()});
+  const ids=[...card.querySelectorAll('[data-otc]:checked')].map(x=>x.dataset.otc),cen=card.querySelector('[data-otcen]').value;b.disabled=true;
+  try{D.days[d]=await api('otPlan',{date:d,shift:s,ids,census:+cen||0});toast(ids.length?`บันทึกแผน OT ออฟ ${ids.length} คน — ถ้าออฟจริง ยืนยัน "ตัดออฟ" ในทีมในเวร`:'ยกเลิกแผน OT ออฟแล้ว')}catch(err){toast(errMsg(err),1)}if(curSec==='ic')renderIC();else renderAsg()});
 function renderCen(el,d,s){
   const k=d+s,c=CEN[k];if(!c||Date.now()-c._t>90e3)loadCen(d,s);
   if(!c){$(el).innerHTML='<div class="card"><div class="note"><span class="spin"></span> กำลังโหลดยอดผู้ป่วยจาก ICU Registry…</div></div>';return}
-  const ed=isAdmin()||icOk(),B=(c.book||[]),bw=B.filter(x=>x.status==='wait'),br=c.breath||{},ev=c.ev||{};
+  const ed=isShiftIC(d,s),B=(c.book||[]),bw=B.filter(x=>x.status==='wait'),br=c.breath||{},ev=c.ev||{};
   let h='<div class="card cen">';
   {const tx=cenText(c,d,s),rn=shOf(d,s).rnote;
     if(c.err)h+=`<div class="banner">${esc(c.err)} — ยอดผู้ป่วย/รับใหม่/จำหน่ายจะขึ้น "-" จนกว่าจะเชื่อม ICU Registry</div>`;
@@ -1684,7 +1739,10 @@ let asgPoll=0;setInterval(()=>{if(curSec!=='asg')return;const a=asgShift();if(a.
 function draft(){const k=icDate+icShift;if(!drafts[k]||!drafts[k].dirty){const sh=((D.days[icDate]||{})[icShift])||{};
   drafts[k]={assign:{...(sh.assign||{})},assignA:{...(sh.assignA||{})},notes:{...(sh.notes||{})},handover:sh.handover||'',dirty:false}}return drafts[k]}
 function team(){return C().staff.filter(p=>has(val(p.id,icDate),icShift))}
-function icEdit(){return isNear(icDate)&&(!shOf(icDate,icShift).lock||isAdmin())}
+const isShiftIC=(d,s)=>{if(isAdmin())return true;const me=meStaff(),p=prevOf(d,s);return !!me&&icOk()&&icOf(d,s)===me.id};
+const isShiftICp=(d,s)=>{if(isAdmin())return true;const me=meStaff(),p=prevOf(d,s);return !!me&&icOk()&&(icOf(d,s)===me.id||icOf(p.d,p.s)===me.id)};
+let icView=false;
+function icEdit(){return isNear(icDate)&&(!shOf(icDate,icShift).lock||isAdmin())&&isShiftICp(icDate,icShift)}
 function renderGate(){
   const me=meStaff(),t=today(),mine=[];[addD(t,-1),t,addD(t,1)].forEach(d=>['N','M','A'].forEach(s=>{if(me&&icOf(d,s)===me.id)mine.push(`★ เวร${SN[s]} ${ths(d)}`)}));
   $('icGate').innerHTML=`<div class="gate"><div class="gi">🔐</div><h2>ยืนยันตัวตนอินชาร์จ</h2>
@@ -1693,14 +1751,18 @@ function renderGate(){
     <label class="fg"><span>รหัสผ่าน</span><input type="password" id="gPw" autocomplete="current-password"></label>
     <div class="err-box" id="gErr"></div>
     <button class="btn btn-p" style="width:100%;min-height:48px" id="gGo">เข้าเมนูอินชาร์จ</button>
-    <p class="note" style="padding:10px 0 0">ถ้าไม่ได้ใช้งานเกิน 30 นาที ต้องยืนยันใหม่</p></div>`;
+    <p class="note" style="padding:10px 0 0">ถ้าไม่ได้ใช้งานเกิน 30 นาที ต้องยืนยันใหม่</p><button class="btn btn-o" style="width:100%;margin-top:6px" id="gView">👀 ดูอย่างเดียว (ไม่ต้องใส่รหัส)</button></div>`;
+  $('gView').onclick=()=>{icView=true;renderIC()};
   const go=async()=>{const pw=$('gPw').value;if(!pw)return;$('gGo').disabled=true;$('gErr').textContent='';
     try{const r=await api('icLogin',{password:pw});D.icUntil=r.until;toast('เข้าโหมดอินชาร์จแล้ว ★');renderIC()}catch(e){$('gErr').textContent=errMsg(e);$('gGo').disabled=false}};
   $('gGo').onclick=go;$('gPw').onkeydown=e=>{if(e.key==='Enter')go()};setTimeout(()=>$('gPw')&&$('gPw').focus(),50)}
 function renderIC(){
-  const au=icOk();$('icGate').hidden=au;$('icMain').hidden=!au;if(!au)return renderGate();
-  $('icWho').innerHTML=`<div class="icwho">★ โหมดอินชาร์จ · ${esc(U.fullname)} · ไม่ได้ใช้งาน 30 นาทีต้องยืนยันใหม่ <button class="btn btn-o btn-sm" id="icOut">ออกจากโหมดอินชาร์จ</button></div>`;
-  $('icOut').onclick=async()=>{try{await api('icLogout',{})}catch(e){}D.icUntil=0;toast('ออกจากโหมดอินชาร์จแล้ว');renderIC()};
+  const au=icOk()||isAdmin(),vo=!au&&(icView||!nearIC());$('icGate').hidden=au||vo;$('icMain').hidden=!(au||vo);if(!au&&!vo)return renderGate();
+  const icN=icOf(icDate,icShift),canE=isShiftICp(icDate,icShift);
+  if(vo||!canE){$('icWho').innerHTML=`<div class="icwho vo">👀 ดูอย่างเดียว — แก้ไขเวรนี้ได้เฉพาะอินชาร์จของเวร${icN?` (★ ${esc(byId(icN).name)})`:''}${vo&&nearIC()?' <button class="btn btn-p btn-sm" id="icIn">🔐 เข้าโหมดอินชาร์จ</button>':au?' <button class="btn btn-o btn-sm" id="icOut">ออกจากโหมดอินชาร์จ</button>':''}</div>`;
+    if($('icIn'))$('icIn').onclick=()=>{icView=false;renderIC()}}
+  else $('icWho').innerHTML=`<div class="icwho">★ โหมดอินชาร์จ · ${esc(U.fullname)} · ไม่ได้ใช้งาน 30 นาทีต้องยืนยันใหม่ <button class="btn btn-o btn-sm" id="icOut">ออกจากโหมดอินชาร์จ</button></div>`;
+  if($('icOut'))$('icOut').onclick=async()=>{try{await api('icLogout',{})}catch(e){}D.icUntil=0;toast('ออกจากโหมดอินชาร์จแล้ว');renderIC()};
   const near=icEdit();
   $('iDate').textContent=(icDate===today()?'วันนี้ · ':'')+ths(icDate);
   $('iPrev').disabled=!isNear(addD(icDate,-1));$('iNext').disabled=!isNear(addD(icDate,1));
@@ -1788,7 +1850,7 @@ $('chk').addEventListener('click',e=>{if(e.target.dataset.dfr){e.preventDefault(
 /* มอบหมายงานเวรถัดไป */
 const dutyDr={};
 function renderDuty(){
-  const nx=nextOf(icDate,icShift),k=nx.d+nx.s,sh=shOf(nx.d,nx.s),ed=isNear(nx.d)&&(!sh.lock||isAdmin());
+  const nx=nextOf(icDate,icShift),k=nx.d+nx.s,sh=shOf(nx.d,nx.s),ed=isNear(nx.d)&&(!sh.lock||isAdmin())&&isShiftICp(nx.d,nx.s);
   if(!dutyDr[k]||!dutyDr[k].dirty)dutyDr[k]={duty:{...(sh.duty||{})},dirty:false};
   const dr=dutyDr[k],tm=C().staff.filter(p=>nurse(p)&&has(val(p.id,nx.d),nx.s)),T=tasksOf();
   $('dutyT').textContent=`มอบหมายงานเวร${SN[nx.s]} ${ths(nx.d)}`;
@@ -2077,7 +2139,7 @@ function renderReq(){
   $('rqDate').min=today();if(!$('rqDate').value)$('rqDate').value=addD(today(),7);
   $('rqWho').innerHTML=C().staff.map(p=>`<option value="${p.id}"${me&&p.id===me.id?' selected':''}>${esc(p.name)}</option>`).join('');
   $('rqForm').querySelector('button').disabled=!me&&!ad;
-  const row=(q,acts)=>`<li><span class="nmx"><b>${esc(q.name)} · ${RQ[q.type]}</b><small>${thd(q.date)}${q.note?' · '+esc(q.note):''}${q.decidedBy?' · โดย '+esc(q.decidedBy):''}</small></span><span class="rst ${q.status}">${STL[q.status]}</span>${acts||''}</li>`;
+  const row=(q,acts)=>`<li><span class="nmx"><b>${esc(q.name)} · ${q.type==='X'?`ขอเปลี่ยนเวร ${esc(q.from||'ว่าง')} → ${esc(q.to||'ว่าง')}`:RQ[q.type]}</b><small>${thd(q.date)}${q.note?' · '+esc(q.note):''}${q.decidedBy?' · โดย '+esc(q.decidedBy):''}</small></span><span class="rst ${q.status}">${STL[q.status]}</span>${acts||''}</li>`;
   const sorted=[...D.requests].sort((a,b)=>a.date<b.date?-1:1);
   if(ad){const pend=sorted.filter(q=>q.status==='pending');$('pendN').textContent=pend.length;
     $('pendList').innerHTML=pend.map(q=>row(q,`<span style="display:flex;gap:6px"><button class="btn btn-p btn-sm" data-ok="${q.id}">อนุมัติ</button><button class="btn btn-o btn-sm" data-no="${q.id}">ไม่อนุมัติ</button></span>`)).join('')||'<li class="empty">ไม่มีคำขอรออนุมัติ</li>'}
