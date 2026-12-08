@@ -534,6 +534,7 @@ table.rt .tk{min-height:28px;min-width:40px;font-size:13px}
 textarea.mynote{min-height:84px!important;height:84px}
 .mydl{padding:0;background:none;margin-top:10px}
 .cal+.mydl{margin-top:12px;padding-top:10px;border-top:1px solid var(--g100)}
+.asgGate{text-align:center;padding:32px 18px}.asgGate .gi{font-size:44px}.asgGate h2{font-size:18px;color:#0d47a1;margin:10px 0;line-height:1.5}.asgGate p{font-size:15px;margin:6px 0}.asgGate small{color:var(--gray500)}
 </style>
 </head>
 <body>
@@ -1706,23 +1707,25 @@ $('docMng').onclick=()=>{const draw=()=>{const docs=C().doctors||[],R=(REGD&&REG
 /* ---------- ASSIGN วันนี้: แสดงเฉพาะเวรที่กำลังจะขึ้น เปลี่ยนเวลา 01:00 · 09:00 · 17:00 ---------- */
 /* เช้า แสดงแน่นอน 06–09 · บ่าย 15–17 · ดึก 23–01 · เปลี่ยนเป็นเวรถัดไปได้ตั้งแต่ 01 / 09 / 17 เมื่ออินชาร์จกด assign เวรถัดไปแล้ว */
 const asgDone=(d,s)=>{const x=shOf(d,s);return !!(x.dutyBy||Object.keys(x.assign||{}).length||Object.keys(x.assignA||{}).length)};
-function asgShift(){const h=new Date().getHours(),t=today(),T=addD(t,1),hh=x=>(x<10?'0':'')+x+':00';
-  const step=(cur,nx,from,force)=>h>=force||asgDone(nx.d,nx.s)?{...nx,wait:null}:{...cur,wait:{s:nx.s,from:hh(from),force:hh(force)}};
-  if(h<1)return{d:t,s:'N',wait:{s:'M',from:'01:00',force:'06:00'}};
-  if(h<9)return step({d:t,s:'N'},{d:t,s:'M'},1,6);
-  if(h<17)return step({d:t,s:'M'},{d:t,s:'A'},9,15);
-  return step({d:t,s:'A'},{d:T,s:'N'},17,23)}
+/* แสดง Assign: ดึก 23–02 · เช้า 06–09 · บ่าย 15–18 · นอกช่วงนี้ = อินชาร์จเวรปัจจุบันกำลัง assign (ถ้ากด assign เวรถัดไปแล้ว แสดงเวรถัดไปได้เลย) */
+function asgShift(){const h=new Date().getHours(),t=today(),T=addD(t,1);
+  if(h>=23)return{d:T,s:'N'};if(h<2)return{d:t,s:'N'};
+  if(h>=6&&h<9)return{d:t,s:'M'};if(h>=15&&h<18)return{d:t,s:'A'};
+  const g=h<6?[{d:t,s:'N'},{d:t,s:'M'},'06:00']:h<15?[{d:t,s:'M'},{d:t,s:'A'},'15:00']:[{d:t,s:'A'},{d:T,s:'N'},'23:00'];
+  return asgDone(g[1].d,g[1].s)?{...g[1],early:1}:{...g[1],gate:{cur:g[0],back:g[2]}}}
 let asgKey='',asgPts=false;
 function dfsLocal(n){try{const o=JSON.parse(localStorage.getItem('dfs'+n)||'null');return o&&Date.now()-o.t<7*864e5&&o.r&&(o.r.cols||[]).length?o.r:null}catch(e){return null}}
 const DFS={},DFP={};async function dfsFetch(n){if(DFP[n])return DFP[n];DFP[n]=(async()=>{try{const r=await api('defibSchema',{n});DFS[n]=r;if((r.cols||[]).length)try{localStorage.setItem('dfs'+n,JSON.stringify({t:Date.now(),r}))}catch(e){}}catch(e){if(!DFS[n])DFS[n]={err:errMsg(e)}}finally{DFP[n]=null}})();return DFP[n]}
 function dfsPrefetch(){[1,2].forEach(n=>{if(!DFS[n]){const c=dfsLocal(n);if(c)DFS[n]=c;else dfsFetch(n)}})}
 function renderAsg(){dfsPrefetch();
-  const {d,s,wait}=asgShift(),sh=shOf(d,s),as=sh.assign||{},du=sh.duty||{},me=meStaff(),ic=icOf(d,s);asgKey=d+s;
+  const A0=asgShift();if(A0.gate){const g=A0.gate,ic=icOf(g.cur.d,g.cur.s),p=ic&&byId(ic);asgKey=A0.d+A0.s+'g';
+    $('asgBody').innerHTML=`<div class="card asgGate"><div class="gi">⏳</div><h2>${p?`อินชาร์จ ${esc(TTL[p.cat]||'')}${TTL[p.cat]?'.':''} ${esc(String(p.name).replace(/^(นางสาว|น\.ส\.|นาง|นาย)\s*/,''))}`:`อินชาร์จเวร${SN[g.cur.s]}`}<br>กำลัง assign เวร${SN[A0.s]}</h2><p>โปรดเข้ามาดูอีกครั้งเวลา <b>${g.back} น.</b></p><small>ถ้าอินชาร์จกด assign เสร็จก่อน หน้านี้จะแสดงให้เองอัตโนมัติ</small></div>`;return}
+  const {d,s}=A0,wait=null,sh=shOf(d,s),as=sh.assign||{},du=sh.duty||{},me=meStaff(),ic=icOf(d,s);asgKey=d+s;
   if(!PTS&&!asgPts){asgPts=true;api('patients',{}).then(r=>{PTS=r;if(curSec==='asg')renderAsg()}).catch(()=>{})}
   const tm=C().staff.filter(p=>has(val(p.id,d),s)),pt=b=>PTS&&PTS.list&&PTS.list.find(x=>bk(x)===b),bed=b=>b.replace(/^HN:/,'');
   const T=tasksOf(),byP={},asA=sh.assignA||{};Object.keys(as).forEach(b=>{(byP[as[b]]=byP[as[b]]||[]).push(b)});Object.keys(asA).forEach(b=>{(byP[asA[b]]=byP[asA[b]]||[]).push(b)});
   const sortB=L=>L.sort((a,b)=>(parseFloat(bed(a))||999)-(parseFloat(bed(b))||999)||a.localeCompare(b));
-  let h=`<div class="asgHead"><div><div class="asgT">Assign เวร${SN[s]}</div><div class="asgD">${thd(d)} · ${TIME[s]} น.</div></div><div class="asgR">${ic?`<span class="ic">★ อินชาร์จ ${esc(byId(ic).name)}</span>`:''}<small>${wait?`เวร${SN[wait.s]}จะแสดงเมื่ออินชาร์จกด assign (หรือ ${wait.force} น.)`:'assign ล่าสุด'}</small></div></div>`;
+  let h=`<div class="asgHead"><div><div class="asgT">Assign เวร${SN[s]}</div><div class="asgD">${thd(d)} · ${TIME[s]} น.</div></div><div class="asgR">${ic?`<span class="ic">★ อินชาร์จ ${esc(byId(ic).name)}</span>`:''}<small>${A0.early?'อินชาร์จ assign เสร็จแล้ว':'assign ล่าสุด'}</small></div></div>`;
   const dd0=s==='N'&&new Date().getHours()>=17?today():d,dr=docOn(dd0),ii=docOn(dd0,'in'),dD=docOn(dd0,'duty');if(dr.length||ii.length||dD.length)h+=`<div class="docline">🩺 แพทย์ราว ICU: <b>${dr.map(x=>esc(x.name)).join(', ')||'-'}</b>${ii.length?` · อินเทิร์น: ${ii.map(x=>esc(x.name)).join(', ')}`:''}${dD.length?`<br>📟 แพทย์เวร: <b>${dD.map(x=>esc(x.name)).join(', ')}</b>`:''}</div>`;
   if(canIC())h+=`<button class="btn btn-p" style="width:100%;min-height:44px;margin-bottom:10px" id="asgEdit">✏️ แบ่งเตียง / มอบหมายงาน เวร${SN[s]} (หน้าอินชาร์จ)</button>`;
   h+='<div id="asgCen" style="margin-bottom:12px"></div>';
@@ -1743,8 +1746,8 @@ function renderAsg(){dfsPrefetch();
   $('asgBody').innerHTML=h;renderCen('asgCen',d,s);
   if($('asgEdit'))$('asgEdit').onclick=()=>{icDate=d;icShift=s;showSec('ic')};
   $('asgBody').querySelectorAll('[data-ack]').forEach(b=>b.onclick=()=>{const g=checksOf().find(x=>x.id===b.dataset.ack);if(g){icDate=d;icShift=s;ckModal(g)}})}
-let asgPoll=0;setInterval(()=>{if(curSec!=='asg')return;const a=asgShift();if(a.d+a.s!==asgKey)return renderAsg();
-  if(a.wait&&a.wait.from<=new Date().toTimeString().slice(0,5)&&++asgPoll%4===0)reload(true)},30000);
+let asgPoll=0;setInterval(()=>{if(curSec!=='asg')return;const a=asgShift();if(a.d+a.s+(a.gate?'g':'')!==asgKey)return renderAsg();
+  if(a.gate&&++asgPoll%4===0)reload(true)},30000);
 function draft(){const k=icDate+icShift;if(!drafts[k]||!drafts[k].dirty){const sh=((D.days[icDate]||{})[icShift])||{};
   drafts[k]={assign:{...(sh.assign||{})},assignA:{...(sh.assignA||{})},notes:{...(sh.notes||{})},handover:sh.handover||'',dirty:false}}return drafts[k]}
 function team(){return C().staff.filter(p=>has(val(p.id,icDate),icShift))}
