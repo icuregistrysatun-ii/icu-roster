@@ -602,9 +602,9 @@ textarea.mynote{min-height:84px!important;height:84px}
     <div class="c-sub">ICU Personnel</div>
     <div class="err-box" id="rErr"></div>
     <div class="steps" style="line-height:1.6">ℹ️ หลังสมัครแล้วต้องรอ <b>ผู้ดูแลอนุมัติ</b> ก่อนจึงจะเข้าสู่ระบบได้</div>
-    <div class="fg"><label for="rPos">ตำแหน่ง</label><select id="rPos"><option value="RN">👩‍⚕️ พยาบาลวิชาชีพ</option><option value="NA">ผู้ช่วยพยาบาล</option><option value="PA">พนักงานช่วยเหลือคนไข้</option><option value="CL">พนักงานทำความสะอาด</option><option value="MD">👨‍⚕️ แพทย์</option></select></div>
+    <div class="fg"><label for="rPos">ตำแหน่ง</label><select id="rPos"><option value="" selected>— เลือกตำแหน่งก่อน —</option><option value="RN">👩‍⚕️ พยาบาลวิชาชีพ</option><option value="NA">ผู้ช่วยพยาบาล</option><option value="PA">พนักงานช่วยเหลือคนไข้</option><option value="CL">พนักงานทำความสะอาด</option><option value="MD">👨‍⚕️ แพทย์</option></select></div>
     <div class="fg" id="rDocF" hidden><label for="rDoc">ชื่อของคุณในตารางเวรแพทย์ ICU</label><select id="rDoc"><option value="">— ไม่มีชื่อ / ให้ผู้ดูแลเพิ่มให้ —</option></select><small class="hint">แพทย์ใช้ตารางเวรแพทย์ ไม่เกี่ยวกับตารางเวรพยาบาล</small></div>
-    <div class="fg" id="rStaffF"><label for="rStaff">ชื่อของคุณในตารางเวร</label><select id="rStaff"><option value="">กำลังโหลดรายชื่อ…</option></select><small class="hint">เลือกชื่อตัวเอง แล้วระบบจะผูกบัญชีกับตารางเวรให้หลังผู้ดูแลอนุมัติ</small></div>
+    <div class="fg" id="rStaffF" hidden><label for="rStaff">ชื่อของคุณในตารางเวร</label><select id="rStaff"><option value="">กำลังโหลดรายชื่อ…</option></select><small class="hint">เลือกชื่อตัวเอง แล้วระบบจะผูกบัญชีกับตารางเวรให้หลังผู้ดูแลอนุมัติ</small></div>
     <div class="fg"><label for="rName">ชื่อ-สกุล *</label><input id="rName" placeholder="เช่น พว.สมหญิง ใจดี" autocomplete="name"></div>
     <div class="fg"><label for="rUser">ชื่อผู้ใช้ *</label><input id="rUser" placeholder="ภาษาอังกฤษ/ตัวเลข เช่น somying" autocapitalize="off" autocomplete="username"></div>
     <div class="fg"><label for="rPass">รหัสผ่าน *</label><input id="rPass" type="password" placeholder="อย่างน้อย 6 ตัว" autocomplete="new-password"></div>
@@ -1103,16 +1103,16 @@ api('pubInfo',{}).then(r=>{if($('lReg'))$('lReg').hidden=!(r&&r.regAuth)}).catch
 let PICK=null;async function loadPick(){const s=$('rStaff');try{PICK=await api('staffPick',{})}catch(e){PICK=[]}
   s.innerHTML='<option value="">— ไม่มีชื่อในรายการ / ยังไม่อยู่ในตารางเวร —</option>'+CATS.map(k=>{const L=PICK.filter(x=>x.cat===k);return L.length?`<optgroup label="${CAT[k]}">${L.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}</optgroup>`:''}).join('')}
 let DPICK=null;async function loadDocPick(){try{DPICK=await api('docPick',{})}catch(e){DPICK=[]}$('rDoc').innerHTML='<option value="">— ไม่มีชื่อ / ให้ผู้ดูแลเพิ่มให้ —</option>'+DPICK.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('')}
-$('rPos').addEventListener('change',()=>{const md=$('rPos').value==='MD';$('rDocF').hidden=!md;$('rStaffF').hidden=md;if(md&&!DPICK)loadDocPick()});
+$('rPos').addEventListener('change',()=>{const pv=$('rPos').value,md=pv==='MD';$('rDocF').hidden=!md;$('rStaffF').hidden=md||!pv;if(md&&!DPICK)loadDocPick()});
 $('rDoc').onchange=()=>{const x=(DPICK||[]).find(y=>y.id===$('rDoc').value);if(x)$('rName').value=x.name};
 $('rStaff').onchange=()=>{const x=(PICK||[]).find(y=>y.id===$('rStaff').value);if(x){$('rName').value=x.name;$('rPos').value=['RN','NA','PA','CL'].includes(x.cat)?x.cat:'RN'}};
 document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{const p=b.dataset.page;if(p==='login')return toLogin();if(p==='reg')loadPick();showAuth(p==='reg'?'regPage':'cpwPage');['rErr','cErr'].forEach(id=>$(id).style.display='none')});
 const authErr=(id,m)=>{$(id).textContent=m;$(id).style.display='block'};
 $('regForm').addEventListener('submit',async e=>{e.preventDefault();const n=$('rName').value.trim(),u=$('rUser').value.trim().toLowerCase(),p=$('rPass').value;
-  if(!n||!u||!p)return authErr('rErr','กรุณากรอกข้อมูลให้ครบ');if(!/^[a-z0-9._-]{3,30}$/.test(u))return authErr('rErr','ชื่อผู้ใช้ใช้ a-z 0-9 . _ - ยาว 3–30 ตัว');
+  if(!$('rPos').value)return authErr('rErr','กรุณาเลือกตำแหน่ง');  if(!n||!u||!p)return authErr('rErr','กรุณากรอกข้อมูลให้ครบ');if(!/^[a-z0-9._-]{3,30}$/.test(u))return authErr('rErr','ชื่อผู้ใช้ใช้ a-z 0-9 . _ - ยาว 3–30 ตัว');
   if(p.length<6)return authErr('rErr','รหัสผ่านต้องยาวอย่างน้อย 6 ตัว');if(p!==$('rPass2').value)return authErr('rErr','รหัสผ่านทั้งสองช่องไม่ตรงกัน');
   const b=$('rBtn');b.disabled=true;
-  try{await api('register',{fullname:n,username:u,password:p,pos:$('rPos').value,staffId:$('rPos').value==='MD'?'':$('rStaff').value,docId:$('rPos').value==='MD'?$('rDoc').value:''});['rName','rUser','rPass','rPass2'].forEach(id=>$(id).value='');$('lUser').value=u;toLogin('✓ ส่งคำขอสมัครแล้ว — รอผู้ดูแลอนุมัติ แล้วเข้าสู่ระบบด้วยชื่อผู้ใช้ '+u,1)}
+  try{await api('register',{fullname:n,username:u,password:p,pos:$('rPos').value,staffId:$('rPos').value==='MD'?'':$('rStaff').value,docId:$('rPos').value==='MD'?$('rDoc').value:''});['rName','rUser','rPass','rPass2'].forEach(id=>$(id).value='');$('rPos').value='';$('rDocF').hidden=$('rStaffF').hidden=true;$('lUser').value=u;toLogin('✓ ส่งคำขอสมัครแล้ว — รอผู้ดูแลอนุมัติ แล้วเข้าสู่ระบบด้วยชื่อผู้ใช้ '+u,1)}
   catch(err){authErr('rErr',errMsg(err))}b.disabled=false});
 $('cpwForm').addEventListener('submit',async e=>{e.preventDefault();const u=$('cUser').value.trim(),o=$('cOld').value,n=$('cNew').value;
   if(!u||!o||!n)return authErr('cErr','กรุณากรอกข้อมูลให้ครบ');if(n.length<6)return authErr('cErr','รหัสผ่านใหม่ต้องยาวอย่างน้อย 6 ตัว');if(n!==$('cNew2').value)return authErr('cErr','รหัสผ่านใหม่ไม่ตรงกัน');
