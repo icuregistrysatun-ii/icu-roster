@@ -559,7 +559,7 @@ textarea.mynote{min-height:84px!important;height:84px}
     <div class="fg"><label for="lUser">ชื่อผู้ใช้</label><input id="lUser" autocomplete="username" autocapitalize="off"></div>
     <div class="fg"><label for="lPass">รหัสผ่าน</label><div class="pw"><input id="lPass" type="password" autocomplete="current-password"><button type="button" id="lShow">แสดง</button></div></div>
     <button class="btn-big" id="lBtn">เข้าสู่ระบบ</button>
-    <div class="login-links"><span>ยังไม่มีบัญชี?</span> <button type="button" class="lk" data-page="reg">สมัครสมาชิก</button></div><div class="login-links"><button type="button" class="lk blue" data-page="cpw">🔑 เปลี่ยนรหัสผ่าน</button></div><div class="login-foot">ลืมรหัสผ่าน? ติดต่อหัวหน้าตึกให้ตั้งรหัสใหม่</div>
+    <div class="note" id="lReg" hidden style="text-align:center;padding:8px 0 0">🔗 ใช้ชื่อผู้ใช้และรหัสผ่านเดียวกับ ICU Registry ได้</div><div class="login-links"><span>ยังไม่มีบัญชี?</span> <button type="button" class="lk" data-page="reg">สมัครสมาชิก</button></div><div class="login-links"><button type="button" class="lk blue" data-page="cpw">🔑 เปลี่ยนรหัสผ่าน</button></div><div class="login-foot">ลืมรหัสผ่าน? ติดต่อหัวหน้าตึกให้ตั้งรหัสใหม่</div>
   </form>
 </div>
 
@@ -822,7 +822,7 @@ textarea.mynote{min-height:84px!important;height:84px}
         </div>
         <div class="card adm-card">
           <div class="ct">โรงพยาบาลและหอผู้ป่วย</div>
-          <div class="fg"><label for="org">ชื่อโรงพยาบาล (หัวตาราง)</label><input id="org" placeholder="เช่น โรงพยาบาล…"></div>
+          <label class="chk" style="margin-bottom:10px"><input type="checkbox" id="regAuth"> 🔗 ใช้บัญชีร่วมกับ ICU Registry <small style="display:block;color:var(--gray500);font-weight:400">ล็อกอินด้วยชื่อผู้ใช้/รหัสผ่านของ ICU Registry ได้ · คนที่ยังไม่มีบัญชีในแอปนี้จะถูกสร้างเป็น "รออนุมัติ" ให้ผู้ดูแลผูกชื่อกับตารางเวร (ต้องตั้ง REGISTRY_URL ใน Apps Script แล้ว)</small></label><div class="fg"><label for="org">ชื่อโรงพยาบาล (หัวตาราง)</label><input id="org" placeholder="เช่น โรงพยาบาล…"></div>
           <div class="fg"><label for="ward">หอผู้ป่วย</label><input id="ward" placeholder="เช่น หอผู้ป่วยหนัก(ICU)"></div>
           <div class="fg"><label for="beds">เตียง (ใช้เมื่อโหลดผู้ป่วยจาก Registry ไม่ได้)</label><input id="beds" placeholder="เช่น 1-12 หรือ 1,2,3,4A"></div>
           <div class="fg"><label>ดูแลได้ไม่เกิน (เตียง/คน)</label><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">RN <input id="mbRN" type="number" min="1" max="20" inputmode="numeric" style="width:70px"> ผู้ช่วยพยาบาล <input id="mbNA" type="number" min="1" max="20" inputmode="numeric" style="width:70px"></div></div>
@@ -1046,6 +1046,7 @@ setInterval(idleTick,20000);document.addEventListener('visibilitychange',()=>{if
 function showAuth(pg){['loginPage','regPage','cpwPage'].forEach(id=>$(id).style.display=id===pg?'flex':'none');scrollTo(0,0)}
 function toLogin(msg,ok){SESS=null;U=null;ls.del(LSK+'-sess');$('appPage').style.display='none';$('boot').style.display='none';showAuth('loginPage');
   const e=$('lErr');if(msg){e.textContent=msg;e.style.display='block';e.style.background=ok?'#e3f0fc':'';e.style.color=ok?'var(--pri-d)':''}else e.style.display='none'}
+api('pubInfo',{}).then(r=>{if($('lReg'))$('lReg').hidden=!(r&&r.regAuth)}).catch(()=>{});
 let PICK=null;async function loadPick(){const s=$('rStaff');try{PICK=await api('staffPick',{})}catch(e){PICK=[]}
   s.innerHTML='<option value="">— ไม่มีชื่อในรายการ / ยังไม่อยู่ในตารางเวร —</option>'+CATS.map(k=>{const L=PICK.filter(x=>x.cat===k);return L.length?`<optgroup label="${CAT[k]}">${L.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}</optgroup>`:''}).join('')}
 $('rStaff').onchange=()=>{const x=(PICK||[]).find(y=>y.id===$('rStaff').value);if(x){$('rName').value=x.name;$('rPos').value=['RN','NA','PA','CL'].includes(x.cat)?x.cat:'RN'}};
@@ -2295,7 +2296,7 @@ $('uNew').addEventListener('submit',async e=>{e.preventDefault();const n=$('unNa
 
 /* ======================= SETTINGS (admin) ======================= */
 function renderSettings(){const c=C();renderCkEdit();['M','A','N'].forEach(s=>{$('n'+s).value=c.need[s];$('r'+s).value=c.needRN[s]});
-  renderRules();{const R=C().otRule||{rn:[[13,0],[11,1],[9,2],[6,3],[0,4]],ast:7};$('otRN').value=R.rn.map(x=>x.join(':')).join(', ');$('otAST').value=R.ast}$('quota').value=c.quota||0;renderOc();$('mbRN').value=bedMax({cat:'RN'});$('mbNA').value=bedMax({cat:'NA'});$('beds').value=c.beds||'';$('org').value=c.org||'';$('ward').value=c.ward||'';
+  $('regAuth').checked=!!c.regAuth;renderRules();{const R=C().otRule||{rn:[[13,0],[11,1],[9,2],[6,3],[0,4]],ast:7};$('otRN').value=R.rn.map(x=>x.join(':')).join(', ');$('otAST').value=R.ast}$('quota').value=c.quota||0;renderOc();$('mbRN').value=bedMax({cat:'RN'});$('mbNA').value=bedMax({cat:'NA'});$('beds').value=c.beds||'';$('org').value=c.org||'';$('ward').value=c.ward||'';
   const codes=sortT(CODE_LIST.map(x=>x[0]).filter(x=>x!=='off'&&x!=='[ล]').concat(Object.keys(c.rates||{})));
   $('rates').innerHTML=`<thead><tr><th>รหัส</th>${CATS.map(k=>`<th>${CATS_SHORT[k]}</th>`).join('')}</tr></thead><tbody>`+
     codes.map(t=>`<tr><td><span class="tk ${info(t).b}" style="pointer-events:none">${esc(t)}</span><small>${esc(info(t).d)}</small></td>${CATS.map(k=>`<td><input type="number" min="0" step="10" inputmode="decimal" data-rt="${esc(t)}" data-cat="${k}" value="${rateOf(t,k)||''}" placeholder="0" aria-label="ค่าเวร ${esc(t)} ${CAT[k]}"></td>`).join('')}</tr>`).join('')+'</tbody>'}
@@ -2327,6 +2328,7 @@ const ocOf=()=>{const c=C();if(!c.oncall)c.oncall=JSON.parse(JSON.stringify(OC_D
 function renderOc(){const o=C().oncall||OC_DEF;$('ocSet').innerHTML=[['RN','RN','onช1'],['AST','ผู้ช่วย (ผช.พยาบาล/ผช.คนไข้)','onช1(P)']].map(([g,l,mc])=>`<div style="width:100%"><b style="font-size:13.5px">${l}</b> ${['M','A','N'].map(s=>`<label class="chk" style="display:inline-flex;width:auto;margin-right:10px"><input type="checkbox" data-oc="${g}.${s}"${(o[g]||{})[s]?' checked':''}> ${s==='M'?mc:s==='A'?'onบ':'onด'}</label>`).join('')}</div>`).join('')}
 $('ocSet').addEventListener('change',e=>{const k=e.target.dataset.oc;if(!k)return;const[g,s]=k.split('.'),o=ocOf();(o[g]=o[g]||{})[s]=e.target.checked?1:0;queueCfg()});
 num('mbRN',v=>(C().maxBedsCat=C().maxBedsCat||{}).RN=v,1,20);num('mbNA',v=>(C().maxBedsCat=C().maxBedsCat||{}).NA=v,1,20);
+$('regAuth').onchange=()=>{C().regAuth=$('regAuth').checked;queueCfg();toast($('regAuth').checked?'เปิดใช้บัญชีร่วมกับ ICU Registry':'ปิดใช้บัญชีร่วมกับ ICU Registry')};
 ['beds','org','ward'].forEach(id=>$(id).onchange=()=>{C()[id]=$(id).value.trim();queueCfg()});
 $('rates').addEventListener('change',e=>{const i=e.target.closest('[data-rt]');if(!i)return;const r=C().rates,t=i.dataset.rt;r[t]=r[t]||{};
   const v=parseFloat(i.value);if(v>0)r[t][i.dataset.cat]=v;else delete r[t][i.dataset.cat];queueCfg()});
