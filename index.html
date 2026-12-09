@@ -544,6 +544,21 @@ textarea.mynote{min-height:84px!important;height:84px}
 .dcal .dsm{font-size:10px;color:var(--gray500);line-height:1.2}.dcal .dadd{color:#1e88e5}
 .ddet{display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.5}.ddet>div{background:#f5f8fc;border-radius:8px;padding:8px 10px}
 @media(max-width:600px){.dcal .dchip{font-size:10px;padding:0 2px}.dcal .dy{min-height:64px}}
+.dcal .dhol{font-size:9.5px;color:#c62828;line-height:1.15;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+
+.bmap{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:6px;margin-top:8px}
+.bm{border:2px solid #a5d6a7;background:#f1f8e9;border-radius:10px;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-family:inherit;cursor:pointer;padding:4px 2px}
+.bm b{font-size:16px;color:#1b5e20}.bm small{font-size:11px;color:#2e7d32}.bm.on{border-color:#ef9a9a;background:#ffebee}.bm.on b,.bm.on small{color:#b71c1c}.bm .bmi{font-size:12px;line-height:1}
+.bmsum{display:flex;flex-wrap:wrap;gap:6px}.bmsum span{background:#e3f2fd;color:#0d47a1;border-radius:14px;padding:3px 10px;font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}.kpis.sm{grid-template-columns:repeat(auto-fill,minmax(105px,1fr))}
+.kpi{border:1.5px solid #bbdefb;border-radius:10px;padding:8px 10px;background:#fff}.kpi .kl{font-size:12px;color:var(--gray600)}.kpi .kv{font-size:24px;font-weight:800;color:#0d47a1;line-height:1.2}.kpi .ks{font-size:11px;color:var(--gray500)}
+.kpi.red{border-color:#ef9a9a}.kpi.red .kv{color:#c62828}.kpi.pink{border-color:#f48fb1}.kpi.pink .kv{color:#c2185b}.kpi.orange{border-color:#ffcc80}.kpi.orange .kv{color:#e65100}
+.hbars{display:flex;flex-direction:column;gap:6px}.hb{display:grid;grid-template-columns:minmax(80px,38%) 1fr 28px;gap:6px;align-items:center;font-size:13px}.hb .hn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hb .ht{background:#eef3f8;border-radius:6px;height:12px;overflow:hidden}.hb .ht i{display:block;height:100%;background:#1e88e5;border-radius:6px}.hb .ht i.g{background:#43a047}.hb .ht i.r{background:#e53935}.hb .ht i.b{background:#1565c0}.hb .ht i.p{background:#8e24aa}.hb b{text-align:right}
+.vbars{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;height:120px;align-items:end}.vb{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:10px}
+.vb i{display:block;width:100%;background:#90caf9;border-radius:4px 4px 0 0;min-height:1px}.vb.cur i{background:#1565c0}.vb b{font-size:10px;color:var(--gray600)}.vb span{color:var(--gray500);margin-top:2px}
+.vbars.occ i{background:#a5d6a7}.vbars.occ .cur i{background:#2e7d32}.vbars.mort i{background:#ef9a9a}.vbars.mort .cur i{background:#c62828}
+#dashBody .card{margin-bottom:12px}
 </style>
 </head>
 <body>
@@ -615,6 +630,7 @@ textarea.mynote{min-height:84px!important;height:84px}
     <button class="nav-item" data-s="today"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm.5 5v5.25l4.5 2.67-.75 1.23L11 13V7h1.5z"/></svg>เวรวันนี้</button>
     <button class="nav-item" data-s="asg"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1s-2.4.84-2.82 2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm-2 14-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>Assign วันนี้</button>
     <button class="nav-item" data-s="roster"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V9h14v11zM7 11h5v5H7z"/></svg>ตารางเวรทั้งหมด</button>
+    <button class="nav-item" data-s="dash"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>Dashboard</button>
     <button class="nav-item" data-s="doc"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 8h-2V6a5 5 0 0 0-10 0v2H5v2h2v1a5 5 0 0 0 4 4.9V19H8v2h8v-2h-3v-3.1A5 5 0 0 0 17 11v-1h2V8zM9 6a3 3 0 0 1 6 0v2H9V6z"/></svg>ตารางเวรแพทย์ ICU</button>
     <button class="nav-item ic-only" data-s="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>อินชาร์จ</button>
     <button class="nav-item" data-s="req"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>คำขอหยุด / ขอเวร<span class="cnt" id="reqCnt" hidden></span></button>
@@ -661,6 +677,14 @@ textarea.mynote{min-height:84px!important;height:84px}
     </section>
 
     <!-- DOCTORS -->
+    <section class="sec" id="sec-dash">
+      <div class="fbar">
+        <div class="mnav"><button class="btn btn-o btn-ic" id="dashPrev" aria-label="เดือนก่อน">‹</button><b id="dashLabel"></b><button class="btn btn-o btn-ic" id="dashNext" aria-label="เดือนถัดไป">›</button></div>
+        <button class="btn btn-o act" id="dashRef">↻ โหลดใหม่</button>
+      </div>
+      <div id="dashBody"></div>
+    </section>
+
     <section class="sec" id="sec-doc">
       <div class="fbar">
         <div class="mnav"><button class="btn btn-o btn-ic" id="docPrev" aria-label="เดือนก่อน">‹</button><b id="docLabel"></b><button class="btn btn-o btn-ic" id="docNext" aria-label="เดือนถัดไป">›</button></div>
@@ -1001,7 +1025,15 @@ const bedMax=p=>{const m=C().maxBedsCat||{},c=p&&p.cat||'RN';return +m[c]||(c===
 const docOn=(d,kind)=>{kind=kind||'dr';const k=+d.slice(0,4)+'-'+(+d.slice(5,7)-1),V=(D.docs||{})[k]||{},out=[];
   if(kind==='duty'){((V.d||{})[+d.slice(8)]||[]).forEach(x=>{const o=(C().doctors||[]).find(y=>y.id===x);const n=o?o.name:x;if(n&&!out.some(z=>z.name===n))out.push(o||{name:n})});return out}
   Object.values(D.docs||{}).forEach(v=>(v.per||[]).forEach(x=>{if(x.k===kind&&x.from<=d&&x.to>=d&&!out.some(o=>o.name===x.name))out.push(x)}));return out};
-const isWorkDay=ds=>{const dt=new Date(+ds.slice(0,4),+ds.slice(5,7)-1,+ds.slice(8));return dt.getDay()%6&&!(((D.months||{})[+ds.slice(0,4)+'-'+(+ds.slice(5,7)-1)]||{}).hol||[]).includes(+ds.slice(8))};
+/* วันหยุดราชการตามปฏิทินไทย (ครม./ธปท.) — 2570 ใช้ตามประกาศวันหยุดธนาคาร (ครม. ยังไม่ประกาศวันหยุดราชการทั้งปี) · เพิ่ม/ลบเองได้ที่ตารางเวร (แตะวันที่) */
+const TH_HOL={'2026-01-01':'วันขึ้นปีใหม่','2026-01-02':'วันหยุดพิเศษ','2026-03-03':'วันมาฆบูชา','2026-04-06':'วันจักรี','2026-04-13':'วันสงกรานต์','2026-04-14':'วันสงกรานต์','2026-04-15':'วันสงกรานต์',
+'2026-05-01':'วันแรงงาน','2026-05-04':'วันฉัตรมงคล','2026-06-01':'ชดเชยวันวิสาขบูชา','2026-06-03':'วันเฉลิมฯ พระราชินี','2026-07-28':'วันเฉลิมฯ ร.10','2026-07-29':'วันอาสาฬหบูชา','2026-07-30':'วันเข้าพรรษา',
+'2026-08-12':'วันแม่แห่งชาติ','2026-10-13':'วันนวมินทรมหาราช','2026-10-23':'วันปิยมหาราช','2026-12-05':'วันพ่อแห่งชาติ','2026-12-07':'ชดเชยวันพ่อแห่งชาติ','2026-12-10':'วันรัฐธรรมนูญ','2026-12-16':'วันหยุดพิเศษ (พระราชพิธีถวายพระเพลิงฯ)','2026-12-31':'วันสิ้นปี',
+'2027-01-01':'วันขึ้นปีใหม่','2027-02-21':'วันมาฆบูชา','2027-02-22':'ชดเชยวันมาฆบูชา','2027-04-06':'วันจักรี','2027-04-13':'วันสงกรานต์','2027-04-14':'วันสงกรานต์','2027-04-15':'วันสงกรานต์','2027-05-01':'วันแรงงาน','2027-05-03':'ชดเชยวันแรงงาน',
+'2027-05-04':'วันฉัตรมงคล','2027-05-20':'วันวิสาขบูชา','2027-06-03':'วันเฉลิมฯ พระราชินี','2027-07-18':'วันอาสาฬหบูชา','2027-07-19':'ชดเชยวันอาสาฬหบูชา','2027-07-28':'วันเฉลิมฯ ร.10','2027-08-12':'วันแม่แห่งชาติ',
+'2027-10-13':'วันนวมินทรมหาราช','2027-10-23':'วันปิยมหาราช','2027-10-25':'ชดเชยวันปิยมหาราช','2027-12-05':'วันพ่อแห่งชาติ','2027-12-06':'ชดเชยวันพ่อแห่งชาติ','2027-12-10':'วันรัฐธรรมนูญ','2027-12-31':'วันสิ้นปี'};
+const holName=ds=>{const m=((D.months||{})[+ds.slice(0,4)+'-'+(+ds.slice(5,7)-1)]||{}),d=+ds.slice(8);if((m.holOff||[]).includes(d))return '';return TH_HOL[ds]||((m.hol||[]).includes(d)?'วันหยุดนักขัตฤกษ์':'')};
+const isWorkDay=ds=>new Date(+ds.slice(0,4),+ds.slice(5,7)-1,+ds.slice(8)).getDay()%6&&!holName(ds);
 const OC_DEF={RN:{M:1,A:1,N:1},AST:{M:1,A:1,N:1}};
 const checksOf=()=>{const c=C().checks;if(!(Array.isArray(c)&&c.length))return DEF_CHECKS;return c.some(x=>x.id==='had')?c:c.concat(DEF_CHECKS.filter(x=>x.id==='had'))};
 const dDiff=(a,b)=>Math.round((pd(a)-pd(b))/864e5);
@@ -1128,7 +1160,7 @@ function renderAll(){if(!D)return;
   const pend=D.requests.filter(q=>q.status==='pending').length,show=isSched()&&pend>0;
   [$('reqCnt'),$('reqCnt2')].forEach(e=>{if(e){e.hidden=!show;e.textContent=pend}});
   const pu=D.pendingUsers||0;$('usrCnt').hidden=!(isAdmin()&&pu);$('usrCnt').textContent=pu;
-  ({today:renderToday,asg:renderAsg,doc:renderDoc,log:renderLog,my:renderMy,roster:renderRoster,ic:renderIC,req:renderReq,summary:renderSummary,staff:renderStaff,settings:renderSettings,users:renderUsers}[curSec]||renderToday)()}
+  ({today:renderToday,asg:renderAsg,dash:renderDash,doc:renderDoc,log:renderLog,my:renderMy,roster:renderRoster,ic:renderIC,req:renderReq,summary:renderSummary,staff:renderStaff,settings:renderSettings,users:renderUsers}[curSec]||renderToday)()}
 
 
 /* ======================= TODAY ======================= */
@@ -1677,6 +1709,68 @@ async function loadRegD(){if(REGD)return;REGD={list:[]};try{REGD=await api('regD
 const allDoctors=()=>{if(!REGD)loadRegD();return [...new Set((C().doctors||[]).map(x=>x.name).concat((REGD&&REGD.list)||[]))]};
 const docKey=(y,mo)=>y+'-'+mo,pad2=n=>String(n).padStart(2,'0');
 function docPer(){return Object.values(D.docs||{}).flatMap(v=>v.per||[])}
+/* ======================= DASHBOARD (จาก ICU Registry: แผนผังเตียง + สถิติรายเดือน) ======================= */
+let DSY=new Date().getFullYear(),DSM=new Date().getMonth()+1;const DSC={},DSB={};
+const PT_MAP=[['Neuro Surg.',['neuro surg','neurosurg','neuro sx','ประสาทศัลย']],['Maxillo',['maxillo','ขากรรไกร']],['Gyne',['gyne','gynae','นรีเวช']],['OB',['ob','obstet','สูติ']],['PEDS',['peds','pediatric','กุมาร','เด็ก']],
+  ['Ortho',['ortho','กระดูก']],['ENT',['ent','otolaryn','หูคอจมูก']],['Plastic',['plastic','ตกแต่ง']],['Trauma',['trauma','อุบัติเหตุ']],['MED',['med','medicine','อายุรกรรม','internal']],['SURG',['surg','surgery','ศัลยกรรม']],['ER',['emergency','ฉุกเฉิน']]];
+const ptType=v=>{v=String(v||'').toLowerCase().trim();if(!v)return '';for(const[c,L]of PT_MAP)if(c.toLowerCase()===v||L.some(x=>x===v))return c;for(const[c,L]of PT_MAP)if(L.some(x=>v.includes(x)))return c;return v};
+const dcM=(v,t)=>{v=String(v||'').toLowerCase();if(!v)return false;return t==='dead'?/dead|เสียชีวิต|ตาย/.test(v):t==='refer'?/refer|ส่งต่อ/.test(v):t==='well'?/ทุเลา|well/.test(v):t==='bed'?(v.includes('ย้าย')&&v.includes('เตียง'))||(v.includes('move')&&v.includes('bed')):t==='nc'?/สมัครใจ|consent/.test(v):t==='pal'?/palliat|ประคับประคอง/.test(v):t==='co'?v.includes('ค้างเดือน'):false};
+const DXG=[['Sepsis',['sepsis','septic shock']],['Pneumonia',['pneumonia','cap','hap','vap']],['ACS',['stemi','nstemi','unstable angina','acs']],['Heart Failure',['adhf','chf','heart failure']],['Stroke',['hemorrhagic stroke','ischemic stroke','cva','tia','sah']],['TBI',['head injury','tbi','mhi','shi','edh','sdh','dai','skull fracture']],['Trauma',['blunt abd','chest trauma','multiple fx','spinal injury','pelvic fracture','polytrauma']]];
+const dxGrp=raw=>{const dx=String(raw||'').toLowerCase(),w=dx.split(/[\s,\/\-\(\)\+\.]+/);for(const[g,L]of DXG)if(L.some(l=>l==='stemi'?w.includes('stemi')&&!w.includes('nstemi'):w.includes(l)||(l.length>5&&dx.includes(l))))return g;return raw};
+const parseBeds=v=>{const o=[];String(v||'').split(/[,\s]+/).filter(Boolean).forEach(x=>{const r=x.match(/^(\d+)-(\d+)$/);if(r){for(let i=+r[1];i<=+r[2];i++)o.push(String(i))}else o.push(x)});return o};
+const nBeds=()=>parseBeds(C().beds).length||14;
+function dashStats(P){const NB=nBeds(),R=x=>P.filter(x).length,yes=k=>p=>p[k]==='ใช่',dc=t=>p=>dcM(p['เหตุผลจำหน่าย'],t);
+  const discharged=R(p=>p['สถานะ']==='จำหน่ายแล้ว'&&!dcM(p['เหตุผลจำหน่าย'],'co')),dead=R(dc('dead')),newP=P.filter(p=>p['การรับ']!=='ยกมา');
+  const days=P.map(p=>parseInt(p['รวมวันนอน'])||0).filter(x=>x>0),td=days.reduce((a,b)=>a+b,0);
+  const top=(L)=>{const M={};L.forEach(p=>String(p['Diag สุดท้าย']||p['Diagnosis แรกรับ']||'').split(',').forEach(d=>{d=d.trim();if(d){const g=dxGrp(d);M[g]=(M[g]||0)+1}}));return Object.entries(M).sort((a,b)=>b[1]-a[1]).slice(0,5)};
+  const types={};P.forEach(p=>{const t=ptType(p['ประเภทผู้ป่วย']);if(t)types[t]=(types[t]||0)+1});
+  const hosp={};P.filter(dc('refer')).forEach(p=>{const h=String(p['Ward/Hospital']||'').trim();if(h)hosp[h]=(hosp[h]||0)+1});
+  return{total:P.length,carry:R(p=>p['การรับ']==='ยกมา'),nw:R(p=>p['การรับ']==='รับใหม่'),tr:R(p=>p['การรับ']==='รับย้าย'),admitted:R(p=>p['สถานะ']==='กำลัง admit'),discharged,dead,refer:R(dc('refer')),well:R(dc('well')),bed:R(dc('bed')),nc:R(dc('nc')),pal:R(dc('pal')),
+    los:days.length?(td/days.length).toFixed(1):'0',occ:td?(td/(NB*30)*100).toFixed(1):'0',turn:(td/NB).toFixed(2),mort:discharged?(dead/discharged*100).toFixed(1):'0',
+    unpl:R(yes('Unplanned ICU')),readm:R(yes('Re-admit ICU')),vent:R(p=>p['Ventilator (Name)']),aline:R(p=>p['A-Line (Start)']),cline:R(p=>p['C-Line (Start)']),fc:R(p=>p['F/C (Start)']),icd:R(p=>p['ICD (Start)']),dl:R(p=>p['DL for HD (Start)']),
+    vap:newP.filter(yes('VAP')).length,cauti:newP.filter(yes('CAUTI')).length,clabsi:newP.filter(yes('CLABSI')).length,mdr:newP.filter(yes('MDR')).length,
+    topDx:top(P),topDead:top(P.filter(dc('dead'))),topRef:top(P.filter(dc('refer'))),hosp:Object.entries(hosp).sort((a,b)=>b[1]-a[1]).slice(0,5),types:Object.entries(types).sort((a,b)=>b[1]-a[1])}}
+async function dashLoad(y,m,force){const k=y+'-'+m;if(DSC[k]&&!force)return DSC[k];if(DSB[k])return DSB[k];
+  DSB[k]=api('regDash',{year:y,month:m,refresh:force?1:0}).then(r=>DSC[k]=r).catch(e=>DSC[k]={err:errMsg(e),rows:[]}).finally(()=>{delete DSB[k]});return DSB[k]}
+const bedNo=p=>String(p['เตียง']||'').replace(/^ICU\s*/i,'').trim();
+function bedMapHtml(rows){const ad=rows.filter(p=>p['สถานะ']==='กำลัง admit'),get=n=>ad.find(p=>bedNo(p)===String(n));
+  const L=parseBeds(C().beds);const beds=L.length?L:Array.from({length:14},(_,i)=>String(i+1));
+  const card=n=>{const p=get(n),t=p?ptType(p['ประเภทผู้ป่วย']):'',br=p?String(p['การหายใจ']||''):'',v=/vent/i.test(br),hf=/hfnc|high flow/i.test(br);
+    return `<button class="bm ${p?'on':''}" data-bm="${esc(n)}"><b>${esc(n)}</b>${p?`<small>${esc(t||'-')}</small><span class="bmi">${v?'🫁':hf?'💨':''}${p.sx==='M'?'♂':p.sx==='F'?'♀':''}</span>`:'<small>ว่าง</small>'}</button>`};
+  const isoN=['9'];
+  return `<div class="bmap">${beds.map(n=>card(n)).join('')}</div>`}
+function renderDash(){const y=DSY,m=DSM,k=y+'-'+m,r=DSC[k],now=new Date(),isCur=y===now.getFullYear()&&m===now.getMonth()+1;
+  $('dashLabel').textContent=MON[m-1]+' '+(y+543);
+  if(!r){$('dashBody').innerHTML='<div class="card"><div class="note"><span class="spin"></span> กำลังโหลดข้อมูลจาก ICU Registry…</div></div>';dashLoad(y,m).then(()=>{if(curSec==='dash')renderDash()});return}
+  if(r.err){$('dashBody').innerHTML=`<div class="card"><div class="banner">โหลดข้อมูลจาก ICU Registry ไม่ได้: ${esc(/NO_REG/.test(r.err)?'ยังไม่ได้เชื่อม ICU Registry (ตั้ง REGISTRY_URL / REG_USER / REG_PASS ใน Apps Script)':r.err)}</div></div>`;return}
+  const P=r.rows||[],S=dashStats(P),NB=nBeds();
+  const kpi=(i,l,v,sub,cl)=>`<div class="kpi${cl?' '+cl:''}"><div class="kl">${i} ${l}</div><div class="kv">${v}</div>${sub?`<div class="ks">${sub}</div>`:''}</div>`;
+  const bars=(L,cl)=>{const mx=Math.max(1,...L.map(x=>x[1]));return L.length?`<div class="hbars">${L.map(([n,c])=>`<div class="hb"><span class="hn">${esc(n)}</span><span class="ht"><i class="${cl||''}" style="width:${c/mx*100}%"></i></span><b>${c}</b></div>`).join('')}</div>`:'<div class="note">ยังไม่มีข้อมูล</div>'};
+  let h='';
+  if(isCur){const ad=P.filter(p=>p['สถานะ']==='กำลัง admit'),male=ad.filter(p=>p.sx==='M').length,vent=ad.filter(p=>/vent/i.test(p['การหายใจ']||'')).length,hf=ad.filter(p=>/hfnc|high flow/i.test(p['การหายใจ']||'')).length,ty={};ad.forEach(p=>{const t=ptType(p['ประเภทผู้ป่วย'])||'-';ty[t]=(ty[t]||0)+1});
+    h+=`<div class="card"><div class="ct">🛏️ แผนผังเตียงตอนนี้ <small style="font-weight:400;color:var(--gray500)">อัปเดต ${esc(r.at||'')} น.</small></div>
+      <div class="bmsum"><span><b>${ad.length}</b>/${NB} ใช้</span><span><b>${Math.max(0,NB-ad.length)}</b> ว่าง</span><span>♂ ${male} · ♀ ${ad.length-male}</span><span>🫁 Vent ${vent}</span>${hf?`<span>💨 HFNC ${hf}</span>`:''}</div>
+      ${bedMapHtml(P)}<div class="note" style="padding:8px 0 0">${Object.entries(ty).sort((a,b)=>b[1]-a[1]).map(([t,c])=>`${esc(t)} ${c}`).join(' · ')}</div></div>`}
+  h+=`<div class="card"><div class="ct">📊 สรุป${MON[m-1]} ${y+543} <small style="font-weight:400;color:var(--gray500)">(คำนวณแบบเดียวกับ ICU Registry)</small></div><div class="kpis">
+    ${kpi('🏥','ผู้ป่วยทั้งหมด',S.total,`ยกมา ${S.carry} · ใหม่ ${S.nw} · ย้าย ${S.tr}`)}${kpi('✅','Discharge',S.discharged)}${kpi('📅','LOS/คน',S.los,'วัน/คน')}${kpi('🛏️','Occupancy',S.occ+'%')}
+    ${kpi('🔁','Turnover',S.turn)}${kpi('⚰️','อัตราตาย',S.mort+'%',`ตาย ${S.dead} ราย`,'red')}${kpi('🚨','Unplanned ICU',S.unpl,'','pink')}${kpi('🔄','Re-admit ICU',S.readm,'','orange')}</div></div>`;
+  h+=`<div class="grid2"><div class="card"><div class="ct">🚪 การจำหน่าย</div>${bars([['Dead',S.dead],['Refer',S.refer],['ย้ายทุเลา',S.well],['ย้ายเตียง',S.bed],['ไม่สมัครใจอยู่',S.nc],['Palliative',S.pal]].filter(x=>x[1]),'')}</div>
+    <div class="card"><div class="ct">🏷️ ประเภทผู้ป่วย</div>${bars(S.types,'g')}</div></div>`;
+  h+=`<div class="grid2"><div class="card"><div class="ct">🩺 5 อันดับโรค</div>${bars(S.topDx,'g')}</div><div class="card"><div class="ct">⚰️ 5 อันดับโรคที่เสียชีวิต</div>${bars(S.topDead,'r')}</div>
+    <div class="card"><div class="ct">🚑 5 อันดับโรคที่ส่งต่อ</div>${bars(S.topRef,'b')}</div><div class="card"><div class="ct">🏥 รพ.ที่ส่งต่อบ่อย</div>${bars(S.hosp,'p')}</div></div>`;
+  h+=`<div class="card"><div class="ct">💉 อุปกรณ์และการติดเชื้อ</div><div class="kpis sm">${kpi('🫁','Ventilator',S.vent,'คน')}${kpi('💉','A-Line',S.aline,'คน')}${kpi('🔗','C-Line',S.cline,'คน')}${kpi('🪠','F/C',S.fc,'คน')}${kpi('🩺','ICD',S.icd,'คน')}${kpi('🩸','DL for HD',S.dl,'คน')}
+    ${kpi('🦠','VAP',S.vap,'','red')}${kpi('🦠','CAUTI',S.cauti,'','red')}${kpi('🦠','CLABSI',S.clabsi,'','red')}${kpi('⚠️','MDR',S.mdr,'','orange')}</div></div>`;
+  const Y=Array.from({length:12},(_,i)=>DSC[y+'-'+(i+1)]),have=Y.filter(x=>x&&!x.err).length;
+  h+=`<div class="card"><div class="ct">📈 แนวโน้มปี ${y+543}</div>${have<12&&!DSB['yr'+y]?`<button class="btn btn-o" id="dashYr" style="width:100%;min-height:44px">โหลดข้อมูลทั้งปี (${have}/12 เดือน)</button>`:have<12?'<div class="note"><span class="spin"></span> กำลังโหลดทั้งปี…</div>':(()=>{const st=Y.map(x=>dashStats(x.rows||[])),mx=Math.max(1,...st.map(s=>s.nw+s.tr)),mo=Math.max(1,...st.map(s=>+s.occ));
+      return `<div class="ml">รับใหม่ + รับย้าย</div><div class="vbars">${st.map((s,i)=>`<div class="vb${i+1===m?' cur':''}"><b>${s.nw+s.tr||''}</b><i style="height:${(s.nw+s.tr)/mx*100}%"></i><span>${MON[i].slice(0,3)}</span></div>`).join('')}</div>
+        <div class="ml" style="margin-top:10px">Occupancy (%)</div><div class="vbars occ">${st.map((s,i)=>`<div class="vb${i+1===m?' cur':''}"><b>${+s.occ?Math.round(s.occ):''}</b><i style="height:${s.occ/mo*100}%"></i><span>${MON[i].slice(0,3)}</span></div>`).join('')}</div>
+        <div class="ml" style="margin-top:10px">อัตราตาย (%)</div><div class="vbars mort">${st.map((s,i)=>`<div class="vb${i+1===m?' cur':''}"><b>${+s.mort?Math.round(s.mort):''}</b><i style="height:${Math.min(100,+s.mort)}%"></i><span>${MON[i].slice(0,3)}</span></div>`).join('')}</div>`})()}</div>`;
+  $('dashBody').innerHTML=h;
+  if($('dashYr'))$('dashYr').onclick=async()=>{DSB['yr'+y]=1;renderDash();for(let i=1;i<=12;i++){if(new Date(y,i-1,1)>now)DSC[y+'-'+i]={rows:[]};else await dashLoad(y,i)}delete DSB['yr'+y];if(curSec==='dash')renderDash()};
+  $('dashBody').querySelectorAll('[data-bm]').forEach(x=>x.onclick=()=>{const p=P.find(q=>q['สถานะ']==='กำลัง admit'&&bedNo(q)===x.dataset.bm);if(!p)return toast('เตียง '+x.dataset.bm+' ว่าง');
+    openModal('เตียง '+x.dataset.bm,`<div class="ddet"><div><b>ประเภท</b> ${esc(ptType(p['ประเภทผู้ป่วย'])||'-')} · ${p.sx==='M'?'ชาย':p.sx==='F'?'หญิง':'-'}</div><div><b>Dx</b> ${esc(p['Diagnosis แรกรับ']||'-')}</div><div><b>การหายใจ</b> ${esc(p['การหายใจ']||'-')}</div><div><b>การรับ</b> ${esc(p['การรับ']||'-')}${p['รวมวันนอน']?` · นอนแล้ว ${esc(p['รวมวันนอน'])} วัน`:''}</div>${p['Unplanned ICU']==='ใช่'?'<div>🚨 Unplanned ICU</div>':''}${p['MDR']==='ใช่'?'<div>⚠️ MDR</div>':''}</div>`)})}
+$('dashPrev').onclick=()=>{if(--DSM<1){DSM=12;DSY--}renderDash()};$('dashNext').onclick=()=>{if(++DSM>12){DSM=1;DSY++}renderDash()};
+$('dashRef').onclick=async e=>{const b=e.target;b.disabled=true;b.textContent='กำลังโหลด…';await dashLoad(DSY,DSM,true);b.disabled=false;b.textContent='↻ โหลดใหม่';renderDash()};
 const dShort=n=>{const x=String(n).replace(/^(นพ\.|พญ\.|นายแพทย์|แพทย์หญิง|อ\.นพ\.|อ\.พญ\.|ผศ\.|รศ\.|Dr\.?|หมอ)\s*/i,'').trim();return x.split(/\s+/)[0]||n};
 function renderDoc(){
   const k=docKey(DY,DM),V=(D.docs||{})[k]||{},per=V.per||[],Dn=new Date(DY,DM+1,0).getDate(),ad=isSched(),t=today();
@@ -1686,17 +1780,17 @@ function renderDoc(){
   const block=(kind,title)=>{const L=per.map((x,i)=>({...x,i})).filter(x=>x.k===kind);
     return `<div class="card" style="margin-bottom:12px"><div class="ct">${title}</div>${L.length?`<ul class="perl">${L.map(x=>`<li><b>${esc(x.name)}</b>${x.tel?` <small>${esc(x.tel)}</small>`:''}<span>${fmt(x.from)} – ${fmt(x.to)}</span>${ad?`<button class="btn btn-o btn-sm" data-pdel="${x.i}" aria-label="ลบ">✕</button>`:''}</li>`).join('')}</ul>`:'<div class="note">ยังไม่ได้ใส่</div>'}
       ${ad?`<button class="btn btn-o btn-sm" data-padd="${kind}" style="margin-top:8px">＋ เพิ่ม${kind==='in'?'อินเทิร์น':'แพทย์'}</button>`:''}</div>`};
-  const hol=(D.months[DY+'-'+DM]||{}).hol||[],work=d=>{const w=new Date(DY,DM,d).getDay();return w%6&&!hol.includes(d)};
+  const dsOf=d=>`${DY}-${pad2(DM+1)}-${pad2(d)}`,hn=d=>holName(dsOf(d)),work=d=>isWorkDay(dsOf(d));
   let h=`<div class="card" style="margin-bottom:12px"><div class="dleg"><span><i class="dchip dr">ราว</i> แพทย์ราว ICU · เวรเช้าวันทำการ</span><span><i class="dchip du">เวร</i> แพทย์เวร · บ่าย ดึก และวันหยุด</span></div><div class="cal dcal">${DW.map((x,i)=>`<div class="dw${i%6?'':' we'}">${x}</div>`).join('')}`;
   for(let i=0;i<new Date(DY,DM,1).getDay();i++)h+='<div class="dy emp"></div>';
   for(let d=1;d<=Dn;d++){const ds=`${DY}-${pad2(DM+1)}-${pad2(d)}`,wd=new Date(DY,DM,d).getDay(),wk=work(d),A=wk?docOn(ds):[],I=wk?docOn(ds,'in'):[],Du=docOn(ds,'duty');
-    h+=`<button class="dy${wd%6?'':' we'}${hol.includes(d)?' hol':''}${ds===t?' td':''}${ds<t?' past':''}" data-dd="${d}"><span class="n">${d}</span>${A.map(x=>`<span class="dchip dr">${esc(dShort(x.name))}</span>`).join('')}${I.length?`<span class="dsm">+อิน ${I.length}</span>`:''}${Du.map(x=>`<span class="dchip du">${esc(dShort(x.name))}</span>`).join('')}${!Du.length&&ad&&ds>=t?'<span class="dsm dadd">＋เวร</span>':''}</button>`}
+    h+=`<button class="dy${wd%6?'':' we'}${hn(d)?' hol':''}${ds===t?' td':''}${ds<t?' past':''}" data-dd="${d}"><span class="n">${d}</span>${hn(d)?`<span class="dhol">${esc(hn(d))}</span>`:''}${A.map(x=>`<span class="dchip dr">${esc(dShort(x.name))}</span>`).join('')}${I.length?`<span class="dsm">+อิน ${I.length}</span>`:''}${Du.map(x=>`<span class="dchip du">${esc(dShort(x.name))}</span>`).join('')}${!Du.length&&ad&&ds>=t?'<span class="dsm dadd">＋เวร</span>':''}</button>`}
   h+=`</div></div><div class="grid2">${block('dr','👨‍⚕️ แพทย์ที่ราว ICU (วันทำการ เวรเช้า)')}${block('in','🧑‍🎓 อินเทิร์นที่ราว')}</div>`;
   $('docBody').innerHTML=h;
   $('docBody').onclick=async e=>{const del=e.target.closest('[data-pdel]'),add=e.target.closest('[data-padd]'),day=e.target.closest('[data-dd]');if(!del&&!add&&!day)return;
     const save=async(P,DD)=>{try{const r=await api('saveDoc',{key:k,d:DD||V.d||{},per:P});(D.docs=D.docs||{})[k]=r.v;toast('บันทึกแล้ว')}catch(err){toast(errMsg(err),1)}renderDoc()};
     if(day){const dn=+day.dataset.dd,ds=`${DY}-${pad2(DM+1)}-${pad2(dn)}`,cur=docOn(ds,'duty').map(x=>x.name),DL=[...new Set(allDoctors().concat(cur))],S=new Set(cur),wk=work(dn),A=wk?docOn(ds):[],I=wk?docOn(ds,'in'):[];
-      const info=`<div class="ddet"><div><b>เวรเช้า</b> ${wk?`ราว ICU: ${A.map(x=>esc(x.name)+(x.tel?` <small>${esc(x.tel)}</small>`:'')).join(', ')||'-'}${I.length?`<br><span class="note">อินเทิร์น: ${I.map(x=>esc(x.name)).join(', ')}</span>`:''}`:`<span class="note">วันหยุด — แพทย์เวรดูแล</span>`}</div><div><b>${wk?'บ่าย / ดึก':'ทั้งวัน'}</b> แพทย์เวร: ${cur.map(esc).join(', ')||'-'}</div></div>`,ttl=`${DW[new Date(DY,DM,dn).getDay()]} ${dn} ${MON[DM]} ${DY+543}${wk?'':' · วันหยุด'}`;
+      const info=`<div class="ddet"><div><b>เวรเช้า</b> ${wk?`ราว ICU: ${A.map(x=>esc(x.name)+(x.tel?` <small>${esc(x.tel)}</small>`:'')).join(', ')||'-'}${I.length?`<br><span class="note">อินเทิร์น: ${I.map(x=>esc(x.name)).join(', ')}</span>`:''}`:`<span class="note">วันหยุด — แพทย์เวรดูแล</span>`}</div><div><b>${wk?'บ่าย / ดึก':'ทั้งวัน'}</b> แพทย์เวร: ${cur.map(esc).join(', ')||'-'}</div></div>`,ttl=`${DW[new Date(DY,DM,dn).getDay()]} ${dn} ${MON[DM]} ${DY+543}${wk?'':' · '+(hn(dn)||'วันหยุด')}`;
       if(!ad)return openModal(ttl,info);
       openModal(ttl,`${info}<div class="ml" style="margin-top:12px">📟 แพทย์เวร${wk?' (บ่าย ดึก)':' (ทั้งวัน)'}</div><div class="opts" style="grid-template-columns:1fr 1fr" id="duL">${DL.map(n=>`<button data-dn="${esc(n)}" class="${S.has(n)?'on':''}"><b>${esc(n)}</b></button>`).join('')||'<p class="note">ยังไม่มีรายชื่อ — พิมพ์ชื่อด้านล่าง</p>'}</div>
         <label class="fg" style="margin-top:8px"><span>พิมพ์ชื่ออื่น</span><input id="duNew" placeholder="เช่น นพ.สมชาย"></label>
