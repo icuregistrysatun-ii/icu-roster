@@ -602,12 +602,13 @@ textarea.mynote{min-height:84px!important;height:84px}
     <div class="c-sub">ICU Personnel</div>
     <div class="err-box" id="rErr"></div>
     <div class="steps" style="line-height:1.6">ℹ️ หลังสมัครแล้วต้องรอ <b>ผู้ดูแลอนุมัติ</b> ก่อนจึงจะเข้าสู่ระบบได้</div>
-    <div class="fg"><label for="rStaff">ชื่อของคุณในตารางเวร</label><select id="rStaff"><option value="">กำลังโหลดรายชื่อ…</option></select><small class="hint">เลือกชื่อตัวเอง แล้วระบบจะผูกบัญชีกับตารางเวรให้หลังผู้ดูแลอนุมัติ</small></div>
+    <div class="fg" id="rDocF" hidden><label for="rDoc">ชื่อของคุณในตารางเวรแพทย์</label><select id="rDoc"><option value="">— ไม่มีชื่อ / ให้ผู้ดูแลเพิ่มให้ —</option></select><small class="hint">แพทย์ใช้ตารางเวรแพทย์ ไม่เกี่ยวกับตารางเวรพยาบาล</small></div>
+    <div class="fg" id="rStaffF"><label for="rStaff">ชื่อของคุณในตารางเวร</label><select id="rStaff"><option value="">กำลังโหลดรายชื่อ…</option></select><small class="hint">เลือกชื่อตัวเอง แล้วระบบจะผูกบัญชีกับตารางเวรให้หลังผู้ดูแลอนุมัติ</small></div>
     <div class="fg"><label for="rName">ชื่อ-สกุล *</label><input id="rName" placeholder="เช่น พว.สมหญิง ใจดี" autocomplete="name"></div>
     <div class="fg"><label for="rUser">ชื่อผู้ใช้ *</label><input id="rUser" placeholder="ภาษาอังกฤษ/ตัวเลข เช่น somying" autocapitalize="off" autocomplete="username"></div>
     <div class="fg"><label for="rPass">รหัสผ่าน *</label><input id="rPass" type="password" placeholder="อย่างน้อย 6 ตัว" autocomplete="new-password"></div>
     <div class="fg"><label for="rPass2">ยืนยันรหัสผ่าน *</label><input id="rPass2" type="password" placeholder="พิมพ์รหัสผ่านอีกครั้ง" autocomplete="new-password"></div>
-    <div class="fg"><label for="rPos">ตำแหน่ง</label><select id="rPos"><option value="RN">👩‍⚕️ พยาบาลวิชาชีพ</option><option value="NA">ผู้ช่วยพยาบาล</option><option value="PA">พนักงานช่วยเหลือคนไข้</option><option value="CL">พนักงานทำความสะอาด</option></select></div>
+    <div class="fg"><label for="rPos">ตำแหน่ง</label><select id="rPos"><option value="RN">👩‍⚕️ พยาบาลวิชาชีพ</option><option value="NA">ผู้ช่วยพยาบาล</option><option value="PA">พนักงานช่วยเหลือคนไข้</option><option value="CL">พนักงานทำความสะอาด</option><option value="MD">👨‍⚕️ แพทย์</option></select></div>
     <button class="btn-big" id="rBtn">📝 ส่งคำขอสมัคร</button>
     <div class="login-links"><button type="button" class="lk" data-page="login">← กลับหน้าเข้าสู่ระบบ</button></div>
   </form>
@@ -643,10 +644,10 @@ textarea.mynote{min-height:84px!important;height:84px}
   <nav class="sidebar" id="sidebar">
     <div class="nav-sec">เมนูหลัก</div>
     <button class="nav-item" data-s="my"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>ตารางเวรของฉัน</button>
+    <button class="nav-item" data-s="dash"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>Dashboard</button>
     <button class="nav-item" data-s="today"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm.5 5v5.25l4.5 2.67-.75 1.23L11 13V7h1.5z"/></svg>เวรวันนี้</button>
     <button class="nav-item" data-s="asg"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1s-2.4.84-2.82 2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm-2 14-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>Assign วันนี้</button>
     <button class="nav-item" data-s="roster"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V9h14v11zM7 11h5v5H7z"/></svg>ตารางเวรทั้งหมด</button>
-    <button class="nav-item" data-s="dash"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>Dashboard</button>
     <button class="nav-item" data-s="doc"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 8h-2V6a5 5 0 0 0-10 0v2H5v2h2v1a5 5 0 0 0 4 4.9V19H8v2h8v-2h-3v-3.1A5 5 0 0 0 17 11v-1h2V8zM9 6a3 3 0 0 1 6 0v2H9V6z"/></svg>ตารางเวรแพทย์ ICU</button>
     <button class="nav-item ic-only" data-s="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>อินชาร์จ</button>
     <button class="nav-item" data-s="req"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>คำขอหยุด / ขอเวร<span class="cnt" id="reqCnt" hidden></span></button>
@@ -853,7 +854,8 @@ textarea.mynote{min-height:84px!important;height:84px}
 
     <!-- SETTINGS -->
     <section class="sec" id="sec-settings">
-      <div class="grid2">
+      <div class="info sch-only" style="margin-bottom:10px">ผู้ดูแลตารางเวรแก้ไขได้เฉพาะอัตราค่าเวร — การตั้งค่าอื่นติดต่อผู้ดูแลระบบ</div>
+      <div class="grid2 adm-blk">
         <div class="card">
           <div class="ct">นำเข้า / ส่งออก Excel</div>
           <p class="info" style="margin-bottom:10px">ใช้ไฟล์ตารางการปฏิบัติงานรูปแบบเดิมของหอผู้ป่วย (มีแถว "ลำดับ · ชื่อ - นามสกุล · ตำแหน่ง · วันที่ 1–31") ระบบจะนำรายชื่อ ลำดับ ตำแหน่ง และเวรทั้งเดือนเข้ามาให้</p>
@@ -893,7 +895,7 @@ textarea.mynote{min-height:84px!important;height:84px}
           <p class="note" style="padding:10px 0 0">ตั้งผู้ดูแลเพิ่มได้ที่หน้า "บัญชีผู้ใช้"</p>
         </div>
       </div>
-      <div class="tw">
+      <div class="tw adm-blk">
         <div class="th"><div class="tt">รายการเช็คประจำเวร <small style="font-weight:500;color:var(--gray500)">ยาเสพติด · ยาสต็อก · Defib · รถ Emergency</small></div><div style="display:flex;gap:6px"><button class="btn btn-o btn-sm" id="ckAddG">＋ เพิ่มหมวด</button><button class="btn btn-o btn-sm" id="ckReset">ค่าเริ่มต้น</button></div></div>
         <div id="ckEdit" style="padding:10px 12px"></div>
       </div>
@@ -993,6 +995,9 @@ function C(){const c=D.config||(D.config={});c.staff=c.staff||[];c.need=c.need||
   if(!c.beds)c.beds='1-14';if(!c.maxC)c.maxC=6;if(c.noNM==null)c.noNM=1;if(!Array.isArray(c.rules))c.rules=defRules(c);syncRules(c);if(!c.rates)c.rates=JSON.parse(JSON.stringify(DEF_RATES));c.admins=c.admins||[];if(c.beds==null)c.beds='1-12';
   c.staff.forEach(p=>{if(!p.cat)p.cat={RN:'RN',PN:'NA',NA:'NA'}[p.pos]||'RN';if(!p.title)p.title=CAT[p.cat]});return c}
 const isAdmin=()=>U&&U.role==='admin';
+const meDoc=()=>U?(C().doctors||[]).find(x=>x.user&&x.user===U.username)||null:null;
+const isDoc=()=>!!meDoc()&&!meStaff();
+const nmK=s=>String(s||'').replace(/\s+/g,'');
 const isSched=()=>U&&(U.role==='admin'||U.role==='sched');
 const meStaff=()=>{if(!U||!D)return null;const u=U.username.toLowerCase();return C().staff.find(p=>p.user&&p.user.toLowerCase()===u)||null};
 const icOk=()=>!!(D&&D.icUntil>Date.now());
@@ -1097,6 +1102,9 @@ function toLogin(msg,ok){SESS=null;U=null;ls.del(LSK+'-sess');$('appPage').style
 api('pubInfo',{}).then(r=>{if($('lReg'))$('lReg').hidden=!(r&&r.regAuth)}).catch(()=>{});
 let PICK=null;async function loadPick(){const s=$('rStaff');try{PICK=await api('staffPick',{})}catch(e){PICK=[]}
   s.innerHTML='<option value="">— ไม่มีชื่อในรายการ / ยังไม่อยู่ในตารางเวร —</option>'+CATS.map(k=>{const L=PICK.filter(x=>x.cat===k);return L.length?`<optgroup label="${CAT[k]}">${L.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}</optgroup>`:''}).join('')}
+let DPICK=null;async function loadDocPick(){try{DPICK=await api('docPick',{})}catch(e){DPICK=[]}$('rDoc').innerHTML='<option value="">— ไม่มีชื่อ / ให้ผู้ดูแลเพิ่มให้ —</option>'+DPICK.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('')}
+$('rPos').addEventListener('change',()=>{const md=$('rPos').value==='MD';$('rDocF').hidden=!md;$('rStaffF').hidden=md;if(md&&!DPICK)loadDocPick()});
+$('rDoc').onchange=()=>{const x=(DPICK||[]).find(y=>y.id===$('rDoc').value);if(x)$('rName').value=x.name};
 $('rStaff').onchange=()=>{const x=(PICK||[]).find(y=>y.id===$('rStaff').value);if(x){$('rName').value=x.name;$('rPos').value=['RN','NA','PA','CL'].includes(x.cat)?x.cat:'RN'}};
 document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{const p=b.dataset.page;if(p==='login')return toLogin();if(p==='reg')loadPick();showAuth(p==='reg'?'regPage':'cpwPage');['rErr','cErr'].forEach(id=>$(id).style.display='none')});
 const authErr=(id,m)=>{$(id).textContent=m;$(id).style.display='block'};
@@ -1104,7 +1112,7 @@ $('regForm').addEventListener('submit',async e=>{e.preventDefault();const n=$('r
   if(!n||!u||!p)return authErr('rErr','กรุณากรอกข้อมูลให้ครบ');if(!/^[a-z0-9._-]{3,30}$/.test(u))return authErr('rErr','ชื่อผู้ใช้ใช้ a-z 0-9 . _ - ยาว 3–30 ตัว');
   if(p.length<6)return authErr('rErr','รหัสผ่านต้องยาวอย่างน้อย 6 ตัว');if(p!==$('rPass2').value)return authErr('rErr','รหัสผ่านทั้งสองช่องไม่ตรงกัน');
   const b=$('rBtn');b.disabled=true;
-  try{await api('register',{fullname:n,username:u,password:p,pos:$('rPos').value,staffId:$('rStaff').value});['rName','rUser','rPass','rPass2'].forEach(id=>$(id).value='');$('lUser').value=u;toLogin('✓ ส่งคำขอสมัครแล้ว — รอผู้ดูแลอนุมัติ แล้วเข้าสู่ระบบด้วยชื่อผู้ใช้ '+u,1)}
+  try{await api('register',{fullname:n,username:u,password:p,pos:$('rPos').value,staffId:$('rPos').value==='MD'?'':$('rStaff').value,docId:$('rPos').value==='MD'?$('rDoc').value:''});['rName','rUser','rPass','rPass2'].forEach(id=>$(id).value='');$('lUser').value=u;toLogin('✓ ส่งคำขอสมัครแล้ว — รอผู้ดูแลอนุมัติ แล้วเข้าสู่ระบบด้วยชื่อผู้ใช้ '+u,1)}
   catch(err){authErr('rErr',errMsg(err))}b.disabled=false});
 $('cpwForm').addEventListener('submit',async e=>{e.preventDefault();const u=$('cUser').value.trim(),o=$('cOld').value,n=$('cNew').value;
   if(!u||!o||!n)return authErr('cErr','กรุณากรอกข้อมูลให้ครบ');if(n.length<6)return authErr('cErr','รหัสผ่านใหม่ต้องยาวอย่างน้อย 6 ตัว');if(n!==$('cNew2').value)return authErr('cErr','รหัสผ่านใหม่ไม่ตรงกัน');
@@ -1141,9 +1149,9 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&U)reload(
 setInterval(()=>{if(U&&!document.hidden&&['today','ic','req'].includes(curSec)&&!Object.values(drafts).some(x=>x.dirty))reload(true)},120000);
 
 /* ---------- role / nav ---------- */
-function allowed(s){if(s==='ic')return canIC();if(s==='staff'||s==='settings')return isSched();if(s==='users'||s==='log')return isAdmin();return true}
+function allowed(s){if(isDoc()&&!isSched())return ['my','dash','doc','more'].includes(s);if(s==='ic')return canIC();if(s==='staff'||s==='settings')return isSched();if(s==='users'||s==='log')return isAdmin();return true}
 function applyRole(){
-  document.querySelectorAll('.ad-only').forEach(e=>e.style.display=isAdmin()?'':'none');document.querySelectorAll('.sc-only').forEach(e=>e.style.display=isSched()?'':'none');document.querySelectorAll('.adm-card').forEach(e=>e.hidden=!isAdmin());
+  document.querySelectorAll('.ad-only').forEach(e=>e.style.display=isAdmin()?'':'none');document.querySelectorAll('.sidebar [data-s],#bnav [data-s]').forEach(e=>{e.style.display=allowed(e.dataset.s)?'':'none'});document.querySelectorAll('.sidebar .nav-sec').forEach(e=>{if(isDoc()&&!isSched())e.style.display='none'});document.querySelectorAll('.sc-only').forEach(e=>e.style.display=isSched()?'':'none');document.querySelectorAll('.adm-card').forEach(e=>e.hidden=!isAdmin());document.querySelectorAll('.adm-blk').forEach(e=>e.style.display=isAdmin()?'':'none');document.querySelectorAll('.sch-only').forEach(e=>e.style.display=isSched()&&!isAdmin()?'':'none');
   document.querySelectorAll('.ic-only').forEach(e=>e.style.display=canIC()?'':'none');
   $('sbAv').textContent=[...(U.fullname||'?')][0];$('sbName').textContent=U.fullname;$('sbRole').textContent=roleLabel()+' · '+U.username;
   const I={today:'<path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm.5 5v5.25l4.5 2.67-.75 1.23L11 13V7h1.5z"/>',
@@ -1154,12 +1162,12 @@ function applyRole(){
     asg:'<path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1s-2.4.84-2.82 2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm-2 14-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/>',
     doc:'<path d="M19 8h-2V6a5 5 0 0 0-10 0v2H5v2h2v1a5 5 0 0 0 4 4.9V19H8v2h8v-2h-3v-3.1A5 5 0 0 0 17 11v-1h2V8zM9 6a3 3 0 0 1 6 0v2H9V6z"/>',
     log:'<path d="M13 3a9 9 0 0 0-9 9H1l3.89 3.89.07.14L9 12H6a7 7 0 1 1 2.05 4.95l-1.42 1.42A9 9 0 1 0 13 3zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/>',
-    more:'<path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>'};
-  const B=[['my','เวรของฉัน'],['today','วันนี้'],['asg','Assign'],['roster','ตารางเวร'],['more','เมนู']].map(([s,l])=>[s,l,I[s]]);
+    more:'<path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>',dash:'<path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/>'};
+  const B=(isDoc()&&!isSched()?[['my','เวรของฉัน'],['dash','Dashboard'],['doc','เวรแพทย์'],['more','เมนู']]:[['my','เวรของฉัน'],['today','วันนี้'],['asg','Assign'],['roster','ตารางเวร'],['more','เมนู']]).map(([s,l])=>[s,l,I[s]]);
   $('bnav').innerHTML=B.map(([s,l,p])=>`<button class="bn" data-s="${s}"><svg viewBox="0 0 24 24" fill="currentColor">${p}</svg>${l}${s==='req'?'<span class="cnt" id="reqCnt2" hidden></span>':''}</button>`).join('');
   $('bnav').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>b.dataset.s==='more'?openSb():showSec(b.dataset.s));
 }
-const roleLabel=()=>isAdmin()?'ผู้ดูแลระบบ':isSched()?'ผู้ดูแลตารางเวร':canIC()?'พยาบาล · หัวหน้าเวรได้':'พยาบาล';
+const roleLabel=()=>isDoc()?'แพทย์':isAdmin()?'ผู้ดูแลระบบ':isSched()?'ผู้ดูแลตารางเวร':canIC()?'พยาบาล · หัวหน้าเวรได้':'พยาบาล';
 let curSec='today';
 function showSec(s){if(!allowed(s))s='my';curSec=s;VIEW.sec=s;ls.set(LSK+'-view',VIEW);
   document.querySelectorAll('.sec').forEach(e=>e.classList.toggle('active',e.id==='sec-'+s));
@@ -1199,7 +1207,8 @@ function renderToday(){
   $('hName').textContent='สวัสดี '+U.fullname;$('hDate').textContent=thd(t0);
   $('hRole').textContent=roleLabel();$('hRole').className='role'+(isSched()?' ad':'');
   let h='';const ul=isAdmin()?(D.unlocks||[]).length:0;
-  if(!me){h=`<div class="banner">บัญชี <b>${esc(U.username)}</b> ยังไม่ได้ผูกกับรายชื่อในตารางเวร ${isAdmin()?'— ถ้าคุณขึ้นเวรด้วย ให้ใส่ชื่อผู้ใช้นี้ให้ตัวเองในหน้า "รายชื่อบุคลากร"':'— แจ้งหัวหน้าตึก'} เพื่อเห็นเวรของตัวเองและเช็กชื่อได้</div>`}
+  if(isDoc()){const dc=meDoc(),R=docDays(dc,t0);h=`<div class="card"><div class="ct">วันนี้ของฉัน</div><div class="note" style="font-size:15px">${R.length?(R.includes('dr')||R.includes('in')?'🩺 ราว ICU (เช้า) ':'')+(R.includes('du')?'📟 แพทย์เวร':''):'ไม่มีเวรวันนี้'}</div></div>`}
+  else if(!me){h=`<div class="banner">บัญชี <b>${esc(U.username)}</b> ยังไม่ได้ผูกกับรายชื่อในตารางเวร ${isAdmin()?'— ถ้าคุณขึ้นเวรด้วย ให้ใส่ชื่อผู้ใช้นี้ให้ตัวเองในหน้า "รายชื่อบุคลากร"':'— แจ้งหัวหน้าตึก'} เพื่อเห็นเวรของตัวเองและเช็กชื่อได้</div>`}
   else{
     const d=t0,v=val(me.id,t0);
     const ts=toks(v).filter(t=>info(t).b);
@@ -1246,8 +1255,24 @@ const MYD=()=>{if(!D.my)D.my={};D.my.c=D.my.c||{};D.my.n=D.my.n||{};return D.my}
 const isOwn=p=>{const me=meStaff();return !!(me&&p&&me.id===p.id)};
 const pendX=(p,ds)=>D.requests.find(q=>q.type==='X'&&q.date===ds&&q.staffId===p.id&&q.status==='pending');
 const myDiff=(p,ds)=>{if(!isOwn(p))return null;const c=MYD().c;if(!(ds in c))return null;const v=val(p.id,ds)||'';return c[ds]!==v?c[ds]:null};
+/* ตารางเวรของฉัน สำหรับแพทย์ — ยึดตามตารางเวรแพทย์ (ราว ICU วันทำการ + แพทย์เวร) */
+function docDays(doc,ds){const k=nmK(doc.name),wk=isWorkDay(ds),r=[];
+  if(wk){if(docOn(ds).some(x=>nmK(x.name)===k))r.push('dr');if(docOn(ds,'in').some(x=>nmK(x.name)===k))r.push('in')}
+  if(docOn(ds,'duty').some(x=>nmK(x.name)===k||x.id===doc.id))r.push('du');return r}
+function renderMyDoc(doc){const Dn=new Date(MY.y,MY.m+1,0).getDate(),t0=today(),dsOf=d=>`${MY.y}-${pad2(MY.m+1)}-${pad2(d)}`;
+  $('myLabel').textContent=MON[MY.m]+' '+(MY.y+543);$('myCopy').disabled=$('myIcs').disabled=true;
+  let nr=0,nd=0,cal='';for(let i=0;i<new Date(MY.y,MY.m,1).getDay();i++)cal+='<div class="dy emp"></div>';
+  for(let d=1;d<=Dn;d++){const ds=dsOf(d),w=new Date(MY.y,MY.m,d).getDay(),R=docDays(doc,ds),hn=holName(ds);if(R.includes('dr')||R.includes('in'))nr++;if(R.includes('du'))nd++;
+    cal+=`<div class="dy${w%6?'':' we'}${hn?' hol':''}${ds===t0?' td':''}${ds<t0?' past':''}"><span class="n">${d}</span>${hn?`<span class="dhol">${esc(hn)}</span>`:''}${R.includes('dr')?'<span class="dchip dr">ราว</span>':''}${R.includes('in')?'<span class="dchip dr">ราว</span>':''}${R.includes('du')?'<span class="dchip du">เวร</span>':''}</div>`}
+  let up='';for(let i=0;i<21;i++){const ds=addD(t0,i),R=docDays(doc,ds);if(!R.length)continue;const dt=new Date(ds+'T00:00');
+    up+=`<li><span class="d">${ths(ds)}</span><span class="t">${R.includes('dr')||R.includes('in')?'🩺 ราว ICU (เช้า)':''}${(R.includes('dr')||R.includes('in'))&&R.includes('du')?' · ':''}${R.includes('du')?`📟 แพทย์เวร${isWorkDay(ds)?' (บ่าย-ดึก)':' (ทั้งวัน)'}`:''}</span></li>`}
+  $('myBody').innerHTML=`<div class="card myhead"><span class="av" style="width:44px;height:44px;font-size:18px">👨‍⚕️</span><div style="flex:1"><h2>${esc(doc.name)}</h2><small style="color:var(--gray500)">แพทย์ · ตามตารางเวรแพทย์</small></div></div>
+    <div class="stats"><div class="sc c1"><div class="sh top"><div class="sl">🩺 ราว ICU</div><div class="sv">${nr}<small> วัน</small></div></div></div><div class="sc c2"><div class="sh top"><div class="sl">📟 แพทย์เวร</div><div class="sv">${nd}<small> วัน</small></div></div></div></div>
+    <div class="card"><div class="dleg"><span><i class="dchip dr">ราว</i> ราว ICU เวรเช้าวันทำการ</span><span><i class="dchip du">เวร</i> แพทย์เวร (วันทำการ = บ่าย-ดึก · วันหยุด = ทั้งวัน)</span></div><div class="cal dcal">${DW.map((x,i)=>`<div class="dw${i%6?'':' we'}">${x}</div>`).join('')}${cal}</div></div>
+    <div class="card"><div class="ct">เวรที่จะถึง (3 สัปดาห์)</div><ul class="up">${up||'<li class="empty">ไม่มีเวรในช่วงนี้</li>'}</ul></div>`}
 function renderMy(){
   if(!MY){const n=new Date();MY={y:n.getFullYear(),m:n.getMonth()}}
+  if(isDoc()&&!(isSched()&&myWho)){$('myWho').hidden=true;return renderMyDoc(meDoc())}
   const p=myPerson(),k=MY.y+'-'+MY.m,m=MOk(k),Dn=new Date(MY.y,MY.m+1,0).getDate(),t0=today();
   $('myLabel').textContent=MON[MY.m]+' '+(MY.y+543);
   if(isSched()){$('myWho').innerHTML=C().staff.map(q=>`<option value="${q.id}"${p&&q.id===p.id?' selected':''}>${esc(q.name)}</option>`).join('');}
@@ -2332,7 +2357,7 @@ function renderStaff(){const s=C().staff;if(!USERS)loadUsers();
   $('nStaff').textContent=`${s.length} คน · หัวหน้าเวรได้ ${s.filter(p=>p.lead).length} · ผูกบัญชีแล้ว ${s.filter(p=>p.user).length}`;
   $('staff').innerHTML=s.map((p,i)=>`<li><span class="ord">${i+1}</span><span class="nmx">${esc(p.name)}<small>${esc(p.title||CAT[p.cat])} · ${p.user?'👤 '+esc(p.user):'<span style="color:#9ca3af">ยังไม่ผูกบัญชี</span>'}${p.lead?'<span class="tag">★ หัวหน้าเวร</span>':''}</small></span>
     <span class="mv"><button class="btn btn-o btn-ic" data-up="${i}" aria-label="เลื่อนขึ้น" ${i?'':'disabled'}>▲</button><button class="btn btn-o btn-ic" data-dn="${i}" aria-label="เลื่อนลง" ${i<s.length-1?'':'disabled'}>▼</button></span>
-    <button class="btn btn-o btn-ic" data-ren="${p.id}" aria-label="แก้ไข ${esc(p.name)}">✎</button><button class="btn btn-o btn-ic" data-del="${p.id}" aria-label="ลบ ${esc(p.name)}" style="color:#c62828">×</button></li>`).join('')||'<li style="color:var(--gray500)">ยังไม่มีบุคลากร — เพิ่มทางขวา หรือนำเข้าจาก Excel ในหน้าตั้งค่า</li>'}
+    <button class="btn btn-o btn-ic" data-ren="${p.id}" aria-label="แก้ไข ${esc(p.name)}">✎</button>${isAdmin()?`<button class="btn btn-o btn-ic" data-del="${p.id}" aria-label="ลบ ${esc(p.name)}" style="color:#c62828">×</button>`:''}</li>`).join('')||'<li style="color:var(--gray500)">ยังไม่มีบุคลากร — เพิ่มทางขวา หรือนำเข้าจาก Excel ในหน้าตั้งค่า</li>'}
 function moveStaff(from,to){const s=C().staff;if(to<0||to>=s.length||from===to)return;const [p]=s.splice(from,1);s.splice(to,0,p);queueCfg();renderStaff()}
 $('nCat').innerHTML=catOpts('RN');
 $('nCat').onchange=()=>{if(!$('nTitle').value||Object.values(CAT).includes($('nTitle').value))$('nTitle').value=CAT[$('nCat').value]};
@@ -2343,7 +2368,7 @@ $('addf').addEventListener('submit',e=>{e.preventDefault();const n=$('nName').va
   const s=C().staff,at=s.reduce((a,q,i)=>CATS.indexOf(q.cat)<=CATS.indexOf(cat)?i+1:a,0);s.splice(at,0,p);
   $('nName').value='';$('nUser').value='';$('nLead').checked=false;queueCfg();renderStaff();toast(`เพิ่ม ${n} เป็นลำดับที่ ${at+1}`)});
 $('staff').addEventListener('click',e=>{
-  const up=e.target.closest('[data-up]'),dn=e.target.closest('[data-dn]'),r=e.target.closest('[data-ren]'),x=e.target.closest('[data-del]');
+  const up=e.target.closest('[data-up]'),dn=e.target.closest('[data-dn]'),r=e.target.closest('[data-ren]'),x=isAdmin()&&e.target.closest('[data-del]');
   if(up)return moveStaff(+up.dataset.up,+up.dataset.up-1);if(dn)return moveStaff(+dn.dataset.dn,+dn.dataset.dn+1);
   if(r){const p=byId(r.dataset.ren),i=C().staff.indexOf(p);
     openModal('แก้ไขข้อมูลบุคลากร',`<form id="edf"><div class="fg"><label for="eO">ลำดับที่ (1–${C().staff.length})</label><input id="eO" type="number" min="1" max="${C().staff.length}" value="${i+1}" inputmode="numeric"></div>
@@ -2369,15 +2394,25 @@ function renderUsers(){
   if(!USERS){$('uPend').innerHTML='<li class="empty"><span class="spin"></span> กำลังโหลด…</li>';return loadUsers()}
   const pend=USERS.filter(u=>u.status==='รออนุมัติ'),rest=USERS.filter(u=>u.status!=='รออนุมัติ');
   $('uPendN').textContent=pend.length;$('uAllN').textContent=rest.length;
-  $('uPend').innerHTML=pend.map(u=>`<li><span class="nmx"><b>${esc(u.fullname)}</b><small>👤 ${esc(u.user)} · ${esc(CAT[catFromPos(u.pos)])} · สมัคร ${esc(u.created)}${u.link?' · 🔗 '+esc((C().staff.find(p=>p.id===u.link)||{}).name||''):''}</small></span><span class="ubtns"><button class="btn btn-p btn-sm" data-uop="approve" data-u="${esc(u.user)}">อนุมัติ</button><button class="btn btn-o btn-sm" data-uop="reject" data-u="${esc(u.user)}">ไม่อนุมัติ</button></span></li>`).join('')||'<li class="empty">ไม่มีคำขอสมัคร</li>';
-  $('uAll').innerHTML=rest.map(u=>{const inR=C().staff.some(p=>(p.user||'')===u.user);
-    return `<li><span class="nmx"><b>${esc(u.fullname)}</b> ${u.role==='admin'?'<span class="role ad">ผู้ดูแลระบบ</span>':u.role==='sched'?'<span class="role ad" style="background:#e8f5e9;color:#2e7d32">ผู้ดูแลตารางเวร</span>':''}<small>👤 ${esc(u.user)} · ${esc(CAT[catFromPos(u.pos)])}${inR?' · อยู่ในตารางเวร':' · <span style="color:#c62828">ยังไม่อยู่ในตารางเวร</span>'}</small></span><span class="rst ${u.status==='ใช้งาน'?'approved':'rejected'}">${esc(u.status)}</span><span class="ubtns"><button class="btn btn-o btn-sm" data-umenu="${esc(u.user)}">จัดการ</button></span></li>`}).join('')||'<li class="empty">ยังไม่มีบัญชี</li>'}
+  $('uPend').innerHTML=pend.map(u=>`<li><span class="nmx"><b>${esc(u.fullname)}</b><small>👤 ${esc(u.user)} · ${esc(uPosLbl(u.pos))} · สมัคร ${esc(u.created)}${u.link?' · 🔗 '+esc(/^doc:/.test(u.link)?((C().doctors||[]).find(d=>'doc:'+d.id===u.link)||{}).name||'':(C().staff.find(p=>p.id===u.link)||{}).name||''):''}</small></span><span class="ubtns"><button class="btn btn-p btn-sm" data-uop="approve" data-u="${esc(u.user)}">อนุมัติ</button><button class="btn btn-o btn-sm" data-uop="reject" data-u="${esc(u.user)}">ไม่อนุมัติ</button></span></li>`).join('')||'<li class="empty">ไม่มีคำขอสมัคร</li>';
+  $('uAll').innerHTML=rest.map(u=>{const inR=u.pos==='MD'?(C().doctors||[]).some(d=>d.user===u.user):C().staff.some(p=>(p.user||'')===u.user);
+    return `<li><span class="nmx"><b>${esc(u.fullname)}</b> ${u.role==='admin'?'<span class="role ad">ผู้ดูแลระบบ</span>':u.role==='sched'?'<span class="role ad" style="background:#e8f5e9;color:#2e7d32">ผู้ดูแลตารางเวร</span>':''}<small>👤 ${esc(u.user)} · ${esc(uPosLbl(u.pos))}${inR?(u.pos==='MD'?' · อยู่ในตารางเวรแพทย์':' · อยู่ในตารางเวร'):' · <span style="color:#c62828">ยังไม่อยู่ในตารางเวร</span>'}</small></span><span class="rst ${u.status==='ใช้งาน'?'approved':'rejected'}">${esc(u.status)}</span><span class="ubtns"><button class="btn btn-o btn-sm" data-umenu="${esc(u.user)}">จัดการ</button></span></li>`}).join('')||'<li class="empty">ยังไม่มีบัญชี</li>'}
 async function uop(op,user,extra){try{const r=await api('userAdmin',{op,username:user,...(extra||{})});USERS=r.users;D.pendingUsers=USERS.filter(u=>u.status==='รออนุมัติ').length;return true}catch(e){toast(errMsg(e),1);return false}}
+const uPosLbl=p=>p==='MD'?'แพทย์':CAT[catFromPos(p)];
 const catFromPos=x=>CATS.includes(x)?x:({RN:'RN',PN:'NA',NA:'NA'}[x]||'PA');
 function addToRoster(u){if(!u||C().staff.some(p=>(p.user||'')===u.user))return;const cat=catFromPos(u.pos),s=C().staff,at=s.reduce((a,q,i)=>CATS.indexOf(q.cat)<=CATS.indexOf(cat)?i+1:a,0);
   s.splice(at,0,{id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),name:u.fullname||u.user,title:CAT[cat],cat,user:u.user,lead:false});queueCfg()}
 $('sec-users').addEventListener('click',async e=>{
   const b=e.target.closest('[data-uop],[data-umenu]');if(!b)return;const user=b.dataset.u||b.dataset.umenu,u=USERS.find(x=>x.user===user);
+  if(b.dataset.uop==='approve'&&u.pos==='MD'){const DL=C().doctors||(C().doctors=[]),free=DL.filter(d=>!d.user||!USERS.some(x=>x.user===d.user&&x.status!=='รออนุมัติ')),lid=String(u.link||'').replace(/^doc:/,'');
+    const pre=(DL.find(d=>d.id===lid)||free.find(d=>nmK(d.name)===nmK(u.fullname))||{}).id||'_new';
+    openModal('อนุมัติแพทย์ '+u.fullname,`<div class="info" style="margin-bottom:10px">👨‍⚕️ แพทย์ใช้ "ตารางเวรของฉัน" ตามตารางเวรแพทย์ — ไม่ใส่ในตารางเวรพยาบาล</div>
+      <div class="fg"><label for="apDoc">ชื่อในตารางเวรแพทย์</label><select id="apDoc"><option value="_new"${pre==='_new'?' selected':''}>➕ เพิ่มเป็นแพทย์ใหม่ (${esc(u.fullname)})</option><optgroup label="ผูกกับชื่อที่มีอยู่แล้ว">${free.map(d=>`<option value="${esc(d.id)}"${d.id===pre?' selected':''}>${esc(d.name)}</option>`).join('')}</optgroup></select></div>
+      <div class="fg"><label for="apR">สิทธิ์</label><select id="apR"><option value="staff">ผู้ใช้ทั่วไป</option><option value="sched">ผู้ดูแลตารางเวร</option><option value="admin">ผู้ดูแลระบบ</option></select></div>
+      <button class="btn btn-p" style="width:100%;min-height:44px;margin-top:8px" id="apGo">อนุมัติ</button>`);
+    $('apGo').onclick=async()=>{const v=$('apDoc').value;if(await uop('approve',user,{pos:'MD',role:$('apR').value})){
+      DL.forEach(d=>{if(d.user===user)delete d.user});if(v==='_new')DL.push({id:'dr'+Date.now().toString(36),name:u.fullname,tel:'',user});else{const d=DL.find(x=>x.id===v);if(d)d.user=user}
+      queueCfg();closeModal();toast('อนุมัติแพทย์ '+u.fullname+' แล้ว');renderAll()}};return}
   if(b.dataset.uop==='approve'){const free=C().staff.filter(p=>!p.user||!USERS.some(x=>x.user===p.user&&x.status!=='รออนุมัติ')||p.id===u.link);
     const pre=u.link&&C().staff.find(p=>p.id===u.link)?u.link:(free.find(p=>p.name.replace(/\s/g,'')===String(u.fullname).replace(/\s/g,''))||{}).id||'_new';
     openModal('อนุมัติ '+u.fullname,`${u.link?`<div class="info" style="margin-bottom:10px">ผู้สมัครเลือกผูกกับชื่อ <b>${esc((C().staff.find(p=>p.id===u.link)||{}).name||'?')}</b> ในตารางเวร</div>`:''}
@@ -2393,13 +2428,13 @@ $('sec-users').addEventListener('click',async e=>{
         else if(link!=='_none'){const p=C().staff.find(x=>x.id===link);if(p){C().staff.forEach(x=>{if(x.user===user)delete x.user});p.user=user;p.lead=l;queueCfg()}}
         closeModal();toast('อนุมัติ '+u.fullname+' แล้ว');renderAll()}};return}
   if(b.dataset.uop==='reject'){openModal('ไม่อนุมัติ',`<p style="margin-bottom:14px">ลบคำขอสมัครของ <b>${esc(u.fullname)}</b>?</p><button class="btn btn-d" style="width:100%;min-height:44px" id="rjGo">ไม่อนุมัติและลบ</button>`);$('rjGo').onclick=async()=>{if(await uop('reject',user)){closeModal();toast('ลบคำขอแล้ว');renderAll()}};return}
-  const inR=C().staff.some(p=>(p.user||'')===u.user);
-  openModal('จัดการบัญชี '+u.fullname,`<div class="info" style="margin-bottom:10px">👤 ${esc(u.user)} · ${esc(CAT[catFromPos(u.pos)])} · ${esc(u.status)}${u.approvedBy?' · อนุมัติโดย '+esc(u.approvedBy):''}</div>
+  const inR=u.pos==='MD'?(C().doctors||[]).some(d=>d.user===u.user):C().staff.some(p=>(p.user||'')===u.user);
+  openModal('จัดการบัญชี '+u.fullname,`<div class="info" style="margin-bottom:10px">👤 ${esc(u.user)} · ${esc(uPosLbl(u.pos))} · ${esc(u.status)}${u.approvedBy?' · อนุมัติโดย '+esc(u.approvedBy):''}</div>
     <div class="fg"><label for="muPw">ตั้งรหัสผ่านใหม่ (ลืมรหัส)</label><div style="display:flex;gap:6px"><input id="muPw" placeholder="อย่างน้อย 6 ตัว" autocomplete="new-password"><button class="btn btn-p" id="muPwGo">ตั้งรหัส</button></div></div>
     <div class="ubtns" style="margin-top:6px">
       <select id="muRole" style="min-height:40px;border-radius:8px;font-family:inherit">${[['staff','สิทธิ์: ผู้ใช้ทั่วไป'],['sched','สิทธิ์: ผู้ดูแลตารางเวร'],['admin','สิทธิ์: ผู้ดูแลระบบ']].map(o=>`<option value="${o[0]}"${(u.role||'staff')===o[0]?' selected':''}>${o[1]}</option>`).join('')}</select>
       <button class="btn btn-o" id="muSus">${u.status==='ใช้งาน'?'ระงับบัญชี':'เปิดใช้งาน'}</button>
-      ${inR?'':'<button class="btn btn-o" id="muAdd">เพิ่มในตารางเวร</button>'}
+      ${inR||u.pos==='MD'?'':'<button class="btn btn-o" id="muAdd">เพิ่มในตารางเวร</button>'}
       <button class="btn btn-d" id="muDel">ลบบัญชี</button></div>
     <p class="mnote" style="margin-top:10px">ระงับ/ลบบัญชีมีผลกับการล็อกอินครั้งถัดไป</p>`);
   const done=m=>{closeModal();toast(m);renderAll()};
