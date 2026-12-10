@@ -596,7 +596,7 @@ textarea.mynote{min-height:84px!important;height:84px}
     <div class="fg"><label for="lPass">รหัสผ่าน</label><div class="pw"><input id="lPass" type="password" autocomplete="current-password"><button type="button" id="lShow">แสดง</button></div></div>
     <button class="btn-big" id="lBtn">เข้าสู่ระบบ</button>
     <div class="note" id="lReg" hidden style="text-align:center;padding:8px 0 0">🔗 ใช้ชื่อผู้ใช้และรหัสผ่านเดียวกับ ICU Registry ได้</div><div class="login-links"><span>ยังไม่มีบัญชี?</span> <button type="button" class="lk" data-page="reg">สมัครสมาชิก</button></div><div class="login-links"><button type="button" class="lk blue" data-page="cpw">🔑 เปลี่ยนรหัสผ่าน</button></div><div class="login-foot">ลืมรหัสผ่าน? ติดต่อผู้ดูแลระบบ</div>
-  <button type="button" class="btn btn-o updBtn" style="width:100%;min-height:42px;margin-top:14px">🔄 อัปเดต</button><div class="note" style="text-align:center;padding:4px 0 0;font-size:11px">เวอร์ชัน <span class="bver"></span></div>
+  <div class="note" style="text-align:center;padding:12px 0 0;font-size:11px">เวอร์ชัน <span class="bver"></span></div><button type="button" class="btn btn-p updBtn" id="lUpd" hidden style="width:100%;min-height:42px;margin-top:8px"></button>
   </form>
 </div>
 
@@ -927,7 +927,7 @@ textarea.mynote{min-height:84px!important;height:84px}
 </div>
 <div class="toast" id="toast"></div>
 <script>
-const BUILD='2026-12-10 10:55';
+const BUILD='2026-12-10 11:24';
 /* ===== ลิงก์ Apps Script ของแอปตารางเวร (ลงท้าย /exec) ===== */
 const API_URL = 'https://script.google.com/macros/s/AKfycbyuwzWGHAN6vsESulQ6ki8QEtxE4OfxdwKrKcC_X4QFBidPDSZawtjIJ4KrA3NB7Ekc/exec';
 /* ========================================================== */
@@ -1206,7 +1206,7 @@ async function appUpdate(){document.querySelectorAll('.updBtn').forEach(b=>{b.di
 document.querySelectorAll('.updBtn').forEach(b=>b.onclick=appUpdate);
 document.querySelectorAll('.bver').forEach(e=>e.textContent=BUILD);
 async function checkUpdate(){if(/__BUILD__/.test(BUILD)||location.protocol==='file:')return;try{const t=await (await fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'})).text(),m=t.match(/const BUILD='([^']+)'/);
-  if(m&&m[1]!==BUILD)$('updBar').hidden=false}catch(e){}}
+  if(m&&m[1]!==BUILD){$('updBar').hidden=!!$('loginPage').offsetParent;$('lUpd').hidden=false;$('lUpd').textContent='🔄 อัปเดตเวอร์ชันใหม่ '+m[1]}}catch(e){}}
 if(/[?&]u=\d/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);
 checkUpdate();setInterval(checkUpdate,10*60*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
 
