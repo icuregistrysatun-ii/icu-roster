@@ -586,6 +586,9 @@ textarea.mynote{min-height:84px!important;height:84px}
 .ictabs button{flex:0 0 auto;border:1.5px solid #bbdefb;background:#fff;color:#1565c0;border-radius:20px;min-height:38px;padding:0 14px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
 .ictabs button.on{background:#1565c0;color:#fff;border-color:#1565c0;box-shadow:0 2px 6px rgba(21,101,192,.3)}
 @media(min-width:900px){.ictabs{flex-wrap:wrap}}
+
+.nbt{max-height:none;overflow:auto;border:1px solid #e3eaf2;border-radius:10px}.nbt table{width:100%}.nbt td,.nbt th{padding:5px 6px}.nbt select{width:100%;min-height:38px;border:1.5px solid var(--g300);border-radius:8px;font-family:inherit;font-size:14px;background:#fff}
+.ptload{display:flex;flex-wrap:wrap;gap:6px}.ptload span{background:#e3f2fd;color:#0d47a1;border-radius:12px;padding:2px 10px;font-size:12px}
 </style>
 </head>
 <body>
@@ -934,7 +937,7 @@ textarea.mynote{min-height:84px!important;height:84px}
 </div>
 <div class="toast" id="toast"></div>
 <script>
-const BUILD='2026-12-10 12:38';
+const BUILD='2026-12-10 13:10';
 /* ===== ลิงก์ Apps Script ของแอปตารางเวร (ลงท้าย /exec) ===== */
 const API_URL = 'https://script.google.com/macros/s/AKfycbyuwzWGHAN6vsESulQ6ki8QEtxE4OfxdwKrKcC_X4QFBidPDSZawtjIJ4KrA3NB7Ekc/exec';
 /* ========================================================== */
@@ -2069,7 +2072,7 @@ $('chk').addEventListener('click',e=>{if(e.target.dataset.dfr){e.preventDefault(
 const dutyDr={};
 function renderDuty(){
   const nx=nextOf(icDate,icShift),k=nx.d+nx.s,sh=shOf(nx.d,nx.s),ed=isNear(nx.d)&&(!sh.lock||isAdmin())&&isShiftICp(nx.d,nx.s);
-  if(!dutyDr[k]||!dutyDr[k].dirty)dutyDr[k]={duty:{...(sh.duty||{})},dirty:false};
+  if(!dutyDr[k]||!dutyDr[k].dirty)dutyDr[k]={duty:{...(sh.duty||{})},assign:{...(sh.assign||{})},assignA:{...(sh.assignA||{})},dirty:false,bd:false};
   const dr=dutyDr[k],tm=C().staff.filter(p=>nurse(p)&&has(val(p.id,nx.d),nx.s)),T=tasksOf();
   $('dutyT').textContent=`มอบหมายงานเวร${SN[nx.s]} ${ths(nx.d)}`;
   const opt=sel=>'<option value="">— ยังไม่มอบหมาย —</option>'+tm.map(p=>`<option value="${p.id}"${p.id===sel?' selected':''}>${esc(p.name)} (${esc(posLbl(p))})</option>`).join('');
@@ -2079,18 +2082,34 @@ function renderDuty(){
   let h=`<label class="drow icrow"><span>★ อินชาร์จเวร${SN[nx.s]}</span><select id="nxIc" ${ed&&mayIC?'':'disabled'}>${opt(nic).replace('— ยังไม่มอบหมาย —','— ยังไม่ assign —')}</select></label><div class="note" style="padding:2px 0 8px">${icBy?`assign โดย ${esc(icBy.fn)}`:nic?'ตั้งไว้ในตารางเวร (เปลี่ยนได้เฉพาะผู้ดูแล)':''}${!mayIC?' · เปลี่ยนได้เฉพาะคนที่ assign ไว้':''}</div>`;
   h+=`<div class="note" style="padding:0 0 8px">ทีมเวร${SN[nx.s]} ${tm.length} คน${nic?` · ★ อินชาร์จ ${esc(byId(nic).name)}`:''}${sh.dutyBy?` · มอบหมายล่าสุดโดย ${esc(sh.dutyBy.by)} ${esc(sh.dutyBy.at)} น.`:''}</div>`;
   h+=`<div class="dgrid">${T.map(t=>`<label class="drow"><span>${esc(t.label)}</span><select data-duty="${esc(t.k)}" ${ed?'':'disabled'}>${opt(dr.duty[t.k])}</select></label>`).join('')}</div>`;
-  h+=`<div class="ml" style="margin-top:12px">เตียงเวร${SN[nx.s]} — ใครได้เตียงไหน กี่เตียง</div><div class="bedsum">${tm.map(p=>{const B=(bp[p.id]||[]).sort((a,b)=>(parseFloat(a)||999)-(parseFloat(b)||999));return `<div class="${B.length?'':'zero'}"><b>${esc(nm(p.id))}</b><span>${B.length?'เตียง '+B.map(esc).join(', '):'ยังไม่มีเตียง'}</span><em>${B.length}</em></div>`}).join('')||'<div class="note">ยังไม่มีคนในเวรถัดไป</div>'}</div>`;
-  h+=`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">${ed?`<button class="btn btn-o btn-sm" id="dutyAuto">⚡ แบ่งงานอัตโนมัติ</button>`:''}${isNear(nx.d)?`<button class="btn btn-o btn-sm" data-gox="${nx.d}|${nx.s}">🛏️ แบ่งเตียงเวร${SN[nx.s]} →</button>`:''}${ed?`<span style="flex:1"></span>${dr.dirty?'<button class="btn btn-o btn-sm" id="dutyX">ยกเลิก</button>':''}<button class="btn btn-p btn-sm" id="dutySave" ${dr.dirty?'':'disabled'}>💾 บันทึกการมอบหมาย</button>`:''}</div>`;
+  {const rn=tm.filter(p=>!isAst(p)),at=tm.filter(isAst),beds=bedList(),cn={};Object.values(dr.assign).concat(Object.values(dr.assignA)).forEach(v=>cn[v]=(cn[v]||0)+1);
+   const op=(L,sel,lbl)=>`<option value="">— ${lbl} —</option>`+L.map(p=>{const mx=bedMax(p),n=cn[p.id]||0,full=n>=mx&&p.id!==sel;return `<option value="${p.id}"${p.id===sel?' selected':''}${full?' disabled':''}>${esc(short(p))} · ${n}/${mx}</option>`}).join('');
+   h+=`<div class="ml" style="margin-top:14px">🛏️ แบ่งเตียงทีมเวร${SN[nx.s]} <small style="font-weight:400;color:var(--gray500)">RN ≤ ${bedMax({cat:'RN'})} · ผช ≤ ${bedMax({cat:'NA'})} เตียง</small></div>
+   ${ed&&tm.length?'<button class="btn btn-o btn-sm" id="nbAuto" style="margin:4px 0 8px">⚡ แบ่งเตียงอัตโนมัติ</button>':''}
+   <div class="nbt"><table class="s"><thead><tr><th>เตียง</th><th>RN</th>${at.length?'<th>ผู้ช่วย</th>':''}</tr></thead><tbody>${beds.map(({key,p})=>`<tr><td class="bedno">${esc(key.replace(/^HN:/,''))}${p&&p.dx?`<small style="display:block;font-weight:400;color:var(--gray500)">${esc(String(p.dx).slice(0,24))}</small>`:''}</td>
+     <td><select data-nb="${esc(key)}" ${ed?'':'disabled'}>${op(rn,dr.assign[key],'RN')}</select></td>${at.length?`<td><select data-nba="${esc(key)}" ${ed?'':'disabled'}>${op(at,dr.assignA[key],'ผช')}</select></td>`:''}</tr>`).join('')}</tbody></table></div>
+   <div class="ptload" style="margin-top:6px">${tm.map(p=>`<span>${isAst(p)?'ผช ':''}${esc(short(p))} · ${cn[p.id]||0} เตียง</span>`).join('')||'<span>ยังไม่มีคนในเวรถัดไป</span>'}</div>`}
+  h+=`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">${ed?`<button class="btn btn-o btn-sm" id="dutyAuto">⚡ แบ่งงานอัตโนมัติ</button>`:''}${ed?`<span style="flex:1"></span>${dr.dirty?'<button class="btn btn-o btn-sm" id="dutyX">ยกเลิก</button>':''}<button class="btn btn-p btn-sm" id="dutySave" ${dr.dirty?'':'disabled'}>💾 บันทึก assign เวร${SN[nx.s]}</button>`:''}</div>`;
   $('duty').innerHTML=h;
 }
 $('duty').addEventListener('change',e=>{if(e.target.id==='nxIc'){const nx=nextOf(icDate,icShift),v=e.target.value;return cells([{date:nx.d,icShift:nx.s,staffId:v||null}],v?`assign ${byId(v).name} เป็นอินชาร์จเวร${SN[nx.s]}แล้ว`:'ยกเลิกอินชาร์จเวรถัดไปแล้ว')}
+  const nb=e.target.closest('[data-nb],[data-nba]');if(nb){const nx=nextOf(icDate,icShift),dr=dutyDr[nx.d+nx.s],A=nb.dataset.nba!=null,M=A?dr.assignA:dr.assign,bed=A?nb.dataset.nba:nb.dataset.nb;
+    if(nb.value){const mx=bedMax(byId(nb.value)),c=Object.values(dr.assign).concat(Object.values(dr.assignA)).filter(v=>v===nb.value).length;if(M[bed]!==nb.value&&c>=mx){toast(`${byId(nb.value).name} ดูแลครบ ${mx} เตียงแล้ว`,1);return renderDuty()}M[bed]=nb.value}else delete M[bed];dr.dirty=dr.bd=true;return renderDuty()}
   const s=e.target.closest('[data-duty]');if(!s)return;const nx=nextOf(icDate,icShift),dr=dutyDr[nx.d+nx.s];if(s.value)dr.duty[s.dataset.duty]=s.value;else delete dr.duty[s.dataset.duty];dr.dirty=true;renderDuty()});
 $('duty').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const nx=nextOf(icDate,icShift),k=nx.d+nx.s,dr=dutyDr[k];
   if(b.dataset.gox){if(dirtyIC())return toast('มีการแก้ไขที่ยังไม่บันทึก — กดบันทึกหรือยกเลิกก่อน',1);const[d,s]=b.dataset.gox.split('|');icTab='pt';return goShift(d,s)}
   if(b.id==='dutyX'){delete dutyDr[k];return renderDuty()}
   if(b.id==='dutyAuto'){const tm=C().staff.filter(p=>nurse(p)&&p.cat!=='PA'&&has(val(p.id,nx.d),nx.s)),ic=icOf(nx.d,nx.s),o=[...tm.filter(p=>p.id!==ic),...tm.filter(p=>p.id===ic)];if(!o.length)return toast('ยังไม่มีพยาบาลในเวรถัดไป',1);
     dr.duty={};tasksOf().forEach((t,i)=>dr.duty[t.k]=o[i%o.length].id);dr.dirty=true;renderDuty();return toast('แบ่งงานแล้ว — ตรวจแล้วกดบันทึก')}
-  if(b.id==='dutySave'){b.disabled=true;try{D.days[nx.d]=await api('saveDuty',{date:nx.d,shift:nx.s,duty:dr.duty,sum:snapSum(nx.d,nx.s)});delete dutyDr[k];toast(`บันทึกการมอบหมายงานเวร${SN[nx.s]}แล้ว ✓`)}catch(err){toast(errMsg(err),1)}renderDuty()}});
+  if(b.id==='nbAuto'){const all=C().staff.filter(p=>nurse(p)&&has(val(p.id,nx.d),nx.s)),tm=all.filter(p=>p.cat==='RN'),at=all.filter(isAst),ic=icOf(nx.d,nx.s),beds=bedList();if(!all.length)return toast('ยังไม่มีพยาบาลในเวรถัดไป',1);
+    const rot=tm.filter(p=>!(tm.length>2&&p.id===ic)),spare=tm.filter(p=>!rot.includes(p)),cn={};let i=0,left=0;dr.assign={};dr.assignA={};
+    beds.forEach(bd=>{let pk=null;for(let j=0;j<rot.length&&!pk;j++){const q=rot[(i+j)%rot.length];if((cn[q.id]||0)<bedMax(q)){pk=q;i=(i+j+1)%rot.length}}if(!pk)pk=spare.find(p=>(cn[p.id]||0)<bedMax(p));if(pk){dr.assign[bd.key]=pk.id;cn[pk.id]=(cn[pk.id]||0)+1}else left++});
+    if(at.length){const n=beds.length,kk=at.length;let st=0;at.forEach((p,j)=>{const c=Math.floor(n/kk)+(j<n%kk?1:0);beds.slice(st,st+c).forEach(bd=>dr.assignA[bd.key]=p.id);st+=c})}
+    dr.dirty=dr.bd=true;renderDuty();return toast(left?`แบ่งแล้ว — เหลือ ${left} เตียงที่ยังไม่มี RN`:'แบ่งเตียงแล้ว — ตรวจแล้วกดบันทึก',left?1:0)}
+  if(b.id==='dutySave'){b.disabled=true;const sh=shOf(nx.d,nx.s),sm=snapSum(nx.d,nx.s);
+    try{D.days[nx.d]=await api('saveDuty',{date:nx.d,shift:nx.s,duty:dr.duty,sum:sm});
+      if(dr.bd)D.days[nx.d]=await api('saveDay',{date:nx.d,shift:nx.s,assign:dr.assign,assignA:dr.assignA,notes:sh.notes||{},handover:sh.handover||'',sum:sm});
+      delete dutyDr[k];toast(`บันทึก assign เวร${SN[nx.s]}แล้ว ✓`)}catch(err){toast(errMsg(err),1)}renderDuty()}});
 
 
 const shrink=f=>new Promise((ok,no)=>{const r=new FileReader();r.onerror=no;r.onload=()=>{const im=new Image();im.onerror=no;im.onload=()=>{const k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.8))};im.src=r.result};r.readAsDataURL(f)});
