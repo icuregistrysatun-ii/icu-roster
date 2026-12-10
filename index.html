@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>ICU Personnel</title>
+<title>MyICU</title>
 <meta name="theme-color" content="#0d3c78">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="ICU Personnel">
+<meta name="apple-mobile-web-app-title" content="MyICU">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
@@ -576,6 +576,10 @@ textarea.mynote{min-height:84px!important;height:84px}
 .bsk.sx{display:flex;flex-direction:column;padding:0;overflow:hidden}.bsk.sx>div{flex:1;padding:6px}.bsk.sx>div:first-child{border-bottom:1px solid #e3eaf2}.bsk .l2{font-size:14px}.bsk .v2{font-size:24px;font-weight:800;line-height:1.1}
 .bsk.dp{text-align:left;padding:10px}.bsk .lt{font-size:11.5px;font-weight:700;color:var(--gray600);margin-bottom:4px}.bsk .dr{display:flex;justify-content:space-between;font-size:12px;padding:2px 0;border-bottom:1px solid #f0f3f7}
 [hidden]{display:none!important}
+
+#updBar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom));z-index:9999;background:#0d47a1;color:#fff;border-radius:24px;padding:8px 8px 8px 16px;display:flex;align-items:center;gap:10px;box-shadow:0 4px 16px rgba(0,0,0,.25);font-size:14px;white-space:nowrap}
+#updBar button{border:0;background:#fff;color:#0d47a1;font-weight:700;border-radius:18px;padding:7px 14px;font-family:inherit;font-size:14px;cursor:pointer}
+.lk.updBtn{background:none;border:0;color:#1565c0;font-family:inherit;font-size:14px;cursor:pointer;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -585,22 +589,24 @@ textarea.mynote{min-height:84px!important;height:84px}
 <div id="loginPage">
   <form class="config-box" id="loginForm">
     <img src="icon-192.png?v=4" alt="" class="c-logo">
-    <div class="c-title">ICU Personnel</div>
+    <div class="c-title">MyICU</div>
     <div class="c-sub">ตารางเวรพยาบาล ICU</div>
     <div class="err-box" id="lErr"></div>
     <div class="fg"><label for="lUser">ชื่อผู้ใช้</label><input id="lUser" autocomplete="username" autocapitalize="off"></div>
     <div class="fg"><label for="lPass">รหัสผ่าน</label><div class="pw"><input id="lPass" type="password" autocomplete="current-password"><button type="button" id="lShow">แสดง</button></div></div>
     <button class="btn-big" id="lBtn">เข้าสู่ระบบ</button>
-    <div class="note" id="lReg" hidden style="text-align:center;padding:8px 0 0">🔗 ใช้ชื่อผู้ใช้และรหัสผ่านเดียวกับ ICU Registry ได้</div><div class="login-links"><span>ยังไม่มีบัญชี?</span> <button type="button" class="lk" data-page="reg">สมัครสมาชิก</button></div><div class="login-links"><button type="button" class="lk blue" data-page="cpw">🔑 เปลี่ยนรหัสผ่าน</button></div><div class="login-foot">ลืมรหัสผ่าน? ติดต่อหัวหน้าตึกให้ตั้งรหัสใหม่</div>
+    <div class="note" id="lReg" hidden style="text-align:center;padding:8px 0 0">🔗 ใช้ชื่อผู้ใช้และรหัสผ่านเดียวกับ ICU Registry ได้</div><div class="login-links"><span>ยังไม่มีบัญชี?</span> <button type="button" class="lk" data-page="reg">สมัครสมาชิก</button></div><div class="login-links"><button type="button" class="lk blue" data-page="cpw">🔑 เปลี่ยนรหัสผ่าน</button></div><div class="login-foot">ลืมรหัสผ่าน? ติดต่อผู้ดูแลระบบ</div>
+  <button type="button" class="btn btn-o updBtn" style="width:100%;min-height:42px;margin-top:14px">🔄 อัปเดต</button><div class="note" style="text-align:center;padding:4px 0 0;font-size:11px">เวอร์ชัน <span class="bver"></span></div>
   </form>
 </div>
 
+<div id="updBar" hidden><span>🔄 มีเวอร์ชันใหม่ของแอพ</span><button class="updBtn">อัปเดตเลย</button></div>
 <!-- REGISTER -->
 <div id="regPage" class="authpg">
   <form class="config-box" id="regForm">
     <div class="c-icon"><svg viewBox="0 0 24 24"><path d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></div>
     <div class="c-title">สมัครสมาชิก</div>
-    <div class="c-sub">ICU Personnel</div>
+    <div class="c-sub">MyICU</div>
     <div class="err-box" id="rErr"></div>
     <div class="steps" style="line-height:1.6">ℹ️ หลังสมัครแล้วต้องรอ <b>ผู้ดูแลอนุมัติ</b> ก่อนจึงจะเข้าสู่ระบบได้</div>
     <div class="fg"><label for="rPos">ตำแหน่ง</label><select id="rPos"><option value="" selected>— เลือกตำแหน่งก่อน —</option><option value="RN">👩‍⚕️ พยาบาลวิชาชีพ</option><option value="NA">ผู้ช่วยพยาบาล</option><option value="PA">พนักงานช่วยเหลือคนไข้</option><option value="CL">พนักงานทำความสะอาด</option><option value="MD">👨‍⚕️ แพทย์</option></select></div>
@@ -622,7 +628,7 @@ textarea.mynote{min-height:84px!important;height:84px}
   <form class="config-box" id="cpwForm">
     <div class="c-icon"><svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg></div>
     <div class="c-title">เปลี่ยนรหัสผ่าน</div>
-    <div class="c-sub">ICU Personnel</div>
+    <div class="c-sub">MyICU</div>
     <div class="err-box" id="cErr"></div>
     <div class="fg"><label for="cUser">ชื่อผู้ใช้</label><input id="cUser" autocapitalize="off" autocomplete="username"></div>
     <div class="fg"><label for="cOld">รหัสผ่านเดิม</label><input id="cOld" type="password" autocomplete="current-password"></div>
@@ -638,7 +644,7 @@ textarea.mynote{min-height:84px!important;height:84px}
     <div class="tl">
       <button class="burger" id="burger" aria-label="เมนู">☰</button>
       <img class="logo-img" src="icon-192.png?v=4" alt="">
-      <div><div class="t1">ICU Personnel</div></div>
+      <div><div class="t1">MyICU</div></div>
     </div>
     <div class="tr"><div class="sync" id="sync"><i></i><span id="syncT">ออนไลน์</span></div><button class="tbtn" id="refresh" aria-label="โหลดข้อมูลล่าสุด">↻</button></div>
   </div>
@@ -921,6 +927,7 @@ textarea.mynote{min-height:84px!important;height:84px}
 </div>
 <div class="toast" id="toast"></div>
 <script>
+const BUILD='2026-12-10 10:55';
 /* ===== ลิงก์ Apps Script ของแอปตารางเวร (ลงท้าย /exec) ===== */
 const API_URL = 'https://script.google.com/macros/s/AKfycbyuwzWGHAN6vsESulQ6ki8QEtxE4OfxdwKrKcC_X4QFBidPDSZawtjIJ4KrA3NB7Ekc/exec';
 /* ========================================================== */
@@ -1190,6 +1197,19 @@ function renderAll(){if(!D)return;
   ({today:renderToday,asg:renderAsg,dash:renderDash,doc:renderDoc,log:renderLog,my:renderMy,roster:renderRoster,ic:renderIC,req:renderReq,summary:renderSummary,staff:renderStaff,settings:renderSettings,users:renderUsers}[curSec]||renderToday)()}
 
 
+/* ===== อัปเดตแอพ: กดปุ่มเดียว ไม่ต้องลบแอพ ===== */
+async function appUpdate(){document.querySelectorAll('.updBtn').forEach(b=>{b.disabled=true;b.textContent='กำลังอัปเดต…'});
+  try{if('serviceWorker' in navigator){for(const r of await navigator.serviceWorker.getRegistrations())await r.unregister()}}catch(e){}
+  try{if(window.caches)for(const k of await caches.keys())await caches.delete(k)}catch(e){}
+  try{await fetch(location.pathname+'?u='+Date.now(),{cache:'reload'});await fetch('manifest.json',{cache:'reload'});await fetch('icon-192.png?v=4',{cache:'reload'})}catch(e){}
+  location.replace(location.pathname+'?u='+Date.now()+location.hash)}
+document.querySelectorAll('.updBtn').forEach(b=>b.onclick=appUpdate);
+document.querySelectorAll('.bver').forEach(e=>e.textContent=BUILD);
+async function checkUpdate(){if(/__BUILD__/.test(BUILD)||location.protocol==='file:')return;try{const t=await (await fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'})).text(),m=t.match(/const BUILD='([^']+)'/);
+  if(m&&m[1]!==BUILD)$('updBar').hidden=false}catch(e){}}
+if(/[?&]u=\d/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);
+checkUpdate();setInterval(checkUpdate,10*60*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
+
 /* ======================= TODAY ======================= */
 function shiftCard(date,s,me){
   const st=C().staff,ns=nowShift(),ic=icOf(date,s),att=((D.days[date]||{})[s]||{}).att||{};
@@ -1355,7 +1375,7 @@ $('myIcs').onclick=()=>{const p=myPerson();if(!p)return;const Dn=new Date(MY.y,M
     const [a,b2]=timeOf(t,p.cat).split('–');let e2=ds;if(b2<=a||b2==='24.00'){e2=addD(ds,1)}const end=b2==='24.00'?'00.00':b2;
     ev.push(['BEGIN:VEVENT',`UID:${p.id}-${ds}-${i}@icu-personnel`,`DTSTAMP:${st(today(),'00.00')}`,`DTSTART;TZID=Asia/Bangkok:${st(ds,a)}`,`DTEND;TZID=Asia/Bangkok:${st(e2,end)}`,`SUMMARY:เวร ${t} (${i2.d})`,'END:VEVENT'].join('\r\n'))})}
   if(!ev.length)return toast('เดือนนี้ไม่มีเวร',1);
-  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ICU Personnel//TH','CALSCALE:GREGORIAN',...ev,'END:VCALENDAR'].join('\r\n');
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//MyICU//TH','CALSCALE:GREGORIAN',...ev,'END:VCALENDAR'].join('\r\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download=`เวร ${MS[MY.m]} ${MY.y+543}.ics`;document.body.appendChild(a);a.click();a.remove();
   toast(`ดาวน์โหลด ${ev.length} เวรแล้ว — เปิดไฟล์เพื่อเพิ่มลงปฏิทิน`)};
 
