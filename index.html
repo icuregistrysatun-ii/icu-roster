@@ -1788,7 +1788,9 @@ function bedMapHtml(rows){const ad=rows.filter(p=>p['สถานะ']==='กำ
     ${bed(11,11,3)}
     ${bed(8,1,4)}${bed(7,2,4)}<div class="rx ns wide" style="grid-column:3 / span 3;grid-row:4"><span>🏥</span><small>เคาน์เตอร์พยาบาล</small></div>${box('ns','🏥','เคาน์เตอร์',7,4)}${bed(14,8,4)}${bed(13,9,4)}${bed(12,11,4)}
   </div></div>`}
-function fitBedMap(){const w=$('rmapw'),m=$('rmap');if(!w||!m)return;m.style.transform='none';const s=Math.min(1,w.clientWidth/m.offsetWidth);m.style.transform=`scale(${s})`;w.style.height=(m.offsetHeight*s)+'px'}
+function fitBedMap(){const w=$('rmapw'),m=$('rmap');if(!w||!m)return;m.style.transform='none';w.style.height='';
+  if(w.clientWidth>=660){m.style.width='100%';m.style.gridTemplateRows=`repeat(4,${Math.round(Math.min(110,Math.max(84,w.clientWidth/11*1.05)))}px)`;return}
+  m.style.width='660px';m.style.gridTemplateRows='';const s=w.clientWidth/660;m.style.transform=`scale(${s})`;w.style.height=(m.offsetHeight*s)+'px'}
 window.addEventListener('resize',()=>{if(curSec==='dash')fitBedMap()});
 function renderDash(){const y=DSY,m=DSM,k=y+'-'+m,r=DSC[k],now=new Date(),isCur=y===now.getFullYear()&&m===now.getMonth()+1;
   $('dashLabel').textContent=MON[m-1]+' '+(y+543);
