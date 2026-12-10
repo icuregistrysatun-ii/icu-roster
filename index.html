@@ -580,6 +580,12 @@ textarea.mynote{min-height:84px!important;height:84px}
 #updBar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom));z-index:9999;background:#0d47a1;color:#fff;border-radius:24px;padding:8px 8px 8px 16px;display:flex;align-items:center;gap:10px;box-shadow:0 4px 16px rgba(0,0,0,.25);font-size:14px;white-space:nowrap}
 #updBar button{border:0;background:#fff;color:#0d47a1;font-weight:700;border-radius:18px;padding:7px 14px;font-family:inherit;font-size:14px;cursor:pointer}
 .lk.updBtn{background:none;border:0;color:#1565c0;font-family:inherit;font-size:14px;cursor:pointer;text-decoration:underline}
+
+.ictabs{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 10px;margin-bottom:4px;position:sticky;top:0;z-index:5;background:var(--bg,#eef5fc);scrollbar-width:none}
+.ictabs::-webkit-scrollbar{display:none}
+.ictabs button{flex:0 0 auto;border:1.5px solid #bbdefb;background:#fff;color:#1565c0;border-radius:20px;min-height:38px;padding:0 14px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
+.ictabs button.on{background:#1565c0;color:#fff;border-color:#1565c0;box-shadow:0 2px 6px rgba(21,101,192,.3)}
+@media(min-width:900px){.ictabs{flex-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -756,37 +762,38 @@ textarea.mynote{min-height:84px!important;height:84px}
         <div class="seg" id="iSeg"><button class="N" data-sh="N">ดึก</button><button class="M" data-sh="M">เช้า</button><button class="A" data-sh="A">บ่าย</button></div>
       </div>
       <div id="icAdmin"></div>
-      <div id="icCen" style="margin-bottom:12px"></div>
+      <div class="ictabs" id="icTabs"><button data-ict="sum">📊 สรุปเวร</button><button data-ict="chk">✅ เช็ค</button><button data-ict="team">👥 ทีมในเวร</button><button data-ict="pt">🛏️ ผู้ป่วย</button><button data-ict="ho">📝 ส่งเวร</button><button data-ict="duty">➡️ เวรถัดไป</button></div>
+      <div id="icCen" data-icp="sum" style="margin-bottom:12px"></div>
       <div id="lockBan"></div>
-      <div class="card" style="margin-bottom:12px">
+      <div class="card" data-icp="chk" style="margin-bottom:12px">
         <div class="ct">เช็คประจำเวร</div>
         <div id="chk" class="ckgrid"></div>
       </div>
-      <div class="card" style="margin-bottom:12px">
+      <div class="card" data-icp="duty" style="margin-bottom:12px">
         <div class="ct" id="dutyT">มอบหมายงานเวรถัดไป</div>
         <div id="duty"></div>
       </div>
-      <div class="grid2">
-        <div class="card">
+      <div>
+        <div class="card" data-icp="team" style="margin-bottom:12px">
           <div class="ct">ทีมในเวร</div>
           <div id="icSum"></div>
           <div class="cfbar" id="cfBar"></div>
           <ul class="nl team" id="team"></ul>
           <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn btn-o" id="addMan">＋ เพิ่มคนเข้าเวร</button><button class="btn btn-o" id="swapDay">⇄ แลกเวร</button></div>
         </div>
-        <div class="card">
+        <div class="card" data-icp="ho" style="margin-bottom:12px">
           <div class="ct">ส่งเวร (Handover)</div>
           <div id="prevHand"></div>
           <label class="fg" style="margin:0"><span style="font-size:13px;font-weight:600;color:var(--pri)">บันทึกส่งเวรนี้</span><textarea class="ho" id="ho" placeholder="เหตุการณ์สำคัญ ผู้ป่วยที่ต้องเฝ้าระวัง งานค้าง…"></textarea></label>
         </div>
       </div>
-      <div class="tw">
+      <div class="tw" data-icp="pt">
         <div class="th"><div class="tt">แบ่งผู้ป่วย</div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn btn-o btn-sm" id="ptLoad">↻ โหลดผู้ป่วยจาก Registry</button><button class="btn btn-p btn-sm" id="ptAuto">⚡ แบ่งอัตโนมัติ</button></div></div>
         <div id="ptInfo"></div>
         <table class="s pt" id="ptTable"></table>
         <div class="load" id="ptLoadBar"></div>
       </div>
-      <div class="tw">
+      <div class="tw" data-icp="pt">
         <div class="th"><div class="tt">เวชระเบียนที่ต้องส่ง <small style="font-weight:500;color:var(--gray500)">D/C · Dead · Refer · ไม่สมัครอยู่ — ส่งภายใน 2 วัน</small></div><button class="btn btn-o btn-sm" id="mrLoad">↻ โหลดจาก Registry</button></div>
         <div id="mr"></div>
       </div>
@@ -927,7 +934,7 @@ textarea.mynote{min-height:84px!important;height:84px}
 </div>
 <div class="toast" id="toast"></div>
 <script>
-const BUILD='2026-12-10 11:39';
+const BUILD='2026-12-10 12:38';
 /* ===== ลิงก์ Apps Script ของแอปตารางเวร (ลงท้าย /exec) ===== */
 const API_URL = 'https://script.google.com/macros/s/AKfycbyuwzWGHAN6vsESulQ6ki8QEtxE4OfxdwKrKcC_X4QFBidPDSZawtjIJ4KrA3NB7Ekc/exec';
 /* ========================================================== */
@@ -1962,8 +1969,13 @@ function renderGate(){
   const go=async()=>{const pw=$('gPw').value;if(!pw)return;$('gGo').disabled=true;$('gErr').textContent='';
     try{const r=await api('icLogin',{password:pw});D.icUntil=r.until;toast('เข้าโหมดอินชาร์จแล้ว ★');renderIC()}catch(e){$('gErr').textContent=errMsg(e);$('gGo').disabled=false}};
   $('gGo').onclick=go;$('gPw').onkeydown=e=>{if(e.key==='Enter')go()};setTimeout(()=>$('gPw')&&$('gPw').focus(),50)}
+/* หน้าอินชาร์จแบ่งเป็นแท็บ */
+let icTab=VIEW.ict||'sum';
+function setIcTab(t){icTab=t;VIEW.ict=t;ls.set(LSK+'-view',VIEW);document.querySelectorAll('#icTabs [data-ict]').forEach(b=>b.classList.toggle('on',b.dataset.ict===t));
+  document.querySelectorAll('#icMain [data-icp]').forEach(x=>x.style.display=x.dataset.icp===t?'':'none');const sb=document.querySelector('#sec-ic .savebar');if(sb)sb.style.display=(t==='pt'||t==='ho'||(typeof dirtyIC==='function'&&dirtyIC()))?'':'none';const tb=$('icTabs').querySelector('.on');if(tb)tb.scrollIntoView({block:'nearest',inline:'center'})}
+$('icTabs').addEventListener('click',e=>{const b=e.target.closest('[data-ict]');if(b){setIcTab(b.dataset.ict);window.scrollTo({top:0})}});
 function renderIC(){
-  const au=icOk()||isAdmin(),vo=!au&&(icView||!nearIC());$('icGate').hidden=au||vo;$('icMain').hidden=!(au||vo);if(!au&&!vo)return renderGate();
+  const au=icOk()||isAdmin(),vo=!au&&(icView||!nearIC());$('icGate').hidden=au||vo;$('icMain').hidden=!(au||vo);if(!au&&!vo)return renderGate();setIcTab(icTab);
   const icN=icOf(icDate,icShift),canE=isShiftICp(icDate,icShift);
   if(vo||!canE){$('icWho').innerHTML=`<div class="icwho vo">👀 ดูอย่างเดียว — แก้ไขเวรนี้ได้เฉพาะอินชาร์จของเวร${icN?` (★ ${esc(byId(icN).name)})`:''}${vo&&nearIC()?' <button class="btn btn-p btn-sm" id="icIn">🔐 เข้าโหมดอินชาร์จ</button>':au?' <button class="btn btn-o btn-sm" id="icOut">ออกจากโหมดอินชาร์จ</button>':''}</div>`;
     if($('icIn'))$('icIn').onclick=()=>{icView=false;renderIC()}}
@@ -2074,7 +2086,7 @@ function renderDuty(){
 $('duty').addEventListener('change',e=>{if(e.target.id==='nxIc'){const nx=nextOf(icDate,icShift),v=e.target.value;return cells([{date:nx.d,icShift:nx.s,staffId:v||null}],v?`assign ${byId(v).name} เป็นอินชาร์จเวร${SN[nx.s]}แล้ว`:'ยกเลิกอินชาร์จเวรถัดไปแล้ว')}
   const s=e.target.closest('[data-duty]');if(!s)return;const nx=nextOf(icDate,icShift),dr=dutyDr[nx.d+nx.s];if(s.value)dr.duty[s.dataset.duty]=s.value;else delete dr.duty[s.dataset.duty];dr.dirty=true;renderDuty()});
 $('duty').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const nx=nextOf(icDate,icShift),k=nx.d+nx.s,dr=dutyDr[k];
-  if(b.dataset.gox){if(dirtyIC())return toast('มีการแก้ไขที่ยังไม่บันทึก — กดบันทึกหรือยกเลิกก่อน',1);const[d,s]=b.dataset.gox.split('|');return goShift(d,s)}
+  if(b.dataset.gox){if(dirtyIC())return toast('มีการแก้ไขที่ยังไม่บันทึก — กดบันทึกหรือยกเลิกก่อน',1);const[d,s]=b.dataset.gox.split('|');icTab='pt';return goShift(d,s)}
   if(b.id==='dutyX'){delete dutyDr[k];return renderDuty()}
   if(b.id==='dutyAuto'){const tm=C().staff.filter(p=>nurse(p)&&p.cat!=='PA'&&has(val(p.id,nx.d),nx.s)),ic=icOf(nx.d,nx.s),o=[...tm.filter(p=>p.id!==ic),...tm.filter(p=>p.id===ic)];if(!o.length)return toast('ยังไม่มีพยาบาลในเวรถัดไป',1);
     dr.duty={};tasksOf().forEach((t,i)=>dr.duty[t.k]=o[i%o.length].id);dr.dirty=true;renderDuty();return toast('แบ่งงานแล้ว — ตรวจแล้วกดบันทึก')}
