@@ -589,6 +589,11 @@ textarea.mynote{min-height:84px!important;height:84px}
 
 .nbt{max-height:none;overflow:auto;border:1px solid #e3eaf2;border-radius:10px}.nbt table{width:100%}.nbt td,.nbt th{padding:5px 6px}.nbt select{width:100%;min-height:38px;border:1.5px solid var(--g300);border-radius:8px;font-family:inherit;font-size:14px;background:#fff}
 .ptload{display:flex;flex-wrap:wrap;gap:6px}.ptload span{background:#e3f2fd;color:#0d47a1;border-radius:12px;padding:2px 10px;font-size:12px}
+
+.pdx{margin-top:4px;font-size:12.5px;line-height:1.4}.pdx b{color:#0d47a1}.phad{margin-top:3px;display:flex;flex-wrap:wrap;gap:3px}.phad span{background:#ffebee;color:#c62828;border-radius:8px;padding:0 6px;font-size:11.5px}
+.pedit{margin-top:4px;min-height:30px!important;font-size:12px!important;padding:0 8px!important}
+.hadsel{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;max-height:40vh;overflow:auto;border:1px solid #e3eaf2;border-radius:8px;padding:8px}.hadsel label{display:flex;gap:6px;align-items:center;font-size:14px;min-height:32px}
+.asgadm{margin-bottom:10px;background:#fffde7;border:1px solid #fff59d}.asgadm .seg button.on{background:#1565c0;color:#fff}
 </style>
 </head>
 <body>
@@ -765,7 +770,7 @@ textarea.mynote{min-height:84px!important;height:84px}
         <div class="seg" id="iSeg"><button class="N" data-sh="N">ดึก</button><button class="M" data-sh="M">เช้า</button><button class="A" data-sh="A">บ่าย</button></div>
       </div>
       <div id="icAdmin"></div>
-      <div class="ictabs" id="icTabs"><button data-ict="sum">📊 สรุปเวร</button><button data-ict="chk">✅ เช็ค</button><button data-ict="team">👥 ทีมในเวร</button><button data-ict="pt">🛏️ ผู้ป่วย</button><button data-ict="ho">📝 ส่งเวร</button><button data-ict="duty">➡️ เวรถัดไป</button></div>
+      <div class="ictabs" id="icTabs"><button data-ict="sum">📊 สรุปเวร</button><button data-ict="chk">✅ เช็ค</button><button data-ict="team">👥 ทีมในเวร</button><button data-ict="pt">🛏️ ผู้ป่วย</button><button data-ict="mr">📁 เวชระเบียน</button><button data-ict="ho">📝 ส่งเวร</button><button data-ict="duty">➡️ เวรถัดไป</button></div>
       <div id="icCen" data-icp="sum" style="margin-bottom:12px"></div>
       <div id="lockBan"></div>
       <div class="card" data-icp="chk" style="margin-bottom:12px">
@@ -796,7 +801,7 @@ textarea.mynote{min-height:84px!important;height:84px}
         <table class="s pt" id="ptTable"></table>
         <div class="load" id="ptLoadBar"></div>
       </div>
-      <div class="tw" data-icp="pt">
+      <div class="tw" data-icp="mr">
         <div class="th"><div class="tt">เวชระเบียนที่ต้องส่ง <small style="font-weight:500;color:var(--gray500)">D/C · Dead · Refer · ไม่สมัครอยู่ — ส่งภายใน 2 วัน</small></div><button class="btn btn-o btn-sm" id="mrLoad">↻ โหลดจาก Registry</button></div>
         <div id="mr"></div>
       </div>
@@ -937,7 +942,7 @@ textarea.mynote{min-height:84px!important;height:84px}
 </div>
 <div class="toast" id="toast"></div>
 <script>
-const BUILD='2026-12-10 13:10';
+const BUILD='2026-12-10 13:35';
 /* ===== ลิงก์ Apps Script ของแอปตารางเวร (ลงท้าย /exec) ===== */
 const API_URL = 'https://script.google.com/macros/s/AKfycbyuwzWGHAN6vsESulQ6ki8QEtxE4OfxdwKrKcC_X4QFBidPDSZawtjIJ4KrA3NB7Ekc/exec';
 /* ========================================================== */
@@ -1079,7 +1084,8 @@ const TH_HOL={'2026-01-01':'วันขึ้นปีใหม่','2026-01-02
 const holName=ds=>{const m=((D.months||{})[+ds.slice(0,4)+'-'+(+ds.slice(5,7)-1)]||{}),d=+ds.slice(8);if((m.holOff||[]).includes(d))return '';return TH_HOL[ds]||((m.hol||[]).includes(d)?'วันหยุดนักขัตฤกษ์':'')};
 const isWorkDay=ds=>new Date(+ds.slice(0,4),+ds.slice(5,7)-1,+ds.slice(8)).getDay()%6&&!holName(ds);
 const OC_DEF={RN:{M:1,A:1,N:1},AST:{M:1,A:1,N:1}};
-const checksOf=()=>{const c=C().checks;if(!(Array.isArray(c)&&c.length))return DEF_CHECKS;return c.some(x=>x.id==='had')?c:c.concat(DEF_CHECKS.filter(x=>x.id==='had'))};
+/* เช็คยา HAD ย้ายไปอยู่ที่ผู้ป่วยแต่ละราย (ยา HD ใน ICU Registry) แล้ว — ไม่แสดงในเช็คประจำเวร */
+const checksOf=()=>{const c=C().checks;return (Array.isArray(c)&&c.length?c:DEF_CHECKS).filter(x=>x.id!=='had'&&x.type!=='had')};
 const dDiff=(a,b)=>Math.round((pd(a)-pd(b))/864e5);
 const byId=id=>C().staff.find(p=>p.id===id);
 const nurse=p=>p.cat!=='CL';
@@ -1919,8 +1925,15 @@ let asgKey='',asgPts=false;
 function dfsLocal(n){try{const o=JSON.parse(localStorage.getItem('dfs'+n)||'null');return o&&Date.now()-o.t<7*864e5&&o.r&&(o.r.cols||[]).length?o.r:null}catch(e){return null}}
 const DFS={},DFP={};async function dfsFetch(n){if(DFP[n])return DFP[n];DFP[n]=(async()=>{try{const r=await api('defibSchema',{n});DFS[n]=r;if((r.cols||[]).length)try{localStorage.setItem('dfs'+n,JSON.stringify({t:Date.now(),r}))}catch(e){}}catch(e){if(!DFS[n])DFS[n]={err:errMsg(e)}}finally{DFP[n]=null}})();return DFP[n]}
 function dfsPrefetch(){[1,2].forEach(n=>{if(!DFS[n]){const c=dfsLocal(n);if(c)DFS[n]=c;else dfsFetch(n)}})}
+let asgSel=null;
+function asgAdmBar(d,s){return `<div class="card asgadm"><div class="ml" style="margin:0 0 6px">👑 แอดมิน: เลือกดู Assign ได้ทุกเวร</div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+  <div class="dsel"><button class="btn btn-o btn-ic" data-asgd="-1">‹</button><b style="min-width:120px;text-align:center">${ths(d)}</b><button class="btn btn-o btn-ic" data-asgd="1">›</button></div>
+  <div class="seg">${['N','M','A'].map(x=>`<button class="${x}${x===s?' on':''}" data-asgs="${x}">${SN[x]}</button>`).join('')}</div>${asgSel?'<button class="btn btn-o btn-sm" data-asgr="1">↺ ตามเวลาปัจจุบัน</button>':''}</div></div>`}
+$('asgBody').addEventListener('click',e=>{const b=e.target.closest('[data-asgd],[data-asgs],[data-asgr]');if(!b||!isAdmin())return;const a=asgShift(),cur=asgSel||{d:a.d,s:a.s};
+  if(b.dataset.asgr)asgSel=null;else if(b.dataset.asgd)asgSel={d:addD(cur.d,+b.dataset.asgd),s:cur.s};else asgSel={d:cur.d,s:b.dataset.asgs};renderAsg()});
 function renderAsg(){dfsPrefetch();
-  const A0=asgShift();if(A0.gate){const g=A0.gate,ic=icOf(g.cur.d,g.cur.s),p=ic&&byId(ic);asgKey=A0.d+A0.s+'g';
+  let A0=asgShift();if(isAdmin()){if(asgSel)A0={...asgSel};else if(A0.gate)A0={d:A0.d,s:A0.s}}
+  if(A0.gate){const g=A0.gate,ic=icOf(g.cur.d,g.cur.s),p=ic&&byId(ic);asgKey=A0.d+A0.s+'g';
     $('asgBody').innerHTML=`<div class="card asgGate"><div class="gi">⏳</div><h2>${p?`อินชาร์จ ${esc(TTL[p.cat]||'')}${TTL[p.cat]?'.':''} ${esc(String(p.name).replace(/^(นางสาว|น\.ส\.|นาง|นาย)\s*/,''))}`:`อินชาร์จเวร${SN[g.cur.s]}`}<br>กำลัง assign เวร${SN[A0.s]}</h2><p>โปรดเข้ามาดูอีกครั้งเวลา <b>${g.back} น.</b></p><small>ถ้าอินชาร์จกด assign เสร็จก่อน หน้านี้จะแสดงให้เองอัตโนมัติ</small></div>`;return}
   const {d,s}=A0,wait=null,sh=shOf(d,s),as=sh.assign||{},du=sh.duty||{},me=meStaff(),ic=icOf(d,s);asgKey=d+s;
   if(!PTS&&!asgPts){asgPts=true;api('patients',{}).then(r=>{PTS=r;if(curSec==='asg')renderAsg()}).catch(()=>{})}
@@ -1947,10 +1960,10 @@ function renderAsg(){dfsPrefetch();
   const all=bedList().map(b=>b.key),un=all.filter(b=>!as[b]);
   if(Object.keys(as).length&&un.length)h+=`<div class="card" style="margin-top:12px"><div class="ct">เตียงที่ยังไม่มีคนดูแล (${un.length})</div><div class="beds">${sortB(un).map(b=>{const x=pt(b);return `<span class="bed">เตียง ${esc(bed(b))}${x?`<small>${esc(x.name||'')}</small>`:''}</span>`}).join('')}</div></div>`;
   if(sh.handover)h+=`<div class="card" style="margin-top:12px"><div class="ct">บันทึกส่งเวร</div><div style="white-space:pre-wrap">${esc(sh.handover)}</div></div>`;
-  $('asgBody').innerHTML=h;renderCen('asgCen',d,s);
+  $('asgBody').innerHTML=(isAdmin()?asgAdmBar(d,s):'')+h;renderCen('asgCen',d,s);
   if($('asgEdit'))$('asgEdit').onclick=()=>{icDate=d;icShift=s;showSec('ic')};
   $('asgBody').querySelectorAll('[data-ack]').forEach(b=>b.onclick=()=>{const g=checksOf().find(x=>x.id===b.dataset.ack);if(g){icDate=d;icShift=s;ckModal(g)}})}
-let asgPoll=0;setInterval(()=>{if(curSec!=='asg')return;const a=asgShift();if(a.d+a.s+(a.gate?'g':'')!==asgKey)return renderAsg();
+let asgPoll=0;setInterval(()=>{if(curSec!=='asg')return;if(isAdmin()&&asgSel)return;const a=asgShift();if(!isAdmin()&&a.d+a.s+(a.gate?'g':'')!==asgKey||isAdmin()&&a.d+a.s!==asgKey)return renderAsg();
   if(a.gate&&++asgPoll%4===0)reload(true)},30000);
 function draft(){const k=icDate+icShift;if(!drafts[k]||!drafts[k].dirty){const sh=((D.days[icDate]||{})[icShift])||{};
   drafts[k]={assign:{...(sh.assign||{})},assignA:{...(sh.assignA||{})},notes:{...(sh.notes||{})},handover:sh.handover||'',dirty:false}}return drafts[k]}
@@ -2019,7 +2032,7 @@ function renderPts(){
   const cn={};Object.values(dr.assign).concat(Object.values(dr.assignA)).forEach(v=>cn[v]=(cn[v]||0)+1);
   const opt=(L,sel,lbl)=>`<option value="">— ${lbl} —</option>`+L.map(p=>{const mx=bedMax(p),n=cn[p.id]||0,full=n>=mx&&p.id!==sel;return `<option value="${p.id}"${p.id===sel?' selected':''}${full?' disabled':''}>${esc(short(p))} · ${n}/${mx}${full?' เต็ม':''}</option>`}).join('');
   $('ptTable').innerHTML=`<thead><tr><th>เตียง</th><th>ผู้ป่วย</th><th style="width:${at.length?'30':'42'}%">RN / หมายเหตุ</th>${at.length?'<th style="width:22%">ผู้ช่วย</th>':''}</tr></thead><tbody>`+
-    (beds.map(({key,p})=>`<tr><td class="bedno">${esc(key.replace(/^HN:/,''))}</td><td class="pn">${p?`${esc(p.name)}<small>HN ${esc(p.hn)}${p.age?' · '+esc(p.age)+' ปี':''}${p.dx?' · '+esc(p.dx):''}</small>${p.vent?`<span class="tagx tag-v">🫁 ${esc(p.vent)}</span>`:''}${p.allergy&&!/^(ไม่มี|ปฏิเสธ|-|no|none|nkda)$/i.test(p.allergy.trim())?`<span class="tagx tag-a">⚠ แพ้ ${esc(p.allergy)}</span>`:''}`:'<small>—</small>'}</td>
+    (beds.map(({key,p})=>`<tr><td class="bedno">${esc(key.replace(/^HN:/,''))}</td><td class="pn">${p?`${esc(p.name)}<small>HN ${esc(p.hn)}${p.age?' · '+esc(p.age)+' ปี':''}</small><div class="pdx"><b>Dx</b> ${esc(p.dx2||p.dx||'-')}${p.had?`<div class="phad">💊 HAD: ${String(p.had).split(',').map(x=>x.trim()).filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}${p.id&&icOk()?`<button type="button" class="btn btn-o btn-sm pedit" data-pedit="${esc(p.id)}">✏️ Dx / ยา HAD</button>`:''}</div>${p.vent?`<span class="tagx tag-v">🫁 ${esc(p.vent)}</span>`:''}${p.allergy&&!/^(ไม่มี|ปฏิเสธ|-|no|none|nkda)$/i.test(p.allergy.trim())?`<span class="tagx tag-a">⚠ แพ้ ${esc(p.allergy)}</span>`:''}`:'<small>—</small>'}</td>
       <td class="as"><select data-bed="${esc(key)}" ${near?'':'disabled'} aria-label="RN เตียง ${esc(key)}">${opt(tm,dr.assign[key],'RN')}</select><input data-note="${esc(key)}" value="${esc(dr.notes[key]||'')}" placeholder="หมายเหตุสั้นๆ" ${near?'':'disabled'} aria-label="หมายเหตุเตียง ${esc(key)}"></td>
       ${at.length?`<td class="as"><select data-beda="${esc(key)}" ${near?'':'disabled'} aria-label="ผู้ช่วย เตียง ${esc(key)}">${opt(at,dr.assignA[key],'ผู้ช่วย')}</select></td>`:''}</tr>`).join('')||`<tr><td colspan="4" class="empty">ยังไม่มีรายการเตียง — เชื่อม ICU Registry หรือใส่เตียงที่ ตั้งค่า → เตียง (เช่น 1-14)</td></tr>`)+'</tbody>';
   const why=!isNear(icDate)?'แบ่งเตียงได้เฉพาะเวรของเมื่อวาน วันนี้ และพรุ่งนี้':shOf(icDate,icShift).lock&&!isAdmin()?'เวรนี้ล็อกแล้ว — กด "ขอแก้ไข" ก่อน':!all.length?'ยังไม่มีพยาบาลในเวรนี้ตามตารางเวร':'';
@@ -2027,6 +2040,17 @@ function renderPts(){
   $('ptLoadBar').innerHTML=all.map(p=>`<span>${isAst(p)?'ผช ':''}${esc(short(p))} · ${cn[p.id]||0} เตียง</span>`).join('');
   $('icDirty').textContent=dr.dirty?'มีการแก้ไขที่ยังไม่บันทึก':'';$('icSave').disabled=!near;$('icCancel').disabled=!dr.dirty;
 }
+/* แก้ Dx / ยา HAD → บันทึกกลับ ICU Registry */
+$('ptTable').addEventListener('click',e=>{const b=e.target.closest('[data-pedit]');if(!b||!PTS)return;const p=PTS.list.find(x=>x.id===b.dataset.pedit);if(!p)return;
+  const cur=String(p.had||'').split(',').map(x=>x.trim()).filter(Boolean),opts=[...new Set((PTS.hadOpts&&PTS.hadOpts.length?PTS.hadOpts:((DEF_CHECKS.find(g=>g.id==='had')||{}).items||[]).map(x=>x.n||x)).concat(cur))];
+  openModal(`เตียง ${esc(p.bed)} · ${esc(p.name)}`,`<div class="fg"><label for="peDx">Dx (อัปเดตลง ICU Registry ช่อง "Diag สุดท้าย")</label><textarea id="peDx" rows="3" style="width:100%;border:1.5px solid var(--g300);border-radius:8px;padding:8px;font-family:inherit;font-size:15px">${esc(p.dx2||p.dx||'')}</textarea>${p.dx&&p.dx2&&p.dx!==p.dx2?`<small class="hint">Dx แรกรับ: ${esc(p.dx)}</small>`:''}</div>
+    <div class="ml">💊 ยา HAD ที่ใช้อยู่ (ช่อง "ยา HD")</div><div class="hadsel">${opts.map(o=>`<label><input type="checkbox" value="${esc(o)}"${cur.includes(o)?' checked':''}> ${esc(o)}</label>`).join('')}</div>
+    <div style="display:flex;gap:6px;margin-top:8px"><input id="peNew" placeholder="ยาอื่น ๆ (พิมพ์แล้วกด ＋)" style="flex:1;min-height:40px;border:1.5px solid var(--g300);border-radius:8px;padding:0 10px;font-family:inherit"><button class="btn btn-o" id="peAdd">＋</button></div>
+    <button class="btn btn-p" id="peSave" style="width:100%;min-height:46px;margin-top:12px">💾 บันทึก + อัปเดต ICU Registry</button>`);
+  $('peAdd').onclick=()=>{const v=$('peNew').value.trim();if(!v)return;$('mBody').querySelector('.hadsel').insertAdjacentHTML('beforeend',`<label><input type="checkbox" value="${esc(v)}" checked> ${esc(v)}</label>`);$('peNew').value=''};
+  $('peSave').onclick=async ev=>{const bt=ev.target;bt.disabled=true;bt.textContent='กำลังบันทึกลง ICU Registry…';
+    try{PTS=await api('regPtSave',{id:p.id,bed:p.bed,month:PTS.m,year:PTS.y,dx:$('peDx').value,had:[...$('mBody').querySelectorAll('.hadsel input:checked')].map(x=>x.value)});closeModal();toast('บันทึกและอัปเดต ICU Registry แล้ว ✓');renderPts()}
+    catch(err){toast(errMsg(err),1);bt.disabled=false;bt.textContent='💾 บันทึก + อัปเดต ICU Registry'}}});
 $('ptTable').addEventListener('change',e=>{const dr=draft(),s=e.target.closest('[data-bed],[data-beda]');if(!s)return;const A=s.dataset.beda!=null,map=A?(dr.assignA=dr.assignA||{}):dr.assign,bed=A?s.dataset.beda:s.dataset.bed;
   const mx=s.value?bedMax(byId(s.value)):3,cnt=Object.values(dr.assign).concat(Object.values(dr.assignA||{})).filter(v=>v===s.value).length;
   if(s.value&&map[bed]!==s.value&&cnt>=mx){toast(`${byId(s.value).name} ดูแลครบ ${mx} เตียงแล้ว`,1);return renderPts()}
