@@ -927,7 +927,7 @@ textarea.mynote{min-height:84px!important;height:84px}
 </div>
 <div class="toast" id="toast"></div>
 <script>
-const BUILD='2026-12-10 11:36';
+const BUILD='2026-12-10 11:39';
 /* ===== ลิงก์ Apps Script ของแอปตารางเวร (ลงท้าย /exec) ===== */
 const API_URL = 'https://script.google.com/macros/s/AKfycbyuwzWGHAN6vsESulQ6ki8QEtxE4OfxdwKrKcC_X4QFBidPDSZawtjIJ4KrA3NB7Ekc/exec';
 /* ========================================================== */
@@ -993,7 +993,10 @@ const isNear=s=>[addD(today(),-1),today(),addD(today(),1)].includes(s);
 function nowShift(){const t=new Date(),h=t.getHours();return{date:ymd(t),s:h<8?'N':h<16?'M':'A'}}
 
 /* ---------- state ---------- */
-let SESS=ls.get(LSK+'-sess'),U=null,D=null,PTS=null;
+/* เซสชันเก็บใน sessionStorage: ปิดแอพ/ปิดแท็บ = ต้องเข้ารหัสใหม่ (รีเฟรช/อัปเดตไม่หลุด) */
+const ss={get:k=>{try{return JSON.parse(sessionStorage.getItem(k))}catch(e){return null}},set:(k,v)=>{try{sessionStorage.setItem(k,JSON.stringify(v))}catch(e){}},del:k=>{try{sessionStorage.removeItem(k)}catch(e){}}};
+try{localStorage.removeItem(LSK+'-sess')}catch(e){}
+let SESS=ss.get(LSK+'-sess'),U=null,D=null,PTS=null;
 let RY,RM,SY,SMo,tDay=today(),icDate,icShift,undoStack=[],swapMode=false,swapA=null,cur=null;
 const dirty=new Set();let saveT=null,cfgT=null,cfgDirty=false,drafts={};
 const VIEW=ls.get(LSK+'-view')||{};
@@ -1107,7 +1110,7 @@ setInterval(idleTick,20000);document.addEventListener('visibilitychange',()=>{if
 
 /* ---------- login ---------- */
 function showAuth(pg){['loginPage','regPage','cpwPage'].forEach(id=>$(id).style.display=id===pg?'flex':'none');scrollTo(0,0)}
-function toLogin(msg,ok){SESS=null;U=null;ls.del(LSK+'-sess');$('appPage').style.display='none';$('boot').style.display='none';showAuth('loginPage');
+function toLogin(msg,ok){SESS=null;U=null;ss.del(LSK+'-sess');$('appPage').style.display='none';$('boot').style.display='none';showAuth('loginPage');
   const e=$('lErr');if(msg){e.textContent=msg;e.style.display='block';e.style.background=ok?'#e3f0fc':'';e.style.color=ok?'var(--pri-d)':''}else e.style.display='none'}
 api('pubInfo',{}).then(r=>{if($('lReg'))$('lReg').hidden=!(r&&r.regAuth)}).catch(()=>{});
 let PICK=null;async function loadPick(){const s=$('rStaff');try{PICK=await api('staffPick',{})}catch(e){PICK=[]}
@@ -1133,7 +1136,7 @@ $('lShow').onclick=()=>{const i=$('lPass');i.type=i.type==='password'?'text':'pa
 $('loginForm').addEventListener('submit',async e=>{e.preventDefault();const u=$('lUser').value.trim(),p=$('lPass').value;
   if(!u||!p){$('lErr').textContent='กรุณากรอกชื่อผู้ใช้และรหัสผ่าน';$('lErr').style.display='block';return}
   const b=$('lBtn');b.disabled=true;b.textContent='กำลังเข้าสู่ระบบ…';$('lErr').style.display='none';$('lErr').style.background='';$('lErr').style.color='';
-  try{const r=await api('login',{username:u,password:p});if(!r||!r.sid)throw Error('Apps Script ยังรันโค้ดเวอร์ชันเก่า — ไปที่ Deploy → Manage deployments → ✎ → Version: New → Deploy');SESS={sid:r.sid,exp:r.exp,user:r.user};ls.set(LSK+'-sess',SESS);$('lPass').value='';await start()}
+  try{const r=await api('login',{username:u,password:p});if(!r||!r.sid)throw Error('Apps Script ยังรันโค้ดเวอร์ชันเก่า — ไปที่ Deploy → Manage deployments → ✎ → Version: New → Deploy');SESS={sid:r.sid,exp:r.exp,user:r.user};ss.set(LSK+'-sess',SESS);$('lPass').value='';await start()}
   catch(err){$('lErr').textContent=errMsg(err);$('lErr').style.display='block'}
   b.disabled=false;b.textContent='เข้าสู่ระบบ'});
 $('chpw').onclick=()=>{closeSb();if(U.username.toLowerCase()==='admin')return toast('รหัสของ admin เปลี่ยนได้ที่ Apps Script → Script properties → ADMIN_PASSWORD',1);
