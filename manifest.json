@@ -1,6 +1,6 @@
 {
-  "name": "ICU Personnel",
-  "short_name": "ICU Personnel",
+  "name": "MyICU",
+  "short_name": "MyICU",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
