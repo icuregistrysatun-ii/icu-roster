@@ -961,7 +961,7 @@ textarea.mynote{min-height:84px!important;height:84px}
 </div>
 <div class="toast" id="toast"></div>
 <script>
-const BUILD='2026-12-12 13:54';
+const BUILD='2026-12-12 14:09';
 /* ===== ลิงก์ Apps Script ของแอปตารางเวร (ลงท้าย /exec) ===== */
 const API_URL = 'https://script.google.com/macros/s/AKfycbyuwzWGHAN6vsESulQ6ki8QEtxE4OfxdwKrKcC_X4QFBidPDSZawtjIJ4KrA3NB7Ekc/exec';
 /* ========================================================== */
@@ -2212,7 +2212,8 @@ function renderDuty(){
    <div class="nbt"><table class="s"><thead><tr><th>เตียง</th><th>RN</th>${at.length?'<th>ผู้ช่วย</th>':''}</tr></thead><tbody>${beds.map(({key,p})=>`<tr><td class="bedno">${esc(key.replace(/^HN:/,''))}${p&&p.dx?`<small style="display:block;font-weight:400;color:var(--gray500)">${esc(String(p.dx).slice(0,24))}</small>`:''}</td>
      <td><select data-nb="${esc(key)}" ${ed?'':'disabled'}>${op(rn,dr.assign[key],'RN')}</select></td>${at.length?`<td><select data-nba="${esc(key)}" ${ed?'':'disabled'}>${op(at,dr.assignA[key],'ผช')}</select></td>`:''}</tr>`).join('')}</tbody></table></div>
    <div class="ptload" style="margin-top:6px">${tm.map(p=>`<span>${isAst(p)?'ผช ':''}${esc(short(p))} · ${cn[p.id]||0} เตียง</span>`).join('')||'<span>ยังไม่มีคนในเวรถัดไป</span>'}</div>`}
-  h+=`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">${ed?`<button class="btn btn-o btn-sm" id="dutyAuto">⚡ แบ่งงานอัตโนมัติ</button>`:''}${ed?`<span style="flex:1"></span>${dr.dirty?'<button class="btn btn-o btn-sm" id="dutyX">ยกเลิก</button>':''}<button class="btn btn-p btn-sm" id="dutySave" ${dr.dirty?'':'disabled'}>💾 บันทึก assign เวร${SN[nx.s]}</button>`:''}</div>`;
+  if(ed&&!dr.dirty&&sh.dutyBy)h+=`<div class="note" style="padding:8px 0 0">✏️ แก้ไขได้ — เปลี่ยนชื่อในช่องด้านบนแล้วกดบันทึกอีกครั้ง</div>`;
+  h+=`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">${ed?`<button class="btn btn-o btn-sm" id="dutyAuto">⚡ แบ่งงานอัตโนมัติ</button>`:''}${ed?`<span style="flex:1"></span>${dr.dirty?'<button class="btn btn-o btn-sm" id="dutyX">↺ ยกเลิกที่ยังไม่บันทึก</button>':(Object.keys(sh.duty||{}).length||Object.keys(sh.assign||{}).length||Object.keys(sh.assignA||{}).length)?'<button class="btn btn-o btn-sm" id="dutyClr" style="color:#c62828;border-color:#ef9a9a">🗑️ ล้าง assign เวรนี้</button>':''}<button class="btn btn-p btn-sm" id="dutySave" ${dr.dirty?'':'disabled'}>💾 บันทึก assign เวร${SN[nx.s]}</button>`:''}</div>`;
   $('duty').innerHTML=h;
 }
 $('duty').addEventListener('change',e=>{if(e.target.id==='nxIc'){const nx=nextOf(icDate,icShift),v=e.target.value;return cells([{date:nx.d,icShift:nx.s,staffId:v||null}],v?`assign ${byId(v).name} เป็นอินชาร์จเวร${SN[nx.s]}แล้ว`:'ยกเลิกอินชาร์จเวรถัดไปแล้ว')}
@@ -2229,6 +2230,8 @@ $('duty').addEventListener('click',async e=>{const b=e.target.closest('button');
     beds.forEach(bd=>{let pk=null;for(let j=0;j<rot.length&&!pk;j++){const q=rot[(i+j)%rot.length];if((cn[q.id]||0)<bedMax(q)){pk=q;i=(i+j+1)%rot.length}}if(!pk)pk=spare.find(p=>(cn[p.id]||0)<bedMax(p));if(pk){dr.assign[bd.key]=pk.id;cn[pk.id]=(cn[pk.id]||0)+1}else left++});
     if(at.length){const n=beds.length,kk=at.length;let st=0;at.forEach((p,j)=>{const c=Math.floor(n/kk)+(j<n%kk?1:0);beds.slice(st,st+c).forEach(bd=>dr.assignA[bd.key]=p.id);st+=c})}
     dr.dirty=dr.bd=true;renderDuty();return toast(left?`แบ่งแล้ว — เหลือ ${left} เตียงที่ยังไม่มี RN`:'แบ่งเตียงแล้ว — ตรวจแล้วกดบันทึก',left?1:0)}
+  if(b.id==='dutyClr'){if(!confirm(`ล้างการ assign เวร${SN[nx.s]} ${ths(nx.d)} ทั้งหมด? (หน้าที่ + แบ่งเตียง)\nหน้า Assign จะกลับไปแสดงว่ายังไม่ได้ assign`))return;b.disabled=true;const sh=shOf(nx.d,nx.s);
+    try{D.days[nx.d]=await api('saveDuty',{date:nx.d,shift:nx.s,duty:{},clearSum:1});D.days[nx.d]=await api('saveDay',{date:nx.d,shift:nx.s,assign:{},assignA:{},notes:sh.notes||{},handover:sh.handover||''});delete dutyDr[k];toast(`ล้าง assign เวร${SN[nx.s]}แล้ว`)}catch(err){toast(errMsg(err),1)}renderDuty();return}
   if(b.id==='dutySave'){b.disabled=true;const sh=shOf(nx.d,nx.s),sm=snapSum(nx.d,nx.s);
     try{D.days[nx.d]=await api('saveDuty',{date:nx.d,shift:nx.s,duty:dr.duty,sum:sm});
       if(dr.bd)D.days[nx.d]=await api('saveDay',{date:nx.d,shift:nx.s,assign:dr.assign,assignA:dr.assignA,notes:sh.notes||{},handover:sh.handover||'',sum:sm});
