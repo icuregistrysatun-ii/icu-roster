@@ -611,6 +611,9 @@ textarea.mynote{min-height:84px!important;height:84px}
 .mybeds{display:flex;flex-direction:column;gap:8px}.mybed{border:1.5px solid #e3eaf2;border-radius:10px;padding:8px 10px;background:#fff}
 .mbh{display:flex;align-items:center;gap:8px}.mbh b{font-size:15px;color:#0d47a1}.mbh .btn{margin-left:auto;min-height:30px!important;font-size:12px!important}
 .sos{background:#e8f5e9;color:#2e7d32;border-radius:10px;padding:1px 8px;font-size:12px;font-weight:700}.sos.md{background:#fff3e0;color:#e65100}.sos.hi{background:#ffebee;color:#c62828}
+.pk{border:1.5px solid var(--g300);border-radius:10px;padding:6px;background:#fff}.pkc{display:flex;flex-wrap:wrap;gap:5px;min-height:6px}.pkc span{background:#e3f2fd;color:#0d47a1;border-radius:14px;padding:3px 4px 3px 10px;font-size:13.5px;display:inline-flex;align-items:center;gap:4px;cursor:pointer}
+.pkc span b{background:#bbdefb;border-radius:50%;width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;font-size:12px}#peHd .pkc span{background:#ffebee;color:#c62828}#peHd .pkc span b{background:#ffcdd2}
+.pks{width:100%;min-height:42px;margin-top:6px;border:1px dashed #90caf9;border-radius:8px;background:#f7fbff;font-family:inherit;font-size:15px;color:#1565c0}
 </style>
 </head>
 <body>
@@ -965,7 +968,7 @@ textarea.mynote{min-height:84px!important;height:84px}
 </div>
 <div class="toast" id="toast"></div>
 <script>
-const BUILD='2026-12-12 17:01';
+const BUILD='2026-12-12 19:01';
 /* ===== ลิงก์ Apps Script ของแอปตารางเวร (ลงท้าย /exec) ===== */
 const API_URL = 'https://script.google.com/macros/s/AKfycbyuwzWGHAN6vsESulQ6ki8QEtxE4OfxdwKrKcC_X4QFBidPDSZawtjIJ4KrA3NB7Ekc/exec';
 /* ========================================================== */
@@ -2150,14 +2153,20 @@ function renderPts(){
 /* แก้ Dx / ยา HAD → บันทึกกลับ ICU Registry */
 $('ptTable').addEventListener('click',e=>{const b=e.target.closest('[data-pedit]');if(b)ptEdit(b.dataset.pedit,{date:icDate,shift:icShift},()=>renderPts())});
 function ptEdit(pid,cx,after){if(!PTS)return;const p=PTS.list.find(x=>x.id===pid);if(!p)return;
-  const cur=String(p.had||'').split(',').map(x=>x.trim()).filter(Boolean),opts=[...new Set((PTS.hadOpts&&PTS.hadOpts.length?PTS.hadOpts:((DEF_CHECKS.find(g=>g.id==='had')||{}).items||[]).map(x=>x.n||x)).concat(cur))];
-  openModal(`เตียง ${esc(p.bed)} · ${esc(p.name)}`,`<div class="fg"><label for="peDx">Dx (อัปเดตลง ICU Registry ช่อง "Diag สุดท้าย")</label><textarea id="peDx" rows="3" style="width:100%;border:1.5px solid var(--g300);border-radius:8px;padding:8px;font-family:inherit;font-size:15px">${esc(p.dx2||p.dx||'')}</textarea>${p.dx&&p.dx2&&p.dx!==p.dx2?`<small class="hint">Dx แรกรับ: ${esc(p.dx)}</small>`:''}</div>
-    <div class="ml">💊 ยา HAD ที่ใช้อยู่ (ช่อง "ยา HD")</div><div class="hadsel">${opts.map(o=>`<label><input type="checkbox" value="${esc(o)}"${cur.includes(o)?' checked':''}> ${esc(o)}</label>`).join('')}</div>
-    <div style="display:flex;gap:6px;margin-top:8px"><input id="peNew" placeholder="ยาอื่น ๆ (พิมพ์แล้วกด ＋)" style="flex:1;min-height:40px;border:1.5px solid var(--g300);border-radius:8px;padding:0 10px;font-family:inherit"><button class="btn btn-o" id="peAdd">＋</button></div>
-    <button class="btn btn-p" id="peSave" style="width:100%;min-height:46px;margin-top:12px">💾 บันทึก + อัปเดต ICU Registry</button>`);
-  $('peAdd').onclick=()=>{const v=$('peNew').value.trim();if(!v)return;$('mBody').querySelector('.hadsel').insertAdjacentHTML('beforeend',`<label><input type="checkbox" value="${esc(v)}" checked> ${esc(v)}</label>`);$('peNew').value=''};
+  const spl=v=>String(v||'').split(',').map(x=>x.trim()).filter(Boolean),dxC=spl(p.dx2||p.dx),hdC=spl(p.had),
+    hadO=PTS.hadOpts&&PTS.hadOpts.length?PTS.hadOpts:((DEF_CHECKS.find(g=>g.id==='had')||{}).items||[]).map(x=>x.n||x),dxO=PTS.dxOpts||[];
+  const pick=(id,lbl,opts,cur,ph)=>`<div class="ml">${lbl}</div><div class="pk" id="${id}"><div class="pkc">${cur.map(v=>`<span data-v="${esc(v)}">${esc(v)}<b>×</b></span>`).join('')}</div>
+    <select class="pks"><option value="">${ph}</option>${opts.map(o=>`<option>${esc(o)}</option>`).join('')}<option value="__o">✏️ อื่น ๆ (พิมพ์เอง)…</option></select></div>`;
+  openModal(`เตียง ${esc(p.bed)} · ${esc(p.name)}`,`${pick('peDx','🩺 Dx <small style="font-weight:400">(ช่อง "Diag สุดท้าย" ใน ICU Registry)</small>',dxO,dxC,'＋ เลือก Dx จากรายการ Registry')}${p.dx&&p.dx2&&p.dx!==p.dx2?`<small class="hint">Dx แรกรับ: ${esc(p.dx)}</small>`:''}
+    <div style="height:10px"></div>${pick('peHd','💊 ยา HAD <small style="font-weight:400">(ช่อง "ยา HD")</small>',hadO,hdC,'＋ เลือกยา HAD')}
+    <p class="note" style="padding:6px 0 0">รายการตัวเลือกดึงจาก ICU Registry ทุกครั้ง — ถ้าเพิ่มตัวเลือกใน Registry จะขึ้นที่นี่ด้วย</p>
+    <button class="btn btn-p" id="peSave" style="width:100%;min-height:46px;margin-top:8px">💾 บันทึก + อัปเดต ICU Registry</button>`);
+  const pkv=id=>[...$(id).querySelectorAll('.pkc [data-v]')].map(x=>x.dataset.v);
+  ['peDx','peHd'].forEach(id=>{const box=$(id),sel=box.querySelector('.pks'),chips=box.querySelector('.pkc');
+    chips.onclick=e=>{const x=e.target.closest('[data-v]');if(x)x.remove()};
+    sel.onchange=()=>{let v=sel.value;sel.value='';if(!v)return;if(v==='__o'){v=(prompt('พิมพ์เอง')||'').trim();if(!v)return}if(pkv(id).includes(v))return;chips.insertAdjacentHTML('beforeend',`<span data-v="${esc(v)}">${esc(v)}<b>×</b></span>`)}});
   $('peSave').onclick=async ev=>{const bt=ev.target;bt.disabled=true;bt.textContent='กำลังบันทึกลง ICU Registry…';
-    try{PTS=await api('regPtSave',{id:p.id,bed:p.bed,month:PTS.m,year:PTS.y,date:cx.date,shift:cx.shift,dx:$('peDx').value,had:[...$('mBody').querySelectorAll('.hadsel input:checked')].map(x=>x.value)});closeModal();toast('บันทึกและอัปเดต ICU Registry แล้ว ✓');after&&after()}
+    try{PTS=await api('regPtSave',{id:p.id,bed:p.bed,month:PTS.m,year:PTS.y,date:cx.date,shift:cx.shift,dx:pkv('peDx').join(', '),had:pkv('peHd')});closeModal();toast('บันทึกและอัปเดต ICU Registry แล้ว ✓');after&&after()}
     catch(err){toast(errMsg(err),1);bt.disabled=false;bt.textContent='💾 บันทึก + อัปเดต ICU Registry'}}}
 $('ptTable').addEventListener('change',e=>{const dr=draft(),s=e.target.closest('[data-bed],[data-beda]');if(!s)return;const A=s.dataset.beda!=null,map=A?(dr.assignA=dr.assignA||{}):dr.assign,bed=A?s.dataset.beda:s.dataset.bed;
   const mx=s.value?bedMax(byId(s.value)):3,cnt=Object.values(dr.assign).concat(Object.values(dr.assignA||{})).filter(v=>v===s.value).length;
