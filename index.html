@@ -452,7 +452,7 @@ table.rt .tk{min-height:28px;min-width:40px;font-size:13px}
 .icrow{background:#fff8e1;border-radius:8px;padding:6px 8px}
 
 /* v8g: census, doctors, generate */
-.cen .cenTop{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}@media(max-width:600px){.cen .cenTop{grid-template-columns:repeat(3,1fr)}}
+.cen .cenTop{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .ct2{border-radius:12px;padding:8px 6px;text-align:center;background:#e3f0fc;color:#0d3c78}.ct2 b{display:block;font-size:24px;line-height:1.1}.ct2 span{font-size:12.5px;font-weight:700}
 .ct2.v{background:#ede7f6;color:#4527a0}.ct2.h{background:#e0f7fa;color:#006064}.ct2.b{background:#fff3e0;color:#b23c00}
 .cenEv{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}@media(max-width:600px){.cenEv{grid-template-columns:repeat(2,1fr)}}
@@ -943,7 +943,7 @@ textarea.mynote{min-height:84px!important;height:84px}
 </div>
 <div class="toast" id="toast"></div>
 <script>
-const BUILD='2026-12-12 11:28';
+const BUILD='2026-12-12 11:45';
 /* ===== ลิงก์ Apps Script ของแอปตารางเวร (ลงท้าย /exec) ===== */
 const API_URL = 'https://script.google.com/macros/s/AKfycbyuwzWGHAN6vsESulQ6ki8QEtxE4OfxdwKrKcC_X4QFBidPDSZawtjIJ4KrA3NB7Ekc/exec';
 /* ========================================================== */
@@ -1751,7 +1751,7 @@ function renderCen(el,d,s){
     h+=`<div class="cenTop">${tile(c.admit,'Admit ตอนนี้','a')}${tile(bw.length,'เคสจอง','b')}</div><div class="cen2">${lst(pt,'แผนกที่ Admit','🏷️')}${lst(br,'การหายใจ','🫁')}</div>`;
     const pv=prevOf(d,s),pc=CEN[pv.d+pv.s],pev=(pc&&!pc.err&&pc.ev)||{};if(!pc&&!cenBusy[pv.d+pv.s])setTimeout(()=>loadCen(pv.d,pv.s),0);
     h+=`<div class="ml" style="margin-top:10px">ในเวร${SN[pv.s]} ${ths(pv.d)} <small style="font-weight:500;color:var(--gray500)">(เวรที่ส่งมา · ตัวเล็ก = รวมทั้งวัน)</small>${pc?'':' <span class="spin"></span>'}</div><div class="cenEv">${EVL.map(([k2,l])=>{const e=pev[k2]||{s:[],d:0};return `<div class="evc${e.s.length?' on':''}${['dead','refer','ama'].includes(k2)&&e.s.length?' red':''}" title="${esc(e.s.join(', '))}"><b>${e.s.length}</b><span>${l}</span>${e.d?`<small>วันนี้ ${e.d}</small>`:''}</div>`}).join('')}</div>`;
-    const nm=EVL.filter(([k2])=>(pev[k2]||{s:[]}).s.length).map(([k2,l])=>`<b>${l}:</b> ${pev[k2].s.map(esc).join(', ')}`);
+    const nm=EVL.filter(([k2])=>(pev[k2]||{s:[]}).s.length).map(([k2,l])=>`<b>${l}:</b> ${pev[k2].s.map(x=>esc((String(x).match(/^เตียง\s*\S+/)||[String(x).split(/\s+/).slice(0,2).join(' ')])[0])).join(', ')}`);
     if(nm.length)h+=`<div class="note" style="padding:6px 0 0">${nm.join('<br>')}</div>`;
     {const rn=shOf(d,s).rnote;if(rn)h+=`<div class="ml" style="margin-top:10px">⚠️ Risk</div><div class="note" style="padding:2px 0 0;font-size:14px;white-space:pre-wrap;color:#b71c1c">${esc(rn)}</div>`}
     }
@@ -1943,7 +1943,7 @@ function renderAsg(){dfsPrefetch();
   const dd0=s==='N'&&new Date().getHours()>=17?today():d,wk0=s==='M'&&isWorkDay(dd0),dr=wk0?docOn(dd0):[],ii=wk0?docOn(dd0,'in'):[],dD=docOn(dd0,'duty');
   if(wk0&&(dr.length||ii.length))h+=`<div class="docline">🩺 แพทย์ราว ICU: <b>${dr.map(x=>esc(x.name)).join(', ')||'-'}</b>${ii.length?` · อินเทิร์น: ${ii.map(x=>esc(x.name)).join(', ')}`:''}${dD.length?`<br><small>📟 แพทย์เวรวันนี้: ${dD.map(x=>esc(x.name)).join(', ')}</small>`:''}</div>`;
   else if(!wk0)h+=`<div class="docline">📟 แพทย์เวร: <b>${dD.map(x=>esc(x.name)).join(', ')||'-'}</b></div>`;
-  if(canIC())h+=`<button class="btn btn-p" style="width:100%;min-height:44px;margin-bottom:10px" id="asgEdit">✏️ แบ่งเตียง / มอบหมายงาน เวร${SN[s]} (หน้าอินชาร์จ)</button>`;
+
   h+='<div id="asgCen" style="margin-bottom:12px"></div>';
   {const G=checksOf().filter(g=>!g.ic),ck=sh.chk||{},can=icOk()||!!(me&&(has(val(me.id,d),s)||pres(val(me.id,d),s))),open=!sh.lock&&isNear(d);
    if(G.length)h+=`<div class="card" style="margin-bottom:12px"><div class="ct">เช็คประจำเวร${SN[s]} — Defib · รถ Emergency</div><div class="ckgrid">${G.map(g=>{const c=ck[g.id],fm=g.id==='defib'?dfLine(g,d,s):{},ok=!!(c||fm.ok),who=resp(sh,g);
