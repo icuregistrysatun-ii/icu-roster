@@ -594,6 +594,7 @@ textarea.mynote{min-height:84px!important;height:84px}
 .pedit{margin-top:4px;min-height:30px!important;font-size:12px!important;padding:0 8px!important}
 .hadsel{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;max-height:40vh;overflow:auto;border:1px solid #e3eaf2;border-radius:8px;padding:8px}.hadsel label{display:flex;gap:6px;align-items:center;font-size:14px;min-height:32px}
 .asgadm{margin-bottom:10px;background:#fffde7;border:1px solid #fff59d}.asgadm .seg button.on{background:#1565c0;color:#fff}
+.cen2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.cenEv .evc small{display:block;font-size:10.5px;color:var(--gray500);font-weight:500}
 </style>
 </head>
 <body>
@@ -942,7 +943,7 @@ textarea.mynote{min-height:84px!important;height:84px}
 </div>
 <div class="toast" id="toast"></div>
 <script>
-const BUILD='2026-12-12 10:56';
+const BUILD='2026-12-12 11:28';
 /* ===== ลิงก์ Apps Script ของแอปตารางเวร (ลงท้าย /exec) ===== */
 const API_URL = 'https://script.google.com/macros/s/AKfycbyuwzWGHAN6vsESulQ6ki8QEtxE4OfxdwKrKcC_X4QFBidPDSZawtjIJ4KrA3NB7Ekc/exec';
 /* ========================================================== */
@@ -1740,20 +1741,19 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-otgo
 function renderCen(el,d,s){
   const k=d+s,c=CEN[k];if(!c||Date.now()-c._t>90e3)loadCen(d,s);
   if(!c){$(el).innerHTML='<div class="card"><div class="note"><span class="spin"></span> กำลังโหลดยอดผู้ป่วยจาก ICU Registry…</div></div>';return}
-  const ed=isShiftIC(d,s),B=(c.book||[]),bw=B.filter(x=>x.status==='wait'),br=c.breath||{},ev=c.ev||{};
-  let h='<div class="card cen">';
-  {const SM=shOf(d,s).sum,tx=sumText(d,s),rn=shOf(d,s).rnote;
+  const ed=el!=='asgCen'&&isShiftIC(d,s),B=(c.book||[]),bw=B.filter(x=>x.status==='wait'),br=c.breath||{},ev=c.ev||{};
+  let h='<div class="card cen">';const RO=el==='asgCen';
+  {const SM=shOf(d,s).sum,tx=sumText(d,s),rn=shOf(d,s).rnote,pvS=prevOf(d,s);
     if(c.err)h+=`<div class="banner">${esc(c.err)} — ยอดผู้ป่วย/รับใหม่/จำหน่ายจะขึ้น "-" จนกว่าจะเชื่อม ICU Registry</div>`;
-    h+=`<div class="ml" style="display:flex;align-items:center;gap:8px">📝 สรุปเวร${SN[s]} ${ths(d)} <small style="font-weight:500;color:var(--gray500)">${SM?`(ข้อมูลเวร${SN[prevOf(d,s).s]} ณ ${esc(SM.at)} น. ตอนกด assign)`:`(รับ/จำหน่าย = เวร${SN[prevOf(d,s).s]} · ตัวเลขล่าสุด จนกว่าจะกด assign)`}</small><span style="margin-left:auto;display:flex;gap:6px">${ed?'<button class="btn btn-o btn-sm" data-rn="1">✎ เขียน Risk</button>':''}<button class="btn btn-p btn-sm" data-cp="1">📋 คัดลอก</button></span></div><pre class="sumtx">${esc(tx)}</pre>${rn?'':'<div class="note" style="padding:0 0 4px">ถ้าไม่มี risk จะเขียน "No risk" — ถ้ามี risk ใหญ่ ให้อินชาร์จกด "✎ เขียน Risk" อธิบาย</div>'}<div class="cdet">`;
+    h+=`<div class="ml" style="display:flex;align-items:center;gap:8px">${RO?`📢 สรุปเวร${SN[pvS.s]} ${ths(pvS.d)} <small style="font-weight:500;color:var(--gray500)">(ประกาศยอดก่อนขึ้นเวร${SN[s]}${SM?` · ณ ${esc(SM.at)} น.`:''})</small><span>`:`📝 สรุปเวร${SN[s]} ${ths(d)} <small style="font-weight:500;color:var(--gray500)">${SM?`(ข้อมูลเวร${SN[prevOf(d,s).s]} ณ ${esc(SM.at)} น. ตอนกด assign)`:`(รับ/จำหน่าย = เวร${SN[prevOf(d,s).s]} · ตัวเลขล่าสุด จนกว่าจะกด assign)`}</small><span style="margin-left:auto;display:flex;gap:6px">${ed?'<button class="btn btn-o btn-sm" data-rn="1">✎ เขียน Risk</button>':''}<button class="btn btn-p btn-sm" data-cp="1">📋 คัดลอก</button>`}</span></div><pre class="sumtx">${esc(tx)}</pre>${rn||RO?'':'<div class="note" style="padding:0 0 4px">ถ้าไม่มี risk จะเขียน "No risk" — ถ้ามี risk ใหญ่ ให้อินชาร์จกด "✎ เขียน Risk" อธิบาย</div>'}<div class="cdet">`;
     if(!c.err){const tile=(n,l,cl)=>`<div class="ct2 ${cl||''}"><b>${n}</b><span>${l}</span></div>`;
-    h+=`<div class="cenTop">${tile(c.admit,'Admit ตอนนี้','a')}${tile(br.Ventilator||0,'On vent','v')}${tile(br.HFNC||0,'HFNC','h')}${tile(br.Canular||0,'Canular','h')}${tile(bw.length,'เคสจอง','b')}</div>`;
-    const other=Object.keys(br).filter(x=>!['Ventilator','HFNC','Canular'].includes(x));
-    if(other.length)h+=`<div class="note" style="padding:4px 0 0">การหายใจอื่น: ${other.map(x=>esc(x)+' '+br[x]).join(' · ')}</div>`;
+    const pt=c.ptype||{},lst=(o,lbl,ic)=>{const K=Object.keys(o).filter(k=>o[k]).sort((a,b)=>o[b]-o[a]);return `<div class="bsk dp"><div class="lt">${ic} ${lbl}</div>${K.map(k=>`<div class="dr"><span>${esc(k)}</span><b>${o[k]}</b></div>`).join('')||'<div class="note">-</div>'}</div>`};
+    h+=`<div class="cenTop">${tile(c.admit,'Admit ตอนนี้','a')}${tile(bw.length,'เคสจอง','b')}</div><div class="cen2">${lst(pt,'แผนกที่ Admit','🏷️')}${lst(br,'การหายใจ','🫁')}</div>`;
     const pv=prevOf(d,s),pc=CEN[pv.d+pv.s],pev=(pc&&!pc.err&&pc.ev)||{};if(!pc&&!cenBusy[pv.d+pv.s])setTimeout(()=>loadCen(pv.d,pv.s),0);
-    h+=`<div class="ml" style="margin-top:10px">ในเวร${SN[pv.s]} ${ths(pv.d)} <small style="font-weight:500;color:var(--gray500)">(เวรที่ส่งมา — ใช้ประกาศยอด)</small>${pc?'':' <span class="spin"></span>'}</div><div class="cenEv">${EVL.map(([k2,l])=>{const e=pev[k2]||{s:[],d:0};return `<div class="evc${e.s.length?' on':''}${['dead','refer','ama'].includes(k2)&&e.s.length?' red':''}" title="${esc(e.s.join(', '))}"><b>${e.s.length}</b><span>${l}</span></div>`}).join('')}</div>`;
+    h+=`<div class="ml" style="margin-top:10px">ในเวร${SN[pv.s]} ${ths(pv.d)} <small style="font-weight:500;color:var(--gray500)">(เวรที่ส่งมา · ตัวเล็ก = รวมทั้งวัน)</small>${pc?'':' <span class="spin"></span>'}</div><div class="cenEv">${EVL.map(([k2,l])=>{const e=pev[k2]||{s:[],d:0};return `<div class="evc${e.s.length?' on':''}${['dead','refer','ama'].includes(k2)&&e.s.length?' red':''}" title="${esc(e.s.join(', '))}"><b>${e.s.length}</b><span>${l}</span>${e.d?`<small>วันนี้ ${e.d}</small>`:''}</div>`}).join('')}</div>`;
     const nm=EVL.filter(([k2])=>(pev[k2]||{s:[]}).s.length).map(([k2,l])=>`<b>${l}:</b> ${pev[k2].s.map(esc).join(', ')}`);
     if(nm.length)h+=`<div class="note" style="padding:6px 0 0">${nm.join('<br>')}</div>`;
-    {const rn=shOf(d,s).rnote;h+=`<div class="ml" style="margin-top:10px;display:flex;align-items:center;gap:8px">⚠️ Risk <small style="font-weight:500;color:var(--gray500)">(อินชาร์จเขียนเมื่อมี)</small></div><div class="note" style="padding:2px 0 0;font-size:14px;white-space:pre-wrap">${rn?esc(rn):'No risk'}</div>`}
+    {const rn=shOf(d,s).rnote;if(rn)h+=`<div class="ml" style="margin-top:10px">⚠️ Risk</div><div class="note" style="padding:2px 0 0;font-size:14px;white-space:pre-wrap;color:#b71c1c">${esc(rn)}</div>`}
     }
     h+='</div>'+(el==='icCen'?otCard(c,d,s):'');
   }
