@@ -597,7 +597,7 @@ textarea.mynote{min-height:84px!important;height:84px}
 .cen2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.cenEv .evc small{display:block;font-size:10.5px;color:var(--gray500);font-weight:500}
 
 .mytask{background:#e3f2fd;color:#0d47a1;border-radius:8px;padding:8px 10px;margin-top:6px;font-weight:600}.mytask.ic{background:#fff8e1;color:#e65100}
-.ckrow.mine{outline:2px solid #1e88e5;outline-offset:-2px}.mytag{background:#1e88e5;color:#fff;border-radius:8px;padding:0 6px;font-size:11px;font-weight:600}
+.ckrow.mine{outline:none}.mytag{background:#1e88e5;color:#fff;border-radius:8px;padding:0 6px;font-size:11px;font-weight:600}
 .hprow{display:flex;gap:6px;align-items:center;margin-top:6px}.hprow select{flex:1;min-height:42px;border:1.5px solid var(--g300);border-radius:8px;font-family:inherit;font-size:15px;background:#fff}.hprow input{width:80px;min-height:42px;border:1.5px solid var(--g300);border-radius:8px;padding:0 8px;font-size:16px}
 .hpcl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.hpcl label{border:1.5px solid #c8e6c9;border-radius:10px;min-height:48px;display:flex;align-items:center;justify-content:center;gap:4px;font-size:15px;cursor:pointer}.hpcl label.on{background:#e8f5e9;border-color:#43a047;font-weight:700}
 .hpbody{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.hpbody label{display:flex;flex-direction:column;font-size:12px;color:var(--gray600);gap:3px}.hpbody input{min-height:42px;border:1.5px solid var(--g300);border-radius:8px;padding:0 8px;font-size:16px;width:100%}
@@ -608,6 +608,9 @@ textarea.mynote{min-height:84px!important;height:84px}
 .rptl{list-style:none;padding:0;margin:0}.rptl li{padding:8px 4px;border-bottom:1px solid #eef2f6}.rptl a{color:#1565c0;font-weight:600;text-decoration:none}
 .wkrow{padding:8px 2px;border-bottom:1px solid #eef2f6}.wkrow .note{padding:2px 0 0}
 .previss{margin-top:6px;background:#fff3e0;border-left:4px solid #fb8c00;color:#8d4a00;border-radius:6px;padding:6px 8px;font-size:12.5px;line-height:1.45}.previss.done{background:#f1f8e9;border-color:#9ccc65;color:#33691e}
+.mybeds{display:flex;flex-direction:column;gap:8px}.mybed{border:1.5px solid #e3eaf2;border-radius:10px;padding:8px 10px;background:#fff}
+.mbh{display:flex;align-items:center;gap:8px}.mbh b{font-size:15px;color:#0d47a1}.mbh .btn{margin-left:auto;min-height:30px!important;font-size:12px!important}
+.sos{background:#e8f5e9;color:#2e7d32;border-radius:10px;padding:1px 8px;font-size:12px;font-weight:700}.sos.md{background:#fff3e0;color:#e65100}.sos.hi{background:#ffebee;color:#c62828}
 </style>
 </head>
 <body>
@@ -962,7 +965,7 @@ textarea.mynote{min-height:84px!important;height:84px}
 </div>
 <div class="toast" id="toast"></div>
 <script>
-const BUILD='2026-12-12 16:35';
+const BUILD='2026-12-12 17:01';
 /* ===== ลิงก์ Apps Script ของแอปตารางเวร (ลงท้าย /exec) ===== */
 const API_URL = 'https://script.google.com/macros/s/AKfycbyuwzWGHAN6vsESulQ6ki8QEtxE4OfxdwKrKcC_X4QFBidPDSZawtjIJ4KrA3NB7Ekc/exec';
 /* ========================================================== */
@@ -1980,10 +1983,13 @@ function renderWork(){document.querySelectorAll('#wkTabs [data-wt]').forEach(b=>
   else{const B=Object.keys(sh.assign||{}).filter(b=>sh.assign[b]===me.id).concat(Object.keys(sh.assignA||{}).filter(b=>sh.assignA[b]===me.id)),T=tasksOf().filter(t=>(sh.duty||{})[t.k]===me.id),ic=icOf(d,s)===me.id,pt=b=>PTS&&PTS.list&&PTS.list.find(x=>bk(x)===b);
     if(!PTS&&!asgPts){asgPts=true;api('patients',{}).then(r=>{PTS=r;if(curSec==='work')renderWork()}).catch(()=>{})}
     h+=`<div class="card" style="margin-bottom:12px"><div class="ct">📋 งานที่ได้รับมอบหมาย</div>${ic?'<div class="mytask ic">★ คุณเป็นอินชาร์จเวรนี้</div>':''}
-      ${B.length?`<div class="ml">🛏️ เตียงของคุณ (${B.length})</div><div class="beds">${B.sort((a,b)=>(parseFloat(a)||999)-(parseFloat(b)||999)).map(b=>{const x=pt(b);return `<span class="bed">เตียง ${esc(b.replace(/^HN:/,''))}${x?`<small>${esc(x.dx2||x.dx||'')}</small>`:''}</span>`}).join('')}</div>`:`<div class="note">${Object.keys(sh.assign||{}).length?'เวรนี้คุณไม่มีเตียง':'อินชาร์จยังไม่ได้ assign เตียงเวรนี้'}</div>`}
+      ${B.length?`<div class="ml">🛏️ เตียงของคุณ (${B.length})</div><div class="mybeds">${B.sort((a,b)=>(parseFloat(a)||999)-(parseFloat(b)||999)).map(b=>{const x=pt(b),hd=x?String(x.had||'').split(',').map(z=>z.trim()).filter(Boolean):[],sos=x&&x.sos!==''&&x.sos!=null?+x.sos:null;
+        return `<div class="mybed"><div class="mbh"><b>เตียง ${esc(b.replace(/^HN:/,''))}</b>${sos!=null?`<span class="sos${sos>=4?' hi':sos>=2?' md':''}">SOS ${esc(String(x.sos))}</span>`:''}${x&&x.id?`<button class="btn btn-o btn-sm" data-wpe="${esc(x.id)}">✏️ Dx / ยา HAD</button>`:''}</div>
+          ${x?`<div class="pdx"><b>Dx</b> ${esc(x.dx2||x.dx||'-')}</div>${hd.length?`<div class="phad">💊 HAD: ${hd.map(z=>`<span>${esc(z)}</span>`).join('')}</div>`:'<div class="note" style="padding:2px 0 0;font-size:12px">ไม่มียา HAD</div>'}`:'<div class="note" style="padding:2px 0 0">ไม่มีข้อมูลผู้ป่วยจาก Registry</div>'}</div>`}).join('')}</div>`:`<div class="note">${Object.keys(sh.assign||{}).length?'เวรนี้คุณไม่มีเตียง':'อินชาร์จยังไม่ได้ assign เตียงเวรนี้'}</div>`}
       ${T.length?`<div class="ml" style="margin-top:10px">🧰 หน้าที่</div>${T.map(t=>`<div class="mytask">${esc(t.label)}</div>`).join('')}`:''}</div>`;
     h+=chkCard(d,s,false,me)}
-  $('workBody').innerHTML=h}
+  $('workBody').innerHTML=h;
+  $('workBody').querySelectorAll('[data-wpe]').forEach(b=>b.onclick=()=>ptEdit(b.dataset.wpe,{date:d,shift:s},()=>renderWork()))}
 
 /* ---- HPT ---- */
 let hptD=today();const HPT_EX=['เดินเร็ว','วิ่ง','ปั่นจักรยาน','ว่ายน้ำ','เต้นแอโรบิก','โยคะ','เวทเทรนนิ่ง','ฟุตบอล/แบดมินตัน','อื่น ๆ'];
@@ -2054,12 +2060,12 @@ function renderAsg(){dfsPrefetch();
   else if(!Object.keys(as).length)h+='<div class="banner">อินชาร์จยังไม่ได้ assign เตียงเวรนี้</div>';
   const card=p=>{const B=sortB(byP[p.id]||[]),myT=T.filter(t=>du[t.k]===p.id),st=cfDate(d,p.id)[s],ab=absent({[s]:st},s);
     return `<div class="asgC${me&&p.id===me.id?' me':''}${ab?' abs':''}"><div class="asgN"><b>${p.id===ic?'★ ':''}${esc(p.name)}</b><small>${esc(posLbl(p))} · ${esc(val(p.id,d))}${ab?' · ไม่ได้ขึ้น ('+esc(rsnLbl(st))+')':''}</small>${nurse(p)?`<em${B.length?'':' class="z"'}>${B.length} เตียง</em>`:''}</div>
-      ${B.length?`<div class="beds">${B.map(b=>{const x=pt(b);return `<span class="bed">เตียง ${esc(bed(b))}${x?`<small>${esc(x.name||'')}</small>`:''}</span>`}).join('')}</div>`:nurse(p)?'<div class="note">ไม่มีเตียง</div>':''}
+      ${B.length?`<div class="beds">${B.map(b=>{const x=pt(b);return `<span class="bed">เตียง ${esc(bed(b))}${x&&(x.dx2||x.dx)?`<small>${esc(x.dx2||x.dx)}</small>`:''}</span>`}).join('')}</div>`:nurse(p)?'<div class="note">ไม่มีเตียง</div>':''}
       ${myT.length?`<div class="asgTk">📋 ${myT.map(t=>esc(t.label)).join(' · ')}</div>`:''}</div>`};
   const mine=me&&tm.find(p=>p.id===me.id);
   h+=`<div class="asgG">${(mine?[mine]:[]).concat(tm.filter(p=>p!==mine&&nurse(p)),tm.filter(p=>p!==mine&&!nurse(p))).map(card).join('')}</div>`;
   const all=bedList().map(b=>b.key),un=all.filter(b=>!as[b]);
-  if(Object.keys(as).length&&un.length)h+=`<div class="card" style="margin-top:12px"><div class="ct">เตียงที่ยังไม่มีคนดูแล (${un.length})</div><div class="beds">${sortB(un).map(b=>{const x=pt(b);return `<span class="bed">เตียง ${esc(bed(b))}${x?`<small>${esc(x.name||'')}</small>`:''}</span>`}).join('')}</div></div>`;
+  if(Object.keys(as).length&&un.length)h+=`<div class="card" style="margin-top:12px"><div class="ct">เตียงที่ยังไม่มีคนดูแล (${un.length})</div><div class="beds">${sortB(un).map(b=>{const x=pt(b);return `<span class="bed">เตียง ${esc(bed(b))}${x&&(x.dx2||x.dx)?`<small>${esc(x.dx2||x.dx)}</small>`:''}</span>`}).join('')}</div></div>`;
   if(sh.handover)h+=`<div class="card" style="margin-top:12px"><div class="ct">บันทึกส่งเวร</div><div style="white-space:pre-wrap">${esc(sh.handover)}</div></div>`;
   $('asgBody').innerHTML=(isAdmin()?asgAdmBar(d,s):'')+h;renderCen('asgCen',d,s);
   if($('asgEdit'))$('asgEdit').onclick=()=>{icDate=d;icShift=s;showSec('ic')};
@@ -2142,7 +2148,8 @@ function renderPts(){
   $('icDirty').textContent=dr.dirty?'มีการแก้ไขที่ยังไม่บันทึก':'';$('icSave').disabled=!near;$('icCancel').disabled=!dr.dirty;
 }
 /* แก้ Dx / ยา HAD → บันทึกกลับ ICU Registry */
-$('ptTable').addEventListener('click',e=>{const b=e.target.closest('[data-pedit]');if(!b||!PTS)return;const p=PTS.list.find(x=>x.id===b.dataset.pedit);if(!p)return;
+$('ptTable').addEventListener('click',e=>{const b=e.target.closest('[data-pedit]');if(b)ptEdit(b.dataset.pedit,{date:icDate,shift:icShift},()=>renderPts())});
+function ptEdit(pid,cx,after){if(!PTS)return;const p=PTS.list.find(x=>x.id===pid);if(!p)return;
   const cur=String(p.had||'').split(',').map(x=>x.trim()).filter(Boolean),opts=[...new Set((PTS.hadOpts&&PTS.hadOpts.length?PTS.hadOpts:((DEF_CHECKS.find(g=>g.id==='had')||{}).items||[]).map(x=>x.n||x)).concat(cur))];
   openModal(`เตียง ${esc(p.bed)} · ${esc(p.name)}`,`<div class="fg"><label for="peDx">Dx (อัปเดตลง ICU Registry ช่อง "Diag สุดท้าย")</label><textarea id="peDx" rows="3" style="width:100%;border:1.5px solid var(--g300);border-radius:8px;padding:8px;font-family:inherit;font-size:15px">${esc(p.dx2||p.dx||'')}</textarea>${p.dx&&p.dx2&&p.dx!==p.dx2?`<small class="hint">Dx แรกรับ: ${esc(p.dx)}</small>`:''}</div>
     <div class="ml">💊 ยา HAD ที่ใช้อยู่ (ช่อง "ยา HD")</div><div class="hadsel">${opts.map(o=>`<label><input type="checkbox" value="${esc(o)}"${cur.includes(o)?' checked':''}> ${esc(o)}</label>`).join('')}</div>
@@ -2150,8 +2157,8 @@ $('ptTable').addEventListener('click',e=>{const b=e.target.closest('[data-pedit]
     <button class="btn btn-p" id="peSave" style="width:100%;min-height:46px;margin-top:12px">💾 บันทึก + อัปเดต ICU Registry</button>`);
   $('peAdd').onclick=()=>{const v=$('peNew').value.trim();if(!v)return;$('mBody').querySelector('.hadsel').insertAdjacentHTML('beforeend',`<label><input type="checkbox" value="${esc(v)}" checked> ${esc(v)}</label>`);$('peNew').value=''};
   $('peSave').onclick=async ev=>{const bt=ev.target;bt.disabled=true;bt.textContent='กำลังบันทึกลง ICU Registry…';
-    try{PTS=await api('regPtSave',{id:p.id,bed:p.bed,month:PTS.m,year:PTS.y,dx:$('peDx').value,had:[...$('mBody').querySelectorAll('.hadsel input:checked')].map(x=>x.value)});closeModal();toast('บันทึกและอัปเดต ICU Registry แล้ว ✓');renderPts()}
-    catch(err){toast(errMsg(err),1);bt.disabled=false;bt.textContent='💾 บันทึก + อัปเดต ICU Registry'}}});
+    try{PTS=await api('regPtSave',{id:p.id,bed:p.bed,month:PTS.m,year:PTS.y,date:cx.date,shift:cx.shift,dx:$('peDx').value,had:[...$('mBody').querySelectorAll('.hadsel input:checked')].map(x=>x.value)});closeModal();toast('บันทึกและอัปเดต ICU Registry แล้ว ✓');after&&after()}
+    catch(err){toast(errMsg(err),1);bt.disabled=false;bt.textContent='💾 บันทึก + อัปเดต ICU Registry'}}}
 $('ptTable').addEventListener('change',e=>{const dr=draft(),s=e.target.closest('[data-bed],[data-beda]');if(!s)return;const A=s.dataset.beda!=null,map=A?(dr.assignA=dr.assignA||{}):dr.assign,bed=A?s.dataset.beda:s.dataset.bed;
   const mx=s.value?bedMax(byId(s.value)):3,cnt=Object.values(dr.assign).concat(Object.values(dr.assignA||{})).filter(v=>v===s.value).length;
   if(s.value&&map[bed]!==s.value&&cnt>=mx){toast(`${byId(s.value).name} ดูแลครบ ${mx} เตียงแล้ว`,1);return renderPts()}
