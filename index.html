@@ -962,7 +962,7 @@ textarea.mynote{min-height:84px!important;height:84px}
 </div>
 <div class="toast" id="toast"></div>
 <script>
-const BUILD='2026-12-12 15:59';
+const BUILD='2026-12-12 16:35';
 /* ===== ลิงก์ Apps Script ของแอปตารางเวร (ลงท้าย /exec) ===== */
 const API_URL = 'https://script.google.com/macros/s/AKfycbyuwzWGHAN6vsESulQ6ki8QEtxE4OfxdwKrKcC_X4QFBidPDSZawtjIJ4KrA3NB7Ekc/exec';
 /* ========================================================== */
@@ -1952,10 +1952,10 @@ function asgAdmBar(d,s){return `<div class="card asgadm"><div class="ml" style="
 $('asgBody').addEventListener('click',e=>{const b=e.target.closest('[data-asgd],[data-asgs],[data-asgr]');if(!b||!isAdmin())return;const a=asgShift(),cur=asgSel||{d:a.d,s:a.s};
   if(b.dataset.asgr)asgSel=null;else if(b.dataset.asgd)asgSel={d:addD(cur.d,+b.dataset.asgd),s:cur.s};else asgSel={d:cur.d,s:b.dataset.asgs};renderAsg()});
 /* การ์ดเช็ค Defib · รถ Emergency (ro = หน้า Assign ดูอย่างเดียว) */
-function chkCard(d,s,ro,who){const sh=shOf(d,s),me=who||meStaff(),T=tasksOf(),myT=g=>me?T.filter(t=>t.g.id===g.id&&(sh.duty||{})[t.k]===me.id):[],onlyMine=!ro&&!(isAdmin()&&!who),G=checksOf().filter(g=>!g.ic&&ckOn(g,s)&&(!onlyMine||myT(g).length)),ck=sh.chk||{},can=!ro&&(isAdmin()||icOk()||!!(me&&(has(val(me.id,d),s)||pres(val(me.id,d),s)))),open=isAdmin()||!sh.lock&&isNear(d);
+function chkCard(d,s,ro,who){const sh=shOf(d,s),me=who||meStaff(),T=tasksOf(),myT=g=>me?T.filter(t=>t.g.id===g.id&&(g.sub==null||t.k===g.id+':'+g.sub)&&(sh.duty||{})[t.k]===me.id):[],onlyMine=!ro&&!(isAdmin()&&!who),G=ckX(checksOf().filter(g=>!g.ic&&ckOn(g,s))).filter(g=>!onlyMine||myT(g).length),ck=sh.chk||{},can=!ro&&(isAdmin()||icOk()||!!(me&&(has(val(me.id,d),s)||pres(val(me.id,d),s)))),open=isAdmin()||!sh.lock&&isNear(d);
   if(!G.length)return onlyMine?`<div class="card" style="margin-bottom:12px"><div class="ct">✅ งานเช็คของฉัน</div><div class="note">เวรนี้คุณไม่ได้รับมอบหมายให้เช็ค Defib / รถ Emergency</div></div>`:'';
   return `<div class="card" style="margin-bottom:12px"><div class="ct">${onlyMine?'✅ งานเช็คของฉัน':`Defib · รถ Emergency ประจำเวร${SN[s]}`}</div><div class="ckgrid">${G.map(g=>{const c=ck[g.id],fm=g.id==='defib'?dfLine(g,d,s):{},ok=!!(c||fm.ok),who=resp(sh,g),mine=myT(g).length>0;
-     return `<div class="ckrow${c?(c.ok?' ok':' bad'):fm.ok?' ok':''}${mine&&!ro?' mine':''}"><div class="ckl"><b>${ckName(g)}${mine&&!ro?` <span class="mytag">${onlyMine&&g.type==='unit'?esc(myT(g).map(t=>t.label.replace(g.name,'').trim()).join(', ')):'งานของคุณ'}</span>`:''}</b><small>${fm.h||''}${fm.h&&!c?'':ckSum(g,c)}${who?'<br><span class="resp">👤 '+who+'</span>':''}</small>${prevIss(g,typeof d!=='undefined'?d:icDate,typeof s!=='undefined'?s:icShift)}</div>${g.id==='defib'?'':`<button class="btn btn-o btn-sm hbtn" data-ckh="${esc(g.id)}" title="ดูย้อนหลัง" aria-label="ดูย้อนหลัง">📜</button>`}${can&&open?`<span class="ubtns"><button class="btn ${ok?'btn-o':'btn-p'} btn-sm" data-ack="${esc(g.id)}" data-ackd="${d}|${s}">${ok?(g.id==='defib'?'เช็คเพิ่ม':'✎ แก้'):'เช็ค'}</button></span>`:`<span class="ckst ${ok?'y':'n'}">${ok?'✓ เช็คแล้ว':'✗ ยังไม่เช็ค'}</span>`}</div>`}).join('')}</div></div>`}
+     return `<div class="ckrow${c?(c.ok?' ok':' bad'):fm.ok?' ok':''}${mine&&!ro?' mine':''}"><div class="ckl"><b>${ckName(g)}${mine&&!ro?` <span class="mytag">${onlyMine&&g.type==='unit'&&g.sub==null?esc(myT(g).map(t=>t.label.replace(g.name,'').trim()).join(', ')):'งานของคุณ'}</span>`:''}</b><small>${fm.h||''}${fm.h&&!c?'':ckSum(g,c)}${who?'<br><span class="resp">👤 '+who+'</span>':''}</small>${prevIss(g,typeof d!=='undefined'?d:icDate,typeof s!=='undefined'?s:icShift)}</div>${g.id==='defib'?'':`<button class="btn btn-o btn-sm hbtn" data-ckh="${esc(g.id)}" title="ดูย้อนหลัง" aria-label="ดูย้อนหลัง">📜</button>`}${can&&open?`<span class="ubtns"><button class="btn ${ok?'btn-o':'btn-p'} btn-sm" data-ack="${esc(g.id)}" data-ackd="${d}|${s}"${g.mn?` data-ackn="${g.mn}"`:''}>${ok?(g.id==='defib'?'เช็คเพิ่ม':'✎ แก้'):'เช็ค'}</button></span>`:`<span class="ckst ${ok?'y':'n'}">${ok?'✓ เช็คแล้ว':'✗ ยังไม่เช็ค'}</span>`}</div>`}).join('')}</div></div>`}
 
 /* ======================= งานของฉัน: เวรวันนี้ · HPT · Risk ======================= */
 let wkTab=VIEW.wkt||'shift';
@@ -2171,6 +2171,8 @@ function ckSum(g,c){if(!c)return 'ยังไม่ได้เช็ค';
   else r=R.map(x=>g.type==='unit'?`${x.ok?'✓':'✗'} ${esc(x.n)}${x.note?' ('+esc(x.note)+')':''}`:`${esc(x.n)} ${x.left}${x.q?'/'+x.q:''}`).join(' · ');
   return `${c.ok?'✓ ปกติ':'⚠ พบปัญหา'}${c.note?' · '+esc(c.note):''}${r?'<br>'+r:''}<br>${esc(c.by||'')} ${esc(c.at||'')} น.`}
 /* ปัญหาที่เวรก่อนหน้าพบ (ขาด/หมดอายุ/ไม่ผ่าน) → แจ้งในเวรถัดไปให้รีเช็คหรือเติม */
+/* Defib แยกเป็นแถวละเครื่อง (เครื่องที่ 1, 2) */
+const ckX=G=>G.flatMap(g=>g.id==='defib'&&g.type==='unit'&&g.items.length>1?g.items.map((it,i)=>({...g,sub:i,mn:numOf(it.n)||i+1,items:[it],name:g.name+' '+it.n})):[g]);
 function ckIssues(g,c){if(!c)return [];const R=c.rows||[],t0=today(),L=[];
   if(g.type==='tick'){R.forEach(x=>{if(!x.ok)L.push(`${x.n} มี ${x.has??0}/${x.q}`);if(x.exp){if(x.exp<t0)L.push(`${x.n} หมดอายุ ${x.exp}`);else if(x.exp<=addD(t0,30))L.push(`${x.n} ใกล้หมดอายุ ${x.exp}`)}})}
   else if(g.type==='narc')R.filter(x=>x.ok===false).forEach(x=>L.push(`${x.n} ยอดไม่ตรง (${x.eu??'-'}+${x.ed??'-'}/${x.q})`));
@@ -2180,16 +2182,16 @@ function ckIssues(g,c){if(!c)return [];const R=c.rows||[],t0=today(),L=[];
 function prevIss(g,d,s){if(g.id==='defib')return '';const p=prevOf(d,s),c0=(shOf(p.d,p.s).chk||{})[g.id],L=ckIssues(g,c0);if(!L.length)return '';
   const fixed=(shOf(d,s).chk||{})[g.id];return `<div class="previss${fixed?' done':''}">⚠️ เวร${SN[p.s]}แจ้ง${c0.by?' ('+esc(c0.by)+')':''}: ${L.map(esc).join(' · ')}${fixed?' — เวรนี้เช็คแล้ว':' — <b>รีเช็ค / เติมด้วย</b>'}</div>`}
 function renderChk(){
-  const sh=shOf(icDate,icShift),ck=sh.chk||{},ed=icEdit(),G=checksOf().filter(g=>ckOn(g,icShift));
+  const sh=shOf(icDate,icShift),ck=sh.chk||{},ed=icEdit(),G=ckX(checksOf().filter(g=>ckOn(g,icShift)));
   $('chk').innerHTML=G.map(g=>{const c=ck[g.id];
     const who=g.ic?'อินชาร์จเช็คเอง':resp(sh,g),fm=g.id==='defib'?dfLine(g):'';
     return `<div class="ckrow${c?(c.ok?' ok':' bad'):fm.ok?' ok':''}"><div class="ckl"><b>${ckName(g)}</b><small>${fm.h||''}${fm.h&&!c?'':ckSum(g,c)}${who?'<br><span class="resp">👤 '+who+'</span>':''}</small>${prevIss(g,typeof d!=='undefined'?d:icDate,typeof s!=='undefined'?s:icShift)}</div>
       <button class="btn btn-o btn-sm hbtn" data-ckh="${esc(g.id)}" title="ดูย้อนหลัง" aria-label="ดูย้อนหลัง">📜</button>${!g.ic?`<span class="ckst ${c||fm.ok?'y':'n'}">${c||fm.ok?'✓ เช็คแล้ว':'✗ ยังไม่เช็ค'}</span>`:ed?`<span class="ubtns"><button class="btn ${c?'btn-o':'btn-p'} btn-sm" data-ckg="${esc(g.id)}">${c?'✎ แก้':'เช็ค'}</button>${c?`<button class="btn btn-o btn-sm" data-ckclr="${esc(g.id)}">ล้าง</button>`:''}</span>`:''}</div>`}).join('')+
-    `<div class="note" style="padding:6px 0 0;grid-column:1/-1">เวร${SN[icShift]} ${ths(icDate)} · เช็คแล้ว ${G.filter(g=>ck[g.id]||g.id==='defib'&&dfLine(g).ok).length}/${G.length} · Defib และรถ Emergency ให้คนที่ได้รับมอบหมายเช็คในหน้า Assign</div>`}
+    `<div class="note" style="padding:6px 0 0;grid-column:1/-1">เวร${SN[icShift]} ${ths(icDate)} · เช็คแล้ว ${G.filter(g=>ck[g.id]||g.id==='defib'&&dfLine(g).ok).length}/${G.length} · Defib และรถ Emergency ให้คนที่ได้รับมอบหมายเช็คในเมนูงานของฉัน</div>`}
 async function doCheck(item,body){
   try{D.days[icDate]=await api('check',Object.assign({date:icDate,shift:icShift,item},body));toast(body.clear?'ล้างผลเช็คแล้ว':'บันทึกผลเช็คแล้ว ✓')}catch(e){toast(errMsg(e),1)}if(curSec==='today')renderToday();else if(curSec==='asg')renderAsg();else if(curSec==='work')renderWork();else renderIC()}
 const nm=id=>{const p=byId(id);return p?p.name.replace(/^(นางสาว|นาง|นาย)/,''):'?'};
-function resp(sh,g){const d=sh.duty||{};return g.type==='unit'?g.items.map((it,i)=>d[g.id+':'+i]?`${esc(it.n)}: ${esc(nm(d[g.id+':'+i]))}`:'').filter(Boolean).join(' · '):d[g.id]?esc(nm(d[g.id])):''}
+function resp(sh,g){const d=sh.duty||{};if(g.sub!=null)return d[g.id+':'+g.sub]?esc(nm(d[g.id+':'+g.sub])):'';return g.type==='unit'?g.items.map((it,i)=>d[g.id+':'+i]?`${esc(it.n)}: ${esc(nm(d[g.id+':'+i]))}`:'').filter(Boolean).join(' · '):d[g.id]?esc(nm(d[g.id])):''}
 /* Defib: อ่านจากชีทฟอร์ม */
 const DF={},dfBusy={};
 const rerenderCk=()=>{if(curSec==='ic')renderChk();else if(curSec==='today')renderToday();else if(curSec==='asg')renderAsg();else if(curSec==='work')renderWork()};
@@ -2197,7 +2199,7 @@ async function loadDF(d,s,refresh){const k=d+s;if(dfBusy[k])return;dfBusy[k]=1;t
 const numOf=x=>(String(x).match(/(\d+)(?!.*\d)/)||[])[1];
 function dfLine(g,d,s){d=d||icDate;s=s||icShift;const r=DF[d+s];if(!r||r.err&&Date.now()-r._t>20e3){if(isNear(d))loadDF(d,s);if(!r)return {h:''}}
   if(r.none)return {h:''};if(r.err)return {h:`<span style="color:#c62828">${esc(r.err)}</span><br>`};
-  const L=r.list||[],hit=g.items.map(it=>{const n=numOf(it.n);return L.filter(x=>!x.mc||g.items.length===1||numOf(x.mc)===n)});
+  const L=r.list||[],hit=g.items.map(it=>{const n=numOf(it.n);return L.filter(x=>!x.mc||(g.items.length===1&&g.sub==null)||numOf(x.mc)===n)});
   const ok=hit.every(x=>x.length);
   return {ok,h:'📋 จากฟอร์ม: '+g.items.map((it,i)=>{const x=hit[i].at(-1);return x?`✓ ${esc(it.n)} ${esc(x.t)} น.${x.by?' · '+esc(x.by):''}${x.rs?' · '+esc(x.rs):''}`:`<b style="color:#c62828">✗ ${esc(it.n)} ยังไม่พบ</b>`}).join(' · ')+` <a href="#" data-dfr="1" style="font-size:11px">↻</a><br>`}}
 $('chk').addEventListener('click',e=>{if(e.target.dataset.dfr){e.preventDefault();loadDF(icDate,icShift,true)}});
@@ -2507,7 +2509,7 @@ $('swapDay').onclick=()=>{const tm=team(),others=C().staff;
     cells([{date:icDate,staffId:a,v:vb},{date:icDate,staffId:b,v:va}],`แลกเวร ${byId(a).name} ↔ ${byId(b).name} แล้ว`)}};
 
 
-document.addEventListener('click',e=>{const b=e.target.closest('[data-ack][data-ackd]');if(!b)return;const g=checksOf().find(x=>x.id===b.dataset.ack),[d,s]=b.dataset.ackd.split('|');if(g){icDate=d;icShift=s;ckModal(g)}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ack][data-ackd]');if(!b)return;const g=checksOf().find(x=>x.id===b.dataset.ack),[d,s]=b.dataset.ackd.split('|');if(g){icDate=d;icShift=s;if(b.dataset.ackn&&g.id==='defib')defibModal(g,+b.dataset.ackn);else ckModal(g)}});
 
 /* ======================= REQUESTS ======================= */
 function renderReq(){
