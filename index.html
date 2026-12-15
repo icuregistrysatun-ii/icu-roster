@@ -695,6 +695,16 @@ details.tkx.sq>summary::-webkit-details-marker{display:none}details.tkx.sq[open]
 .nbr{grid-template-columns:128px minmax(0,1fr)}.nbh{grid-template-columns:136px 62px 62px minmax(0,1fr)}
 .nbn b{white-space:normal;overflow:visible;line-height:1.3;word-break:break-word}
 .slt2{flex-wrap:wrap!important;white-space:normal!important;row-gap:4px}.slt2 .slt{white-space:nowrap}
+/* bed split: name row on top, no wrap */
+.nbh{grid-template-columns:62px 62px minmax(0,1fr)!important}
+.nbr{display:block!important;padding:7px 10px}
+.nbn{flex-direction:row!important;align-items:center;gap:8px;border-right:0!important;padding:0 0 5px!important;margin-bottom:3px;border-bottom:1px solid #eef2f6}
+.nbn b{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis;flex:1 1 auto;min-width:0;font-size:14px}
+.nbn small{white-space:nowrap;flex:0 0 auto}
+.pkb{margin:0!important;flex:0 0 auto;white-space:nowrap}
+.nbl{padding-left:0!important}
+.atc{white-space:nowrap;max-width:100%}
+.tml select{max-width:100%}
 </style>
 </head>
 <body>
@@ -1053,7 +1063,7 @@ details.tkx.sq>summary::-webkit-details-marker{display:none}details.tkx.sq[open]
 </div>
 <div class="toast" id="toast"></div>
 <script>
-const BUILD='2026-12-15 16:49';
+const BUILD='2026-12-15 16:56';
 /* ===== ลิงก์ Apps Script ของแอปตารางเวร (ลงท้าย /exec) ===== */
 const API_URL = 'https://script.google.com/macros/s/AKfycbyuwzWGHAN6vsESulQ6ki8QEtxE4OfxdwKrKcC_X4QFBidPDSZawtjIJ4KrA3NB7Ekc/exec';
 /* ========================================================== */
@@ -2380,7 +2390,7 @@ function renderDuty(){
    const bOf=(p,A)=>beds.filter(x=>(A?dr.assignA:dr.assign)[x.key]===p.id),nR=beds.filter(x=>!dr.assign[x.key]).map(x=>bLbl(x.key)),nA=beds.filter(x=>!dr.assignA[x.key]).map(x=>bLbl(x.key));
    h+=`<div class="ml" style="margin-top:14px">🛏️ แบ่งเตียงเวร${SN[nx.s]} <small style="font-weight:400;color:var(--gray500)">RN ≤ ${bedMax({cat:'RN'})} · ผช ≤ ${bedMax({cat:'NA'})} เตียง</small></div>
    ${beds.length&&(nR.length||at.length&&nA.length)?`<div class="note" style="padding:0 0 6px">${nR.length?`ยังไม่มี RN: <b>${nR.join(', ')}</b>`:''}${at.length&&nA.length?`${nR.length?' · ':''}ยังไม่มีผช: <b>${nA.join(', ')}</b>`:''}</div>`:''}
-   <div class="nbp"><div class="nbh"><span>ชื่อ</span><span>ประเภท</span><span>เตียง</span><span>Dx</span></div>${[...rn.map(p=>[p,0]),...at.map(p=>[p,1])].map(([p,A])=>{const B=bOf(p,A);
+   <div class="nbp"><div class="nbh"><span>ประเภท</span><span>เตียง</span><span>Dx</span></div>${[...rn.map(p=>[p,0]),...at.map(p=>[p,1])].map(([p,A])=>{const B=bOf(p,A);
      return `<div class="nbr${A?' ast':''}"><div class="nbn"><b>${esc(fullN(p))}</b><small>${A?'ผช':'RN'} · ${B.length}/${bedMax(p)}</small>${ed?`<button class="pkb" data-pkb="${p.id}" data-pka="${A?1:''}">＋ เลือกเตียง</button>`:''}</div><div class="nbl">${B.map(({key,p:x})=>`<div class="nbb">${A?`<em class="acc a${parseInt(dr.acu[key])||0}">${esc(dr.acu[key]||'–')}</em>`:`<select data-acu="${esc(key)}" class="acu" ${ed?'':'disabled'}><option value="">-</option>${ACU.map(n=>`<option${String(dr.acu[key])===n?' selected':''}>${n}</option>`).join('')}</select>`}<b>${esc(bLbl(key))}</b><span>${esc(x&&x.dx||'')}</span></div>`).join('')||'<div class="note" style="padding:4px 0">ยังไม่มีเตียง</div>'}</div></div>`}).join('')||'<div class="note">ยังไม่มีคนในเวรถัดไป</div>'}</div>${ed&&tm.length?'<div class="acts" style="margin-top:10px"><button class="btn btn-p btn-sm" id="nbAuto">⚡ แบ่งเตียงอัตโนมัติ</button><button class="btn btn-o btn-sm" id="bedClr">↺ ยกเลิกการแบ่งเตียง</button></div>':''}`}
   if(ed&&!dr.dirty&&sh.dutyBy)h+=`<div class="note" style="padding:8px 0 0">✏️ แก้ไขได้ — เปลี่ยนชื่อในช่องด้านบนแล้วกดบันทึกอีกครั้ง</div>`;
   h+=`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">${ed?`<span style="flex:1"></span>${dr.dirty?'<button class="btn btn-o btn-sm" id="dutyX">↺ ยกเลิกที่ยังไม่บันทึก</button>':(Object.keys(sh.duty||{}).length||Object.keys(sh.assign||{}).length||Object.keys(sh.assignA||{}).length)?'<button class="btn btn-o btn-sm" id="dutyClr" style="color:#c62828;border-color:#ef9a9a">🗑️ ล้าง assign เวรนี้</button>':''}<button class="btn btn-p btn-sm" id="dutySave" ${dr.dirty?'':'disabled'}>💾 บันทึก assign เวร${SN[nx.s]}</button>`:''}</div>`;
