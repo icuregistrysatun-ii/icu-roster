@@ -688,6 +688,13 @@ details.tkx.sq>summary::-webkit-details-marker{display:none}details.tkx.sq[open]
 .bch.on{background:#1565c0;border-color:#1565c0}.bch.on b,.bch.on small{color:#fff}
 .bch.oth{background:#f5f5f5;border-style:dashed}.bch.oth small{color:#e65100}
 .tmd .spbtn{margin-top:3px;font-size:12.5px}.spbtn i{font-style:normal;color:#e65100;font-size:11px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;margin:10px 0}
+.acts details.tkx.sq{margin:0}.acts details.tkx.sq[open]{flex-basis:100%}
+.acts .btn{min-height:38px}
+.atc.undo{border-color:#ffab91;color:#bf360c;background:#fbe9e7}
+.nbr{grid-template-columns:128px minmax(0,1fr)}.nbh{grid-template-columns:136px 62px 62px minmax(0,1fr)}
+.nbn b{white-space:normal;overflow:visible;line-height:1.3;word-break:break-word}
+.slt2{flex-wrap:wrap!important;white-space:normal!important;row-gap:4px}.slt2 .slt{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -1046,7 +1053,7 @@ details.tkx.sq>summary::-webkit-details-marker{display:none}details.tkx.sq[open]
 </div>
 <div class="toast" id="toast"></div>
 <script>
-const BUILD='2026-12-15 16:23';
+const BUILD='2026-12-15 16:41';
 /* ===== ลิงก์ Apps Script ของแอปตารางเวร (ลงท้าย /exec) ===== */
 const API_URL = 'https://script.google.com/macros/s/AKfycbyuwzWGHAN6vsESulQ6ki8QEtxE4OfxdwKrKcC_X4QFBidPDSZawtjIJ4KrA3NB7Ekc/exec';
 /* ========================================================== */
@@ -2323,11 +2330,13 @@ $('chk').addEventListener('click',e=>{if(e.target.dataset.dfr){e.preventDefault(
 const dutyDr={};
 // เวรเช้าวันทำการ: หัวหน้าแผนก + รองหัวหน้า (อินชาร์จ) ไม่รับเตียง
 const noBed=(d,s,team)=>[team&&team.HEAD,s==='M'&&isWorkDay(d)?icOf(d,s):null].filter(Boolean);
+const fullN=p=>p?String(p.name||'').replace(/^(นางสาว|นาง|นาย|น\.ส\.|ว่าที่ร้อยตรี|ว่าที่ ร\.ต\.)\s*/,''):'';
+const attLog=(k,v)=>{const K='attlog_'+k;try{if(v!==undefined){sessionStorage.setItem(K,JSON.stringify(v));return v}return JSON.parse(sessionStorage.getItem(K)||'[]')}catch(e){return []}};
 const bLbl=k=>{const b=String(k).replace(/^HN:/,'');return /^\d/.test(b)?'ICU'+b:b};
 const spD=(dr,sl)=>dr.spx[sl.k]!=null?dr.spx[sl.k]:(sl.sp||''),cpD=(dr,sl)=>dr.cprx[sl.k]!=null?dr.cprx[sl.k]:(sl.cpr||'');
 function curDr(){const nx=nextOf(icDate,icShift);return {nx,dr:dutyDr[nx.d+nx.s]}}
 function spEdit(key,edit){const {nx,dr}=curDr(),sl=teamOf().find(x=>x.k===key);if(!dr||!sl)return;const sh=shOf(nx.d,nx.s),ed=(isAdmin()||isNear(nx.d))&&(!sh.lock||isAdmin())&&isShiftICp(nx.d,nx.s);
-  const pid=key==='IC'?icOf(nx.d,nx.s):dr.team[key],c=cpD(dr,sl),v=spD(dr,sl),t=`📝 หน้าที่พิเศษ · ${slN(sl)}${pid?' · '+short(byId(pid)):''}`;
+  const pid=key==='IC'?icOf(nx.d,nx.s):dr.team[key],c=cpD(dr,sl),v=spD(dr,sl),t=`📝 หน้าที่พิเศษ · ${slN(sl)}${pid?' · '+fullN(byId(pid)):''}`;
   if(!edit)return openModal(t,`${c?`<div class="cprl" style="font-size:14px;margin-bottom:8px">🚨 CPR / อัคคีภัย: ${esc(c).replace(/\n/g,' · ')}</div>`:''}${v.trim()?`<ul class="spl">${v.split('\n').filter(x=>x.trim()).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<div class="note">ยังไม่มีหน้าที่พิเศษ</div>'}${ed?'<button class="btn btn-o" id="spEd" style="width:100%;margin-top:12px">✏️ แก้ไข</button>':''}`),ed&&($('spEd').onclick=()=>spEdit(key,1));
   openModal(t,`<div class="fg"><label for="spC">🚨 CPR / อัคคีภัย (บรรทัดละ 1 ข้อ)</label><textarea id="spC" class="spx" rows="${Math.max(2,c.split('\n').length)}">${esc(c)}</textarea></div>
     <div class="fg"><label for="spT">📌 หน้าที่พิเศษ (บรรทัดละ 1 ข้อ)</label><textarea id="spT" class="spx" rows="${Math.max(3,v.split('\n').length+1)}">${esc(v)}</textarea></div>
@@ -2337,18 +2346,18 @@ function spEdit(key,edit){const {nx,dr}=curDr(),sl=teamOf().find(x=>x.k===key);i
   $('spRs').onclick=()=>{delete dr.cprx[key];delete dr.spx[key];dr.dirty=dr.bd=true;closeModal();renderDuty()}}
 function bedPick(pid,A){const {nx,dr}=curDr();if(!dr)return;const p=byId(pid),M=A?dr.assignA:dr.assign,beds=bedList(),mx=bedMax(p);
   const draw=()=>{const n=beds.filter(x=>M[x.key]===pid).length;
-    openModal(`เลือกเตียง · ${short(p)} (${A?'ผช':'RN'})`,`<div class="note" style="padding:0 0 8px">เลือกแล้ว <b>${n}</b> / ${mx} เตียง · กดอีกครั้งเพื่อเอาออก · เตียงที่มีชื่อคนอื่น กดเพื่อย้ายมาให้คนนี้</div>
-      <div class="bpk">${beds.map(({key,p:x})=>{const cur=M[key],me=cur===pid,o=cur&&!me;return `<button class="bch${me?' on':''}${o?' oth':''}" data-bk="${esc(key)}"><b>${esc(bLbl(key))}</b><small>${o?esc(short(byId(cur))):esc(String(x&&x.dx||'ว่าง').slice(0,18))}</small></button>`}).join('')||'<div class="note">ไม่มีเตียง</div>'}</div>
+    openModal(`เลือกเตียง · ${fullN(p)} (${A?'ผช':'RN'})`,`<div class="note" style="padding:0 0 8px">เลือกแล้ว <b>${n}</b> / ${mx} เตียง · กดอีกครั้งเพื่อเอาออก · เตียงที่มีชื่อคนอื่น กดเพื่อย้ายมาให้คนนี้</div>
+      <div class="bpk">${beds.map(({key,p:x})=>{const cur=M[key],me=cur===pid,o=cur&&!me;return `<button class="bch${me?' on':''}${o?' oth':''}" data-bk="${esc(key)}"><b>${esc(bLbl(key))}</b><small>${o?esc(fullN(byId(cur))):esc(String(x&&x.dx||'ว่าง').slice(0,18))}</small></button>`}).join('')||'<div class="note">ไม่มีเตียง</div>'}</div>
       <button class="btn btn-p" id="bpOk" style="width:100%;margin-top:12px">✓ เสร็จ</button>`);
     $('bpOk').onclick=()=>closeModal();
-    $('mBody').querySelectorAll('[data-bk]').forEach(b=>b.onclick=()=>{const k=b.dataset.bk;if(M[k]===pid)delete M[k];else{if(n>=mx)return toast(`${short(p)} ครบ ${mx} เตียงแล้ว`,1);M[k]=pid}dr.dirty=dr.bd=true;renderDuty();draw()})};
+    $('mBody').querySelectorAll('[data-bk]').forEach(b=>b.onclick=()=>{const k=b.dataset.bk;if(M[k]===pid)delete M[k];else{if(n>=mx)return toast(`${fullN(p)} ครบ ${mx} เตียงแล้ว`,1);M[k]=pid}dr.dirty=dr.bd=true;renderDuty();draw()})};
   draw()}
 function renderDuty(){
   const nx=nextOf(icDate,icShift),k=nx.d+nx.s,sh=shOf(nx.d,nx.s),ed=(isAdmin()||isNear(nx.d))&&(!sh.lock||isAdmin())&&isShiftICp(nx.d,nx.s);
   if(!dutyDr[k]||!dutyDr[k].dirty)dutyDr[k]={duty:{...(sh.duty||{})},assign:{...(sh.assign||{})},assignA:{...(sh.assignA||{})},team:{...(sh.team||{})},brk:{...(sh.brk||{})},acu:{...(sh.acu||{})},spx:{...(sh.spx||{})},cprx:{...(sh.cprx||{})},dirty:false,bd:false};
   const dr=dutyDr[k],onS=C().staff.filter(p=>has(val(p.id,nx.d),nx.s)),abs=p=>absent(cfDate(nx.d,p.id),nx.s),tm=onS.filter(p=>nurse(p)&&!abs(p)),T=tasksOf();
   {const gone=new Set(onS.filter(abs).map(p=>p.id)),rm=new Set();[dr.team,dr.assign,dr.assignA,dr.duty].forEach(M=>Object.keys(M).forEach(x=>{if(gone.has(M[x])){rm.add(M[x]);delete M[x]}}));
-   if(rm.size){dr.dirty=dr.bd=true;setTimeout(()=>toast(`เอา ${[...rm].map(i=>short(byId(i))).join(', ')} ออกจากทีม/เตียงแล้ว (ไม่ได้ขึ้นเวร) — กดบันทึก`,1),50)}}
+   if(rm.size){dr.dirty=dr.bd=true;setTimeout(()=>toast(`เอา ${[...rm].map(i=>fullN(byId(i))).join(', ')} ออกจากทีม/เตียงแล้ว (ไม่ได้ขึ้นเวร) — กดบันทึก`,1),50)}}
   $('dutyT').textContent=`มอบหมายงานเวร${SN[nx.s]} ${ths(nx.d)}`;
   const opt=sel=>'<option value="">— ยังไม่มอบหมาย —</option>'+tm.map(p=>`<option value="${p.id}"${p.id===sel?' selected':''}>${esc(p.name)} (${esc(posLbl(p))})</option>`).join('');
   const as=sh.assign||{},asA=sh.assignA||{},bp={};[as,asA].forEach(M=>Object.keys(M).forEach(b=>{(bp[M[b]]=bp[M[b]]||[]).push(b.replace(/^HN:/,''))}));
@@ -2358,23 +2367,23 @@ function renderDuty(){
   h+=`<div class="note" style="padding:0 0 8px">ทีมเวร${SN[nx.s]} ${tm.length} คน${nic?` · ★ อินชาร์จ ${esc(byId(nic).name)}`:''}${sh.dutyBy?` · มอบหมายล่าสุดโดย ${esc(sh.dutyBy.by)} ${esc(sh.dutyBy.at)} น.`:''}</div>`;
   if(canConfirm(nx.d)||onS.some(abs)){const cf=canConfirm(nx.d);
     h+=`<div class="ml">🙋 คนขึ้นเวร${SN[nx.s]} <small style="font-weight:400;color:var(--gray500)">${cf?'กดชื่อเพื่อระบุ ตัดออฟ / ลา — จะขึ้นในสรุปยอด':''}</small></div><div class="atl">${onS.map(p=>{const x=cfDate(nx.d,p.id)[nx.s],a=x&&x!=='ok',ot=toks(val(p.id,nx.d)).some(t=>info(t).b===nx.s&&info(t).k==='ot');
-      return `<button class="atc${a?' ab':''}" ${cf?`data-abs="${p.id}"`:'disabled'}>${esc(short(p))}${ot?' <i>OT</i>':''}${a?`<small>${esc(rsnLbl(x))}</small>`:''}</button>`}).join('')}${cf?'<button class="atc add" data-addx="1">＋ เพิ่มคนขึ้นเวร</button>':''}</div>`}
+      return `<button class="atc${a?' ab':''}" ${cf?`data-abs="${p.id}"`:'disabled'}>${esc(fullN(p))}${ot?' <i>OT</i>':''}${a?`<small>${esc(rsnLbl(x))}</small>`:''}</button>`}).join('')}${cf?'<button class="atc add" data-addx="1">＋ เพิ่มคนขึ้นเวร</button>':''}${cf&&attLog(nx.d+nx.s).length?'<button class="atc undo" id="attUndo">↺ ยกเลิกการแก้ไข</button>':''}</div>`}
   {const S=slotsFor(nx.d,nx.s),used=Object.values(dr.team),tl=t=>(T.find(x=>x.k===t)||{}).label||t;let cur='';
    h+=`<div class="ml" style="margin-top:6px">👥 ทีมและหน้าที่ (ตามใบมอบหมายงาน)</div><div class="tmt">${S.map(sl=>{const hd=sl.team!==cur?(cur=sl.team,`<div class="tmh">${esc(sl.team)}${sl.beds?` <small>เตียง ${esc(sl.beds)}</small>`:''}</div>`):'',pid=sl.k==='IC'?nic:dr.team[sl.k],L=sl.role==='ANY'?C().staff.filter(p=>has(val(p.id,nx.d),nx.s)):tm.filter(p=>sl.role==='AST'?isAst(p):!isAst(p));
-     return hd+`<div class="tmr"><div class="tml"><b>${esc(sl.lbl||(sl.role==='AST'?'ผู้ช่วย':'สมาชิก'))}</b>${sl.k==='IC'?`<div class="note" style="padding:0">★ ${pid?esc(short(byId(pid))):'ยังไม่ assign'}</div>`:`<select data-slot="${sl.k}" ${ed?'':'disabled'}><option value="">— ว่าง —</option>${L.map(p=>`<option value="${p.id}"${p.id===pid?' selected':''}${used.includes(p.id)&&p.id!==pid?' disabled':''}>${esc(short(p))}</option>`).join('')}</select>`}
+     return hd+`<div class="tmr"><div class="tml"><b>${esc(sl.lbl||(sl.role==='AST'?'ผู้ช่วย':'สมาชิก'))}</b>${sl.k==='IC'?`<div class="note" style="padding:0">★ ${pid?esc(fullN(byId(pid))):'ยังไม่ assign'}</div>`:`<select data-slot="${sl.k}" ${ed?'':'disabled'}><option value="">— ว่าง —</option>${L.map(p=>`<option value="${p.id}"${p.id===pid?' selected':''}${used.includes(p.id)&&p.id!==pid?' disabled':''}>${esc(fullN(p))}</option>`).join('')}</select>`}
        </div>
        <div class="tmd">${(()=>{const c=cpD(dr,sl),v=spD(dr,sl);return `${c?`<div class="cpr">🚨 ${esc(c).replace(/\n/g,' · ')}</div>`:''}<button class="spbtn" data-spe="${sl.k}">📝 หน้าที่พิเศษ${(dr.spx[sl.k]!=null||dr.cprx[sl.k]!=null)?' <i>(แก้แล้ว)</i>':''}</button>`})()}${(sl.tasks||[]).length?`<div class="tkc">${sl.tasks.map(t=>`<span>✅ ${esc(tl(t))}</span>`).join('')}</div>`:''}</div></div>`}).join('')}</div>`;
-   const free=tm.filter(p=>p.id!==nic&&!used.includes(p.id));if(free.length)h+=`<div class="note" style="padding:4px 0 8px">ยังไม่ได้ลงทีม: ${free.map(p=>esc(short(p))).join(', ')}</div>`;}
-  h+=`<details class="tkx sq"><summary>✏️ แก้ไขงานเช็ค</summary><div class="dgrid">${T.map(t=>`<label class="drow"><span>${esc(t.label)}</span><select data-duty="${esc(t.k)}" ${ed?'':'disabled'}>${opt(dr.duty[t.k])}</select></label>`).join('')}</div></details>`;
+   const free=tm.filter(p=>p.id!==nic&&!used.includes(p.id));if(free.length)h+=`<div class="note" style="padding:4px 0 8px">ยังไม่ได้ลงทีม: ${free.map(p=>esc(fullN(p))).join(', ')}</div>`;}
+  h+=`<div class="acts">${ed&&tm.length?'<button class="btn btn-p btn-sm" id="allAuto">⚡ จัดทีมอัตโนมัติ</button><button class="btn btn-o btn-sm" id="teamClr">↺ ยกเลิกการจัดทีม</button>':''}<details class="tkx sq"><summary>✏️ แก้ไขงานเช็ค</summary><div class="dgrid">${T.map(t=>`<label class="drow"><span>${esc(t.label)}</span><select data-duty="${esc(t.k)}" ${ed?'':'disabled'}>${opt(dr.duty[t.k])}</select></label>`).join('')}</div></details></div>`;
   {const nob=noBed(nx.d,nx.s,dr.team),beds=bedList(),S2=slotsFor(nx.d,nx.s),so=p=>{const i=S2.findIndex(x=>dr.team[x.k]===p.id);return i<0?99:i};
    const rn=tm.filter(p=>!isAst(p)&&!nob.includes(p.id)).sort((a,b)=>so(a)-so(b)),at=tm.filter(p=>isAst(p)&&!nob.includes(p.id)).sort((a,b)=>so(a)-so(b));
    const bOf=(p,A)=>beds.filter(x=>(A?dr.assignA:dr.assign)[x.key]===p.id),nR=beds.filter(x=>!dr.assign[x.key]).map(x=>bLbl(x.key)),nA=beds.filter(x=>!dr.assignA[x.key]).map(x=>bLbl(x.key));
    h+=`<div class="ml" style="margin-top:14px">🛏️ แบ่งเตียงเวร${SN[nx.s]} <small style="font-weight:400;color:var(--gray500)">RN ≤ ${bedMax({cat:'RN'})} · ผช ≤ ${bedMax({cat:'NA'})} เตียง</small></div>
    ${beds.length&&(nR.length||at.length&&nA.length)?`<div class="note" style="padding:0 0 6px">${nR.length?`ยังไม่มี RN: <b>${nR.join(', ')}</b>`:''}${at.length&&nA.length?`${nR.length?' · ':''}ยังไม่มีผช: <b>${nA.join(', ')}</b>`:''}</div>`:''}
    <div class="nbp"><div class="nbh"><span>ชื่อ</span><span>ประเภท</span><span>เตียง</span><span>Dx</span></div>${[...rn.map(p=>[p,0]),...at.map(p=>[p,1])].map(([p,A])=>{const B=bOf(p,A);
-     return `<div class="nbr${A?' ast':''}"><div class="nbn"><b>${esc(short(p))}</b><small>${A?'ผช':'RN'} · ${B.length}/${bedMax(p)}</small>${ed?`<button class="pkb" data-pkb="${p.id}" data-pka="${A?1:''}">＋ เลือกเตียง</button>`:''}</div><div class="nbl">${B.map(({key,p:x})=>`<div class="nbb">${A?`<em class="acc a${parseInt(dr.acu[key])||0}">${esc(dr.acu[key]||'–')}</em>`:`<select data-acu="${esc(key)}" class="acu" ${ed?'':'disabled'}><option value="">-</option>${ACU.map(n=>`<option${String(dr.acu[key])===n?' selected':''}>${n}</option>`).join('')}</select>`}<b>${esc(bLbl(key))}</b><span>${esc(x&&x.dx||'')}</span></div>`).join('')||'<div class="note" style="padding:4px 0">ยังไม่มีเตียง</div>'}</div></div>`}).join('')||'<div class="note">ยังไม่มีคนในเวรถัดไป</div>'}</div>`}
+     return `<div class="nbr${A?' ast':''}"><div class="nbn"><b>${esc(fullN(p))}</b><small>${A?'ผช':'RN'} · ${B.length}/${bedMax(p)}</small>${ed?`<button class="pkb" data-pkb="${p.id}" data-pka="${A?1:''}">＋ เลือกเตียง</button>`:''}</div><div class="nbl">${B.map(({key,p:x})=>`<div class="nbb">${A?`<em class="acc a${parseInt(dr.acu[key])||0}">${esc(dr.acu[key]||'–')}</em>`:`<select data-acu="${esc(key)}" class="acu" ${ed?'':'disabled'}><option value="">-</option>${ACU.map(n=>`<option${String(dr.acu[key])===n?' selected':''}>${n}</option>`).join('')}</select>`}<b>${esc(bLbl(key))}</b><span>${esc(x&&x.dx||'')}</span></div>`).join('')||'<div class="note" style="padding:4px 0">ยังไม่มีเตียง</div>'}</div></div>`}).join('')||'<div class="note">ยังไม่มีคนในเวรถัดไป</div>'}</div>${ed&&tm.length?'<div class="acts" style="margin-top:10px"><button class="btn btn-p btn-sm" id="nbAuto">⚡ แบ่งเตียงอัตโนมัติ</button><button class="btn btn-o btn-sm" id="bedClr">↺ ยกเลิกการแบ่งเตียง</button></div>':''}`}
   if(ed&&!dr.dirty&&sh.dutyBy)h+=`<div class="note" style="padding:8px 0 0">✏️ แก้ไขได้ — เปลี่ยนชื่อในช่องด้านบนแล้วกดบันทึกอีกครั้ง</div>`;
-  h+=`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">${ed&&tm.length?`<button class="btn btn-p btn-sm" id="allAuto">⚡ จัดทีมอัตโนมัติ</button>`:''}${ed?`<span style="flex:1"></span>${dr.dirty?'<button class="btn btn-o btn-sm" id="dutyX">↺ ยกเลิกที่ยังไม่บันทึก</button>':(Object.keys(sh.duty||{}).length||Object.keys(sh.assign||{}).length||Object.keys(sh.assignA||{}).length)?'<button class="btn btn-o btn-sm" id="dutyClr" style="color:#c62828;border-color:#ef9a9a">🗑️ ล้าง assign เวรนี้</button>':''}<button class="btn btn-p btn-sm" id="dutySave" ${dr.dirty?'':'disabled'}>💾 บันทึก assign เวร${SN[nx.s]}</button>`:''}</div>`;
+  h+=`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">${ed?`<span style="flex:1"></span>${dr.dirty?'<button class="btn btn-o btn-sm" id="dutyX">↺ ยกเลิกที่ยังไม่บันทึก</button>':(Object.keys(sh.duty||{}).length||Object.keys(sh.assign||{}).length||Object.keys(sh.assignA||{}).length)?'<button class="btn btn-o btn-sm" id="dutyClr" style="color:#c62828;border-color:#ef9a9a">🗑️ ล้าง assign เวรนี้</button>':''}<button class="btn btn-p btn-sm" id="dutySave" ${dr.dirty?'':'disabled'}>💾 บันทึก assign เวร${SN[nx.s]}</button>`:''}</div>`;
   $('duty').innerHTML=h;
 }
 $('duty').addEventListener('change',e=>{if(e.target.id==='nxIc'){const nx=nextOf(icDate,icShift),v=e.target.value;return cells([{date:nx.d,icShift:nx.s,staffId:v||null}],v?`assign ${byId(v).name} เป็นอินชาร์จเวร${SN[nx.s]}แล้ว`:'ยกเลิกอินชาร์จเวรถัดไปแล้ว')}
@@ -2388,12 +2397,19 @@ $('duty').addEventListener('change',e=>{if(e.target.id==='nxIc'){const nx=nextOf
 $('duty').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const nx=nextOf(icDate,icShift),k=nx.d+nx.s,dr=dutyDr[k];
   if(b.dataset.gox){if(dirtyIC())return toast('มีการแก้ไขที่ยังไม่บันทึก — กดบันทึกหรือยกเลิกก่อน',1);const[d,s]=b.dataset.gox.split('|');icTab='pt';return goShift(d,s)}
   if(b.id==='dutyX'){delete dutyDr[k];return renderDuty()}
+  if(b.id==='teamClr'){if(!Object.keys(dr.team).length)return toast('ยังไม่ได้จัดทีม');dr.team={};const ic=icOf(nx.d,nx.s);dr.duty={};teamOf().filter(x=>x.k==='IC').forEach(x=>(x.tasks||[]).forEach(t=>{if(ic)dr.duty[t]=ic}));dr.dirty=dr.bd=true;renderDuty();return toast('ยกเลิกการจัดทีมแล้ว — กดบันทึกเพื่อยืนยัน')}
+  if(b.id==='bedClr'){dr.assign={};dr.assignA={};dr.dirty=dr.bd=true;renderDuty();return toast('ยกเลิกการแบ่งเตียงแล้ว — กดบันทึกเพื่อยืนยัน')}
+  if(b.id==='attUndo'){const L=attLog(k);if(!L.length)return;b.disabled=true;
+    const cf=L.filter(x=>x.t==='cf'),ce=L.filter(x=>x.t==='cell'),seen=new Set(),it=[],cs=[];
+    cf.forEach(x=>{if(!seen.has('c'+x.id)){seen.add('c'+x.id);it.push({staffId:x.id,shift:nx.s,status:x.prev||''})}});
+    ce.forEach(x=>{if(!seen.has('v'+x.id)){seen.add('v'+x.id);cs.push({date:nx.d,staffId:x.id,v:x.prev})}});
+    attLog(k,[]);if(it.length)await confirmItems(nx.d,it,'ยกเลิกการแก้ไขคนขึ้นเวรแล้ว');if(cs.length)await cells(cs,'ยกเลิกการเพิ่มคนขึ้นเวรแล้ว');return renderIC()}
   if(b.dataset.spe)return spEdit(b.dataset.spe);
   if(b.dataset.pkb)return bedPick(b.dataset.pkb,!!b.dataset.pka);
-  if(b.dataset.abs)return reasonModal(nx.d,b.dataset.abs,nx.s,()=>renderIC());
+  if(b.dataset.abs){const id=b.dataset.abs;attLog(k,[...attLog(k),{t:'cf',id,prev:cfDate(nx.d,id)[nx.s]||''}]);return reasonModal(nx.d,id,nx.s,()=>renderIC())}
   if(b.dataset.addx){const cs=candidates(C().staff.filter(p=>has(val(p.id,nx.d),nx.s)).map(p=>p.id),nx.d,nx.s);
     openModal(`เพิ่มคนขึ้นเวร${SN[nx.s]} · ${ths(nx.d)}`,pickList(cs));
-    $('mBody').querySelectorAll('[data-pick]').forEach(x=>x.onclick=()=>{const q=byId(x.dataset.pick),t=codeFor(nx.s,$('repK').value,q.cat);cells([{date:nx.d,staffId:q.id,v:addTok(val(q.id,nx.d),t,nx.s)}],`เพิ่ม ${q.name} ขึ้นเวร${SN[nx.s]}แล้ว (${t})`)});return}
+    $('mBody').querySelectorAll('[data-pick]').forEach(x=>x.onclick=()=>{const q=byId(x.dataset.pick),t=codeFor(nx.s,$('repK').value,q.cat);attLog(k,[...attLog(k),{t:'cell',id:q.id,prev:val(q.id,nx.d)}]);cells([{date:nx.d,staffId:q.id,v:addTok(val(q.id,nx.d),t,nx.s)}],`เพิ่ม ${q.name} ขึ้นเวร${SN[nx.s]}แล้ว (${t})`)});return}
   if(b.id==='dutyAuto'){const tm=C().staff.filter(p=>nurse(p)&&p.cat!=='PA'&&has(val(p.id,nx.d),nx.s)),ic=icOf(nx.d,nx.s),o=[...tm.filter(p=>p.id!==ic),...tm.filter(p=>p.id===ic)];if(!o.length)return toast('ยังไม่มีพยาบาลในเวรถัดไป',1);
     dr.duty={};tasksOf().forEach((t,i)=>dr.duty[t.k]=o[i%o.length].id);dr.dirty=true;renderDuty();return toast('แบ่งงานแล้ว — ตรวจแล้วกดบันทึก')}
   if(b.id==='allAuto'){const all=C().staff.filter(p=>nurse(p)&&p.cat!=='PA'&&p.cat!=='CL'&&has(val(p.id,nx.d),nx.s)&&!absent(cfDate(nx.d,p.id),nx.s)),ic=icOf(nx.d,nx.s),S=slotsFor(nx.d,nx.s).filter(x=>x.k!=='IC'),used=new Set([ic,...Object.values(dr.team)]);
@@ -2406,7 +2422,7 @@ $('duty').addEventListener('click',async e=>{const b=e.target.closest('button');
     teamOf().forEach(x=>(x.tasks||[]).forEach(t=>{const v=x.k==='IC'?ic:dr.team[x.k];if(v)dr.duty[t]=v}));
     const rest=all.filter(p=>!used.has(p.id));dr.dirty=dr.bd=true;
     if(!Object.keys(dr.team).length){renderDuty();return toast('ยังไม่มีพยาบาลในเวรถัดไป',1)}
-    b.id='nbAuto';miss=rest.length;if(miss)toast('คนที่ยังไม่ได้ลงทีม: '+rest.map(p=>short(p)).join(', '),1)}
+    renderDuty();miss=rest.length;return toast(miss?'จัดทีมแล้ว — ยังไม่ได้ลงทีม: '+rest.map(p=>short(p)).join(', '):'จัดทีมแล้ว — ตรวจแล้วกดบันทึก',miss?1:0)}
   if(b.id==='nbAuto'&&Object.keys(dr.team).length){const beds=bedList().map(x=>x.key),S=slotsFor(nx.d,nx.s),teams=[...new Set(S.filter(x=>x.beds).map(x=>x.team))];dr.assign={};dr.assignA={};let left=[];
     teams.forEach(tn=>{const sp=S.find(x=>x.team===tn).beds,TB=beds.filter(k=>bedSpec(sp,k)),R=S.filter(x=>x.team===tn&&x.role!=='AST'&&dr.team[x.k]).map(x=>byId(dr.team[x.k])),A=S.filter(x=>x.team===tn&&x.role==='AST'&&dr.team[x.k]).map(x=>byId(dr.team[x.k]));
       const split=(P,M)=>{if(!P.length){left=left.concat(TB);return}let st=0;P.forEach((p,j)=>{const c=Math.min(bedMax(p),Math.floor(TB.length/P.length)+(j<TB.length%P.length?1:0));TB.slice(st,st+c).forEach(k=>M[k]=p.id);st+=c});if(st<TB.length&&M===dr.assign)left=left.concat(TB.slice(st))};
