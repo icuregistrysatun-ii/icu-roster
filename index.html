@@ -705,6 +705,22 @@ details.tkx.sq>summary::-webkit-details-marker{display:none}details.tkx.sq[open]
 .nbl{padding-left:0!important}
 .atc{white-space:nowrap;max-width:100%}
 .tml select{max-width:100%}
+/* bed split table: ชื่อ | ประเภท | เตียง | Dx */
+.nbp{overflow:hidden}
+table.nbt2{width:100%;border-collapse:collapse;font-size:13px;table-layout:auto}
+.nbt2 th{background:#f1f6fb;color:#546e7a;font-size:12px;font-weight:700;text-align:left;padding:6px 6px;white-space:nowrap}
+.nbt2 td{padding:4px 6px;border-top:1px dashed #eef2f6;vertical-align:middle}
+.nbt2 tr.pfirst td{border-top:1px solid #dde6ef}
+.nbt2 tr.ast td{background:#fffdf6}
+.nbn2{white-space:nowrap;vertical-align:top!important;border-right:1.5px solid #e3eaf2;width:1%}
+.nbn2 b{font-size:13.5px;white-space:nowrap}
+.nbm{display:flex;align-items:center;gap:6px;margin-top:3px}.nbm small{color:#78909c;font-size:11.5px}
+.nbt2 .pkb{padding:2px 6px;font-size:11.5px}
+.c-ac{width:1%;white-space:nowrap}.c-ac select.acu{width:54px;padding:2px;font-size:12.5px}.c-ac .acc{display:inline-block;min-width:30px;text-align:center}
+.c-bd{width:1%;white-space:nowrap;font-weight:700;color:#0d47a1}
+.c-dx{max-width:0;width:100%}.c-dx span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#455a64}
+.nbe{color:#90a4ae;font-size:12.5px}
+.nbn2 b{font-size:13px}.c-ac select.acu{width:50px}
 </style>
 </head>
 <body>
@@ -1063,7 +1079,7 @@ details.tkx.sq>summary::-webkit-details-marker{display:none}details.tkx.sq[open]
 </div>
 <div class="toast" id="toast"></div>
 <script>
-const BUILD='2026-12-15 16:56';
+const BUILD='2026-12-15 17:02';
 /* ===== ลิงก์ Apps Script ของแอปตารางเวร (ลงท้าย /exec) ===== */
 const API_URL = 'https://script.google.com/macros/s/AKfycbyuwzWGHAN6vsESulQ6ki8QEtxE4OfxdwKrKcC_X4QFBidPDSZawtjIJ4KrA3NB7Ekc/exec';
 /* ========================================================== */
@@ -2390,8 +2406,10 @@ function renderDuty(){
    const bOf=(p,A)=>beds.filter(x=>(A?dr.assignA:dr.assign)[x.key]===p.id),nR=beds.filter(x=>!dr.assign[x.key]).map(x=>bLbl(x.key)),nA=beds.filter(x=>!dr.assignA[x.key]).map(x=>bLbl(x.key));
    h+=`<div class="ml" style="margin-top:14px">🛏️ แบ่งเตียงเวร${SN[nx.s]} <small style="font-weight:400;color:var(--gray500)">RN ≤ ${bedMax({cat:'RN'})} · ผช ≤ ${bedMax({cat:'NA'})} เตียง</small></div>
    ${beds.length&&(nR.length||at.length&&nA.length)?`<div class="note" style="padding:0 0 6px">${nR.length?`ยังไม่มี RN: <b>${nR.join(', ')}</b>`:''}${at.length&&nA.length?`${nR.length?' · ':''}ยังไม่มีผช: <b>${nA.join(', ')}</b>`:''}</div>`:''}
-   <div class="nbp"><div class="nbh"><span>ประเภท</span><span>เตียง</span><span>Dx</span></div>${[...rn.map(p=>[p,0]),...at.map(p=>[p,1])].map(([p,A])=>{const B=bOf(p,A);
-     return `<div class="nbr${A?' ast':''}"><div class="nbn"><b>${esc(fullN(p))}</b><small>${A?'ผช':'RN'} · ${B.length}/${bedMax(p)}</small>${ed?`<button class="pkb" data-pkb="${p.id}" data-pka="${A?1:''}">＋ เลือกเตียง</button>`:''}</div><div class="nbl">${B.map(({key,p:x})=>`<div class="nbb">${A?`<em class="acc a${parseInt(dr.acu[key])||0}">${esc(dr.acu[key]||'–')}</em>`:`<select data-acu="${esc(key)}" class="acu" ${ed?'':'disabled'}><option value="">-</option>${ACU.map(n=>`<option${String(dr.acu[key])===n?' selected':''}>${n}</option>`).join('')}</select>`}<b>${esc(bLbl(key))}</b><span>${esc(x&&x.dx||'')}</span></div>`).join('')||'<div class="note" style="padding:4px 0">ยังไม่มีเตียง</div>'}</div></div>`}).join('')||'<div class="note">ยังไม่มีคนในเวรถัดไป</div>'}</div>${ed&&tm.length?'<div class="acts" style="margin-top:10px"><button class="btn btn-p btn-sm" id="nbAuto">⚡ แบ่งเตียงอัตโนมัติ</button><button class="btn btn-o btn-sm" id="bedClr">↺ ยกเลิกการแบ่งเตียง</button></div>':''}`}
+   <div class="nbp"><table class="nbt2"><thead><tr><th>ชื่อ</th><th>ประเภท</th><th>เตียง</th><th>Dx</th></tr></thead><tbody>${[...rn.map(p=>[p,0]),...at.map(p=>[p,1])].map(([p,A])=>{const B=bOf(p,A),n=Math.max(1,B.length);
+     const nm=`<td class="nbn2" rowspan="${n}"><b>${esc(fullN(p))}</b><div class="nbm"><small>${A?'ผช':'RN'} · ${B.length}/${bedMax(p)}</small>${ed?`<button class="pkb" data-pkb="${p.id}" data-pka="${A?1:''}">＋ เตียง</button>`:''}</div></td>`;
+     if(!B.length)return `<tr class="${A?'ast':''} pfirst">${nm}<td colspan="3" class="nbe">ยังไม่มีเตียง</td></tr>`;
+     return B.map(({key,p:x},i)=>`<tr class="${A?'ast':''}${i?'':' pfirst'}">${i?'':nm}<td class="c-ac">${A?`<em class="acc a${parseInt(dr.acu[key])||0}">${esc(dr.acu[key]||'–')}</em>`:`<select data-acu="${esc(key)}" class="acu" ${ed?'':'disabled'}><option value="">-</option>${ACU.map(n=>`<option${String(dr.acu[key])===n?' selected':''}>${n}</option>`).join('')}</select>`}</td><td class="c-bd">${esc(bLbl(key))}</td><td class="c-dx"><span>${esc(x&&x.dx||'')}</span></td></tr>`).join('')}).join('')||'<tr><td colspan="4" class="nbe">ยังไม่มีคนในเวรถัดไป</td></tr>'}</tbody></table></div>${ed&&tm.length?'<div class="acts" style="margin-top:10px"><button class="btn btn-p btn-sm" id="nbAuto">⚡ แบ่งเตียงอัตโนมัติ</button><button class="btn btn-o btn-sm" id="bedClr">↺ ยกเลิกการแบ่งเตียง</button></div>':''}`}
   if(ed&&!dr.dirty&&sh.dutyBy)h+=`<div class="note" style="padding:8px 0 0">✏️ แก้ไขได้ — เปลี่ยนชื่อในช่องด้านบนแล้วกดบันทึกอีกครั้ง</div>`;
   h+=`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">${ed?`<span style="flex:1"></span>${dr.dirty?'<button class="btn btn-o btn-sm" id="dutyX">↺ ยกเลิกที่ยังไม่บันทึก</button>':(Object.keys(sh.duty||{}).length||Object.keys(sh.assign||{}).length||Object.keys(sh.assignA||{}).length)?'<button class="btn btn-o btn-sm" id="dutyClr" style="color:#c62828;border-color:#ef9a9a">🗑️ ล้าง assign เวรนี้</button>':''}<button class="btn btn-p btn-sm" id="dutySave" ${dr.dirty?'':'disabled'}>💾 บันทึก assign เวร${SN[nx.s]}</button>`:''}</div>`;
   $('duty').innerHTML=h;
