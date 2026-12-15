@@ -1079,7 +1079,7 @@ table.nbt2{width:100%;border-collapse:collapse;font-size:13px;table-layout:auto}
 </div>
 <div class="toast" id="toast"></div>
 <script>
-const BUILD='2026-12-15 17:02';
+const BUILD='2026-12-15 17:12';
 /* ===== ลิงก์ Apps Script ของแอปตารางเวร (ลงท้าย /exec) ===== */
 const API_URL = 'https://script.google.com/macros/s/AKfycbyuwzWGHAN6vsESulQ6ki8QEtxE4OfxdwKrKcC_X4QFBidPDSZawtjIJ4KrA3NB7Ekc/exec';
 /* ========================================================== */
@@ -2706,7 +2706,7 @@ function candidates(excl,d=icDate,s=icShift){
 const addTok=(v,t,s)=>sortT(toks(v).filter(x=>x!=='off'&&!(info(x).b===s&&(info(x).k==='on'||info(x).k==='in'))).concat(t)).join('/');
 const dropShift=(v,s,why)=>{const a=toks(v).filter(x=>!(info(x).b===s&&DUTY(info(x).k)));return(why==='L'?sortT(a.filter(x=>x!=='off').concat('[ล]')):a).join('/')||(why==='L'?'[ล]':'off')};
 function pickList(cs){return `<div class="fg"><label for="repK">ขึ้นเวรเป็น</label><select id="repK"><option value="ot">OT / On call ถูกเรียก</option><option value="n">ปกติ</option></select></div>
-  <ul class="pick-list">${cs.map(c=>`<li><button data-pick="${c.p.id}">${esc(c.p.name)} <small>${esc(posLbl(c.p))} · ตอนนี้: ${esc(c.v||'ว่าง')}</small>${c.oc?'<span class="tagx tag-v">On call</span>':c.dbl?'<span class="tagx tag-a">ควบเวร</span>':''}</button></li>`).join('')||'<li class="empty">ไม่มีคนว่างที่มาแทนได้</li>'}</ul>`}
+  ${(()=>{const it=c=>`<li><button data-pick="${c.p.id}">${esc(c.p.name)} <small>${esc(posLbl(c.p))} · ตอนนี้: ${esc(c.v||'ว่าง')}</small>${c.oc?'<span class="tagx tag-v">On call</span>':c.dbl?'<span class="tagx tag-a">ควบเวร</span>':''}</button></li>`,oc=cs.filter(c=>c.oc),ot=cs.filter(c=>!c.oc);return (oc.length?`<div class="ml">📞 On call เวรนี้</div><ul class="pick-list">${oc.map(it).join('')}</ul>`:'')+`<div class="ml">${oc.length?'คนอื่นที่ว่าง':'คนที่ว่าง'}</div><ul class="pick-list">${ot.map(it).join('')||'<li class="empty">ไม่มีคนว่าง</li>'}</ul>`})()}`}
 function repModal(id){
   const p=byId(id),cs=candidates([id]),v0=val(id,icDate);
   openModal(`เปลี่ยนตัว ${p.name} · เวร${SN[icShift]} ${ths(icDate)}`,
