@@ -1079,7 +1079,7 @@ table.nbt2{width:100%;border-collapse:collapse;font-size:13px;table-layout:auto}
 </div>
 <div class="toast" id="toast"></div>
 <script>
-const BUILD='2026-12-15 17:49';
+const BUILD='2026-12-15 18:08';
 /* ===== ลิงก์ Apps Script ของแอปตารางเวร (ลงท้าย /exec) ===== */
 const API_URL = 'https://script.google.com/macros/s/AKfycbyuwzWGHAN6vsESulQ6ki8QEtxE4OfxdwKrKcC_X4QFBidPDSZawtjIJ4KrA3NB7Ekc/exec';
 /* ========================================================== */
@@ -1853,6 +1853,7 @@ const dash=n=>n?n:'-';
 const BIGR=['MDR','Fall สูง','แผลกดทับ','NEWS2 ≥7','CPR'];
 function autoRisk(c){const L=(c.list||[]).map(p=>({p,r:(p.risks||[]).filter(x=>BIGR.includes(x))})).filter(x=>x.r.length);return L.length?'Risk: '+L.map(({p,r})=>`${p.bed?'เตียง '+p.bed:'HN '+p.hn} ${r.join(', ')}`).join(' ; '):'No risk'}
 function sumText(d,s){const SM=shOf(d,s).sum;if(!SM)return cenText(CEN[d+s]||{},d,s);const L=String(SM.t).split('\n'),rn=shOf(d,s).rnote;if(rn)L[L.length-1]=rn;return L.join('\n')}
+function icSumText(d,s){const nx=nextOf(d,s);if(shOf(nx.d,nx.s).sum)return sumText(nx.d,nx.s);const c=CEN[d+s];return c&&!c.err&&c.admit!=null?cenText(c,nx.d,nx.s):sumText(nx.d,nx.s)}
 function snapSum(d,s){const pv=prevOf(d,s),c=CEN[pv.d+pv.s]||CEN[d+s];return c&&!c.err&&c.admit!=null?cenText(c,d,s):''}
 function cenText(c,d,s,noOT){
   const pv=prevOf(d,s),pc=CEN[pv.d+pv.s];if(!pc&&!cenBusy[pv.d+pv.s])setTimeout(()=>loadCen(pv.d,pv.s),0);
@@ -1895,9 +1896,9 @@ function renderCen(el,d,s){
   if(!c){$(el).innerHTML='<div class="card"><div class="note"><span class="spin"></span> กำลังโหลดยอดผู้ป่วยจาก ICU Registry…</div></div>';return}
   const ed=el!=='asgCen'&&isShiftIC(d,s),B=(c.book||[]),bw=B.filter(x=>x.status==='wait'),br=c.breath||{},ev=c.ev||{};
   let h='<div class="card cen">';const RO=el==='asgCen';
-  {const SM=shOf(d,s).sum,tx=sumText(d,s),rn=shOf(d,s).rnote,pvS=prevOf(d,s);
+  {const nxS=nextOf(d,s),SM=RO?shOf(d,s).sum:shOf(nxS.d,nxS.s).sum,tx=RO?sumText(d,s):icSumText(d,s),rn=RO?shOf(d,s).rnote:shOf(nxS.d,nxS.s).rnote,pvS=prevOf(d,s);
     if(c.err)h+=`<div class="banner">${esc(c.err)} — ยอดผู้ป่วย/รับใหม่/จำหน่ายจะขึ้น "-" จนกว่าจะเชื่อม ICU Registry</div>`;
-    h+=`<div class="ml" style="display:flex;align-items:center;gap:8px">${RO?`📢 สรุปเวร${SN[pvS.s]} ${ths(pvS.d)} <small style="font-weight:500;color:var(--gray500)">(ประกาศยอดก่อนขึ้นเวร${SN[s]}${SM?` · ณ ${esc(SM.at)} น.`:''})</small><span>`:`📝 สรุปเวร${SN[s]} ${ths(d)} <small style="font-weight:500;color:var(--gray500)">${SM?`(ข้อมูลเวร${SN[prevOf(d,s).s]} ณ ${esc(SM.at)} น. ตอนกด assign)`:`(รับ/จำหน่าย = เวร${SN[prevOf(d,s).s]} · ตัวเลขล่าสุด จนกว่าจะกด assign)`}</small><span style="margin-left:auto;display:flex;gap:6px">${ed?'<button class="btn btn-o btn-sm" data-rn="1">✎ เขียน Risk</button>':''}<button class="btn btn-p btn-sm" data-cp="1">📋 คัดลอก</button>`}</span></div><pre class="sumtx">${esc(tx)}</pre>${rn||RO?'':'<div class="note" style="padding:0 0 4px">ถ้าไม่มี risk จะเขียน "No risk" — ถ้ามี risk ใหญ่ ให้อินชาร์จกด "✎ เขียน Risk" อธิบาย</div>'}<div class="cdet">`;
+    h+=`<div class="ml" style="display:flex;align-items:center;gap:8px">${RO?`📢 สรุปเวร${SN[pvS.s]} ${ths(pvS.d)} <small style="font-weight:500;color:var(--gray500)">(ประกาศยอดก่อนขึ้นเวร${SN[s]}${SM?` · ณ ${esc(SM.at)} น.`:''})</small><span>`:`📝 สรุปเวร${SN[s]} ${ths(d)} <small style="font-weight:500;color:var(--gray500)">· ประกาศยอดเวร${SN[nxS.s]} ${SM?`(ณ ${esc(SM.at)} น. ตอนกด assign)`:'(ตัวเลขล่าสุด — อัปเดตเมื่อกดบันทึก assign เวรถัดไป)'}</small><span style="margin-left:auto;display:flex;gap:6px">${ed?'<button class="btn btn-o btn-sm" data-rn="1">✎ เขียน Risk</button>':''}<button class="btn btn-p btn-sm" data-cp="1">📋 คัดลอก</button>`}</span></div><pre class="sumtx">${esc(tx)}</pre>${rn||RO?'':'<div class="note" style="padding:0 0 4px">ถ้าไม่มี risk จะเขียน "No risk" — ถ้ามี risk ใหญ่ ให้อินชาร์จกด "✎ เขียน Risk" อธิบาย</div>'}<div class="cdet">`;
     if(!c.err){const tile=(n,l,cl)=>`<div class="ct2 ${cl||''}"><b>${n}</b><span>${l}</span></div>`;
     const pt=c.ptype||{},lst=(o,lbl,ic)=>{const K=Object.keys(o).filter(k=>o[k]).sort((a,b)=>o[b]-o[a]);return `<div class="bsk dp"><div class="lt">${ic} ${lbl}</div>${K.map(k=>`<div class="dr"><span>${esc(k)}</span><b>${o[k]}</b></div>`).join('')||'<div class="note">-</div>'}</div>`};
     h+=`<div class="cenTop">${tile(c.admit,'Admit ตอนนี้','a')}${tile(bw.length,'เคสจอง','b')}</div><div class="cen2">${lst(pt,'แผนกที่ Admit','🏷️')}${lst(br,'การหายใจ','🫁')}</div>`;
@@ -1905,7 +1906,7 @@ function renderCen(el,d,s){
     h+=`<div class="ml" style="margin-top:10px">ในเวร${SN[pv.s]} ${ths(pv.d)} <small style="font-weight:500;color:var(--gray500)">(เวรที่ส่งมา · ตัวเล็ก = รวมทั้งวัน)</small>${pc?'':' <span class="spin"></span>'}</div><div class="cenEv">${EVL.map(([k2,l])=>{const e=pev[k2]||{s:[],d:0};return `<div class="evc${e.s.length?' on':''}${['dead','refer','ama'].includes(k2)&&e.s.length?' red':''}" title="${esc(e.s.join(', '))}"><b>${e.s.length}</b><span>${l}</span>${e.d?`<small>วันนี้ ${e.d}</small>`:''}</div>`}).join('')}</div>`;
     const nm=EVL.filter(([k2])=>(pev[k2]||{s:[]}).s.length).map(([k2,l])=>`<b>${l}:</b> ${pev[k2].s.map(x=>esc((String(x).match(/^เตียง\s*\S+/)||[String(x).split(/\s+/).slice(0,2).join(' ')])[0])).join(', ')}`);
     if(nm.length)h+=`<div class="note" style="padding:6px 0 0">${nm.join('<br>')}</div>`;
-    {const rn=shOf(d,s).rnote;if(rn)h+=`<div class="ml" style="margin-top:10px">⚠️ Risk</div><div class="note" style="padding:2px 0 0;font-size:14px;white-space:pre-wrap;color:#b71c1c">${esc(rn)}</div>`}
+    {const rx=RO?{d,s}:nextOf(d,s),rn=shOf(rx.d,rx.s).rnote;if(rn)h+=`<div class="ml" style="margin-top:10px">⚠️ Risk</div><div class="note" style="padding:2px 0 0;font-size:14px;white-space:pre-wrap;color:#b71c1c">${esc(rn)}</div>`}
     }
     h+='</div>'+(el==='icCen'?otCard(c,d,s):'');
   }
@@ -1914,10 +1915,10 @@ function renderCen(el,d,s){
   h+=`<div class="note" style="padding:8px 0 0">อัปเดต ${esc(c.at||'')} น. · ICU Registry <a href="#" data-cenr="1">↻ โหลดใหม่</a></div></div>`;
   $(el).innerHTML=h;
   $(el).onclick=async e=>{const r=e.target.closest('[data-cenr]');if(r){e.preventDefault();return loadCen(d,s,true)}
-    if(e.target.closest('[data-cp]')){const t=sumText(d,s);try{await navigator.clipboard.writeText(t);toast('คัดลอกแล้ว — วางใน LINE ได้เลย')}catch(x){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast('คัดลอกแล้ว')}return}
-    if(e.target.closest('[data-rn]')){const cur=shOf(d,s).rnote||'';openModal(`Risk เวร${SN[s]} ${ths(d)}`,`<p class="note" style="padding:0 0 6px">อธิบาย risk ใหญ่ ๆ เช่น "เตียง 5 on vent FiO2 0.8 เสี่ยง arrest, เตียง 2 GI bleed รอ scope" · ถ้าไม่มี พิมพ์ No risk</p><textarea id="rnTx" rows="5" style="width:100%">${esc(cur)}</textarea><div style="display:flex;gap:8px;margin-top:8px"><button class="btn btn-o" id="rnAuto">ล้าง (No risk)</button><button class="btn btn-p" style="flex:1;min-height:46px" id="rnGo">บันทึก</button></div>`);
+    if(e.target.closest('[data-cp]')){const t=el==='asgCen'?sumText(d,s):icSumText(d,s);try{await navigator.clipboard.writeText(t);toast('คัดลอกแล้ว — วางใน LINE ได้เลย')}catch(x){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast('คัดลอกแล้ว')}return}
+    if(e.target.closest('[data-rn]')){const rx=el==='asgCen'?{d,s}:nextOf(d,s),cur=shOf(rx.d,rx.s).rnote||'';openModal(`Risk เวร${SN[s]} ${ths(d)} (ประกาศเวร${SN[rx.s]})`,`<p class="note" style="padding:0 0 6px">อธิบาย risk ใหญ่ ๆ เช่น "เตียง 5 on vent FiO2 0.8 เสี่ยง arrest, เตียง 2 GI bleed รอ scope" · ถ้าไม่มี พิมพ์ No risk</p><textarea id="rnTx" rows="5" style="width:100%">${esc(cur)}</textarea><div style="display:flex;gap:8px;margin-top:8px"><button class="btn btn-o" id="rnAuto">ล้าง (No risk)</button><button class="btn btn-p" style="flex:1;min-height:46px" id="rnGo">บันทึก</button></div>`);
       $('rnAuto').onclick=()=>{$('rnTx').value=''};
-      $('rnGo').onclick=async()=>{let v=$('rnTx').value.trim();try{D.days[d]=await api('cenNote',{date:d,shift:s,text:v});closeModal();toast('บันทึก Risk แล้ว')}catch(x){toast(errMsg(x),1)}renderCen(el,d,s)};return}
+      $('rnGo').onclick=async()=>{let v=$('rnTx').value.trim();try{D.days[rx.d]=await api('cenNote',{date:rx.d,shift:rx.s,text:v});closeModal();toast('บันทึก Risk แล้ว')}catch(x){toast(errMsg(x),1)}renderCen(el,d,s)};return}
     const b=e.target.closest('[data-bk]');if(!b)return;
     if(b.dataset.bk==='new'){const DL=allDoctors();openModal('เพิ่มเคสจอง',`<label class="fg"><span>Dx *</span><input id="bkDx" placeholder="เช่น Post-op craniotomy, Septic shock"></label>
       <label class="fg"><span>Ward ที่มา</span><input id="bkFrom" list="bkWards" placeholder="เช่น ER, OR, อายุรกรรมชาย"><datalist id="bkWards">${['ER','OR','อายุรกรรมชาย','อายุรกรรมหญิง','ศัลยกรรมชาย','ศัลยกรรมหญิง','ออร์โธปิดิกส์','สูตินรีเวช','กุมารเวช','รพ.อื่น (Refer in)'].map(x=>`<option value="${x}">`).join('')}</datalist></label>
