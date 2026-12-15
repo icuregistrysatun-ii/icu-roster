@@ -1016,7 +1016,7 @@ select.acu{min-width:46px}
 </div>
 <div class="toast" id="toast"></div>
 <script>
-const BUILD='2026-12-15 15:32';
+const BUILD='2026-12-15 15:47';
 /* ===== ลิงก์ Apps Script ของแอปตารางเวร (ลงท้าย /exec) ===== */
 const API_URL = 'https://script.google.com/macros/s/AKfycbyuwzWGHAN6vsESulQ6ki8QEtxE4OfxdwKrKcC_X4QFBidPDSZawtjIJ4KrA3NB7Ekc/exec';
 /* ========================================================== */
@@ -2122,7 +2122,7 @@ function renderAsg(){dfsPrefetch();
     const c=(sh.chk||{})[t.g.id];return c?{ok:1,bad:!c.ok,t:c.at||'',by:c.by}:{ok:0}};
   const card=p=>{const B=sortB(byP[p.id]||[]),myT=T.filter(t=>du[t.k]===p.id),st=cfDate(d,p.id)[s],ab=absent({[s]:st},s);
     const so=p.id===ic?teamOf().find(x=>x.k==='IC'):slotOf(sh,p.id);
-    return `<div class="asgC row${me&&p.id===me.id?' me':''}${ab?' abs':''}"><div class="asgL"><b title="${esc(p.name)}">${p.id===ic?'★ ':''}${esc(String(p.name).replace(/^(นางสาว|น\.ส\.|นาง|นาย)\s*/,''))}</b><small>${esc(posLbl(p))} · ${esc(val(p.id,d))}${ab?' · ไม่ได้ขึ้น ('+esc(rsnLbl(st))+')':''}</small>${so?`<div class="slt2"><span class="slt">${esc(slN(so))}</span></div>`:''}${so&&spOf(sh,so)?`<div class="spa">${esc(spOf(sh,so)).split('\n').filter(x=>x.trim()).map(x=>`<div>📌 ${x}</div>`).join('')}</div>`:''}${so&&so.cpr?`<div class="cprl">🚨 ${esc(so.cpr).replace(/\n/g,' · ')}</div>`:''}
+    return `<div class="asgC row${me&&p.id===me.id?' me':''}${ab?' abs':''}"><div class="asgL"><b title="${esc(p.name)}">${p.id===ic?'★ ':''}${esc(String(p.name).replace(/^(นางสาว|น\.ส\.|นาง|นาย)\s*/,''))}</b><small>${esc(posLbl(p))} · ${esc(val(p.id,d))}${ab?' · ไม่ได้ขึ้น ('+esc(rsnLbl(st))+')':''}</small>${so?`<div class="slt2"><span class="slt">${esc(slN(so))}</span>${spOf(sh,so).trim()?`<button class="spbtn" data-sp="${esc(so.k)}" data-spn="${esc(p.name)}" data-spt="${esc(spOf(sh,so))}" title="หน้าที่พิเศษ">📝 หน้าที่พิเศษ</button>`:''}</div>`:''}${so&&so.cpr?`<div class="cprl">🚨 ${esc(so.cpr).replace(/\n/g,' · ')}</div>`:''}
       ${myT.map(t=>{const k=tkSt(t);return `<div class="tk${k&&k.ok?(k.bad?' bad':' ok'):' no'}"><span>${esc(t.label.replace('Defibrillator','Defib').replace('รถ Emergency','รถ Emer'))}</span><em>${!k?'…':k.ok?(k.bad?'⚠ ':'✓ ')+esc(k.t||'')+(k.t?' น.':''):'✗ ยังไม่เช็ค'}</em>${t.g.id==='defib'?'':`<button class="hbtn" data-ckh="${esc(t.g.id)}" title="ดูย้อนหลัง">📜</button>`}</div>`}).join('')}</div>
       <div class="asgR">${B.length?B.map(b=>{const x=pt(b),ac=(sh.acu||{})[b];return `<div class="bl"><em class="acc a${parseInt(ac)||0}">${ac?esc(ac):'–'}</em><b>${esc(/^\d/.test(bed(b))?'ICU'+bed(b):bed(b))}</b><span>${esc(x&&x.dx||'')}</span></div>`}).join(''):nurse(p)?'<div class="note">ไม่มีเตียง</div>':''}
 </div></div>`};
@@ -2621,7 +2621,7 @@ $('swapDay').onclick=()=>{const tm=team(),others=C().staff;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ack][data-ackd]');if(!b)return;const g=checksOf().find(x=>x.id===b.dataset.ack),[d,s]=b.dataset.ackd.split('|');if(g){icDate=d;icShift=s;if(b.dataset.ackn&&g.id==='defib')defibModal(g,+b.dataset.ackn);else ckModal(g)}});
 
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sp]');if(!b)return;const so=teamOf().find(x=>x.k===b.dataset.sp);if(!so)return;
-  openModal(`📝 หน้าที่พิเศษ · ${esc(slN(so))}`,`<div class="note" style="padding:0 0 8px">${esc(b.dataset.spn)}</div>${so.cpr?`<div class="cprl" style="font-size:14px;margin-bottom:8px">🚨 CPR / อัคคีภัย: ${esc(so.cpr).replace(/\n/g,' · ')}</div>`:''}<ul class="spl">${String(so.sp).split('\n').filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`)});
+  openModal(`📝 หน้าที่พิเศษ · ${esc(slN(so))}`,`<div class="note" style="padding:0 0 8px">${esc(b.dataset.spn)}</div>${so.cpr?`<div class="cprl" style="font-size:14px;margin-bottom:8px">🚨 CPR / อัคคีภัย: ${esc(so.cpr).replace(/\n/g,' · ')}</div>`:''}<ul class="spl">${String(b.dataset.spt!=null?b.dataset.spt:so.sp).split('\n').filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`)});
 
 document.addEventListener('input',e=>{const t=e.target.closest('[data-spx]');if(!t)return;const nx=nextOf(icDate,icShift),dr=dutyDr[nx.d+nx.s];if(!dr)return;dr.spx[t.dataset.spx]=t.value;dr.dirty=dr.bd=true;t.rows=Math.max(2,t.value.split('\n').length)});
 
