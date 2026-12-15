@@ -1079,7 +1079,7 @@ table.nbt2{width:100%;border-collapse:collapse;font-size:13px;table-layout:auto}
 </div>
 <div class="toast" id="toast"></div>
 <script>
-const BUILD='2026-12-15 17:12';
+const BUILD='2026-12-15 17:49';
 /* ===== ลิงก์ Apps Script ของแอปตารางเวร (ลงท้าย /exec) ===== */
 const API_URL = 'https://script.google.com/macros/s/AKfycbyuwzWGHAN6vsESulQ6ki8QEtxE4OfxdwKrKcC_X4QFBidPDSZawtjIJ4KrA3NB7Ekc/exec';
 /* ========================================================== */
@@ -1852,14 +1852,15 @@ const short=p=>{const n=String(p.name||'').replace(/^(นางสาว|น\.�
 const dash=n=>n?n:'-';
 const BIGR=['MDR','Fall สูง','แผลกดทับ','NEWS2 ≥7','CPR'];
 function autoRisk(c){const L=(c.list||[]).map(p=>({p,r:(p.risks||[]).filter(x=>BIGR.includes(x))})).filter(x=>x.r.length);return L.length?'Risk: '+L.map(({p,r})=>`${p.bed?'เตียง '+p.bed:'HN '+p.hn} ${r.join(', ')}`).join(' ; '):'No risk'}
-function sumText(d,s){const SM=shOf(d,s).sum;if(!SM)return cenText(CEN[d+s]||{},d,s,true);const L=String(SM.t).split('\n'),rn=shOf(d,s).rnote;if(rn)L[L.length-1]=rn;return L.join('\n')}
-function snapSum(d,s){const pv=prevOf(d,s),c=CEN[pv.d+pv.s]||CEN[d+s];return c&&!c.err&&c.admit!=null?cenText(c,d,s,true):''}
+function sumText(d,s){const SM=shOf(d,s).sum;if(!SM)return cenText(CEN[d+s]||{},d,s);const L=String(SM.t).split('\n'),rn=shOf(d,s).rnote;if(rn)L[L.length-1]=rn;return L.join('\n')}
+function snapSum(d,s){const pv=prevOf(d,s),c=CEN[pv.d+pv.s]||CEN[d+s];return c&&!c.err&&c.admit!=null?cenText(c,d,s):''}
 function cenText(c,d,s,noOT){
   const pv=prevOf(d,s),pc=CEN[pv.d+pv.s];if(!pc&&!cenBusy[pv.d+pv.s])setTimeout(()=>loadCen(pv.d,pv.s),0);
   const L=[],bw=(c.book||[]).filter(x=>x.status==='wait'),ev=(pc&&!pc.err&&pc.ev)||{},n=k=>(ev[k]||{s:[]}).s.length,br=c.breath||{},pt=c.ptype||{};
   L.push(`ยอด ${c.admit!=null?c.admit:'-'}${bw.length?` จอง ${bw.length} (${bw.map(x=>x.dx||x.name).filter(Boolean).join(', ')})`:' ไม่มีจอง'}`);
-  let i=0;if(!noOT)C().staff.filter(p=>p.cat!=='CL').forEach(p=>{const v=val(p.id,d),T=toks(v);if(!T.some(t=>info(t).b===s&&info(t).k==='ot'))return;
-    const off=cfDate(d,p.id)[s]==='cut'||(shOf(d,s).otPlan||[]).includes(p.id);L.push(`${off?'Off OT':'OT'} ${++i} ${TTL[p.cat]||''} ${short(p)}`.replace(/\s+/g,' '))});
+  if(!noOT){const nm=p=>String(p.name||'').replace(/^(นางสาว|น\.ส\.|นาง|นาย)\s*/,''),O=C().staff.filter(p=>p.cat!=='CL'&&toks(val(p.id,d)).some(t=>info(t).b===s&&info(t).k==='ot'));
+    const R=O.filter(p=>p.cat==='RN'),A=O.filter(p=>p.cat!=='RN'),off=p=>cfDate(d,p.id)[s]==='cut'||(shOf(d,s).otPlan||[]).includes(p.id);
+    R.forEach((p,j)=>L.push(`${off(p)?'off ':'    '}OT${j+1} พว. ${nm(p)}`));A.forEach((p,j)=>L.push(`${off(p)?'off ':'    '}OT${A.length>1?j+1:''} ${TTL[p.cat]||'ผช'}. ${nm(p)}`))}
   {const ab=C().staff.filter(p=>has(val(p.id,d),s)).map(p=>[p,cfDate(d,p.id)[s]]).filter(([p,x])=>x&&x!=='ok'&&!(x==='cut'&&toks(val(p.id,d)).some(t=>info(t).b===s&&info(t).k==='ot')));
    if(ab.length)L.push('ไม่ขึ้นเวร: '+ab.map(([p,x])=>`${rsnLbl(x)} ${TTL[p.cat]||''} ${short(p)}`.replace(/\s+/g,' ')).join(', '))}
   const P=Object.keys(pt).sort((a,b)=>pt[b]-pt[a]);if(P.length)L.push(P.map(k=>`${k} ${pt[k]}`).join(' , '));
