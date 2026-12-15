@@ -614,6 +614,15 @@ textarea.mynote{min-height:84px!important;height:84px}
 .pk{border:1.5px solid var(--g300);border-radius:10px;padding:6px;background:#fff}.pkc{display:flex;flex-wrap:wrap;gap:5px;min-height:6px}.pkc span{background:#e3f2fd;color:#0d47a1;border-radius:14px;padding:3px 4px 3px 10px;font-size:13.5px;display:inline-flex;align-items:center;gap:4px;cursor:pointer}
 .pkc span b{background:#bbdefb;border-radius:50%;width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;font-size:12px}#peHd .pkc span{background:#ffebee;color:#c62828}#peHd .pkc span b{background:#ffcdd2}
 .pks{width:100%;min-height:42px;margin-top:6px;border:1px dashed #90caf9;border-radius:8px;background:#f7fbff;font-family:inherit;font-size:15px;color:#1565c0}
+
+.asgG.list{grid-template-columns:1fr!important}
+.asgC.row{display:grid;grid-template-columns:minmax(120px,38%) 1fr;gap:10px;align-items:start}
+.asgL b{display:block;font-size:15px;color:#0d47a1}.asgL small{display:block;color:var(--gray500);font-size:12px;margin-bottom:4px}
+.asgL .tk{display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-size:12px;border-radius:8px;padding:3px 6px;margin-top:4px;background:#f5f7fa}.asgL .tk span{font-weight:600}.asgL .tk em{font-style:normal;margin-left:auto}
+.asgL .tk.ok{background:#e8f5e9;color:#2e7d32}.asgL .tk.no{background:#ffebee;color:#c62828}.asgL .tk.bad{background:#fff3e0;color:#e65100}
+.asgL .tk .hbtn{border:0;background:none;padding:0 2px;font-size:13px;cursor:pointer}
+.asgR{border-left:2px solid #e3f2fd;padding-left:10px}.asgR .bl{display:flex;gap:8px;padding:3px 0;border-bottom:1px dashed #eef2f6;font-size:13.5px}.asgR .bl:last-child{border-bottom:0}.asgR .bl b{min-width:48px;color:#0d47a1}.asgR .bl span{color:#455a64}
+.asgC.row .asgR{text-align:left!important;display:block}.asgC.row .asgR .bl{justify-content:flex-start!important;text-align:left}.asgC.row .asgR .note{text-align:left;padding:3px 0}.asgC.row .asgL .tk em{text-align:right}
 </style>
 </head>
 <body>
@@ -968,7 +977,7 @@ textarea.mynote{min-height:84px!important;height:84px}
 </div>
 <div class="toast" id="toast"></div>
 <script>
-const BUILD='2026-12-15 09:34';
+const BUILD='2026-12-15 10:01';
 /* ===== ลิงก์ Apps Script ของแอปตารางเวร (ลงท้าย /exec) ===== */
 const API_URL = 'https://script.google.com/macros/s/AKfycbyuwzWGHAN6vsESulQ6ki8QEtxE4OfxdwKrKcC_X4QFBidPDSZawtjIJ4KrA3NB7Ekc/exec';
 /* ========================================================== */
@@ -2058,15 +2067,20 @@ function renderAsg(){dfsPrefetch();
   else if(!wk0)h+=`<div class="docline">📟 แพทย์เวร: <b>${dD.map(x=>esc(x.name)).join(', ')||'-'}</b></div>`;
 
   h+='<div id="asgCen" style="margin-bottom:12px"></div>';
-  h+=chkCard(d,s,true);
   if(!tm.length)h+='<div class="banner">ยังไม่มีคนในเวรนี้</div>';
   else if(!Object.keys(as).length)h+='<div class="banner">อินชาร์จยังไม่ได้ assign เตียงเวรนี้</div>';
+  const tkSt=t=>{if(t.g.id==='defib'){const r=DF[d+s];if(!r){if(isNear(d))loadDF(d,s);return null}const n=numOf(t.label),L=(r.list||[]).filter(x=>!x.mc||numOf(x.mc)===n),x=L.at(-1);return x?{ok:1,t:x.t,by:x.by}:(sh.chk||{}).defib?{ok:1,t:(sh.chk.defib.at||''),by:sh.chk.defib.by}:{ok:0}}
+    const c=(sh.chk||{})[t.g.id];return c?{ok:1,bad:!c.ok,t:c.at||'',by:c.by}:{ok:0}};
   const card=p=>{const B=sortB(byP[p.id]||[]),myT=T.filter(t=>du[t.k]===p.id),st=cfDate(d,p.id)[s],ab=absent({[s]:st},s);
+    return `<div class="asgC row${me&&p.id===me.id?' me':''}${ab?' abs':''}"><div class="asgL"><b>${p.id===ic?'★ ':''}${esc(p.name)}</b><small>${esc(posLbl(p))} · ${esc(val(p.id,d))}${ab?' · ไม่ได้ขึ้น ('+esc(rsnLbl(st))+')':''}</small>
+      ${myT.map(t=>{const k=tkSt(t);return `<div class="tk${k&&k.ok?(k.bad?' bad':' ok'):' no'}"><span>${esc(t.label.replace('Defibrillator','Defib'))}</span><em>${!k?'…':k.ok?(k.bad?'⚠ ':'✓ ')+esc(k.t||'')+(k.t?' น.':''):'✗ ยังไม่เช็ค'}</em>${t.g.id==='defib'?'':`<button class="hbtn" data-ckh="${esc(t.g.id)}" title="ดูย้อนหลัง">📜</button>`}</div>`}).join('')}</div>
+      <div class="asgR">${B.length?B.map(b=>{const x=pt(b);return `<div class="bl"><b>${esc(/^\d/.test(bed(b))?'ICU'+bed(b):bed(b))}</b><span>${esc(x&&x.dx||'')}</span></div>`}).join(''):nurse(p)?'<div class="note">ไม่มีเตียง</div>':''}</div></div>`};
+  const cardOld=p=>{const B=sortB(byP[p.id]||[]),myT=T.filter(t=>du[t.k]===p.id),st=cfDate(d,p.id)[s],ab=absent({[s]:st},s);
     return `<div class="asgC${me&&p.id===me.id?' me':''}${ab?' abs':''}"><div class="asgN"><b>${p.id===ic?'★ ':''}${esc(p.name)}</b><small>${esc(posLbl(p))} · ${esc(val(p.id,d))}${ab?' · ไม่ได้ขึ้น ('+esc(rsnLbl(st))+')':''}</small>${nurse(p)?`<em${B.length?'':' class="z"'}>${B.length} เตียง</em>`:''}</div>
       ${B.length?`<div class="beds">${B.map(b=>{const x=pt(b);return `<span class="bed">เตียง ${esc(bed(b))}${x&&(x.dx)?`<small>${esc(x.dx)}</small>`:''}</span>`}).join('')}</div>`:nurse(p)?'<div class="note">ไม่มีเตียง</div>':''}
       ${myT.length?`<div class="asgTk">📋 ${myT.map(t=>esc(t.label)).join(' · ')}</div>`:''}</div>`};
   const mine=me&&tm.find(p=>p.id===me.id);
-  h+=`<div class="asgG">${(mine?[mine]:[]).concat(tm.filter(p=>p!==mine&&nurse(p)),tm.filter(p=>p!==mine&&!nurse(p))).map(card).join('')}</div>`;
+  h+=`<div class="asgG list">${(mine?[mine]:[]).concat(tm.filter(p=>p!==mine&&nurse(p)),tm.filter(p=>p!==mine&&!nurse(p))).map(card).join('')}</div>`;
   const all=bedList().map(b=>b.key),un=all.filter(b=>!as[b]);
   if(Object.keys(as).length&&un.length)h+=`<div class="card" style="margin-top:12px"><div class="ct">เตียงที่ยังไม่มีคนดูแล (${un.length})</div><div class="beds">${sortB(un).map(b=>{const x=pt(b);return `<span class="bed">เตียง ${esc(bed(b))}${x&&(x.dx)?`<small>${esc(x.dx)}</small>`:''}</span>`}).join('')}</div></div>`;
   if(sh.handover)h+=`<div class="card" style="margin-top:12px"><div class="ct">บันทึกส่งเวร</div><div style="white-space:pre-wrap">${esc(sh.handover)}</div></div>`;
