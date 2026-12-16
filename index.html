@@ -1079,7 +1079,7 @@ table.nbt2{width:100%;border-collapse:collapse;font-size:13px;table-layout:auto}
 </div>
 <div class="toast" id="toast"></div>
 <script>
-const BUILD='2026-12-16 17:42';
+const BUILD='2026-12-16 17:56';
 /* ===== ลิงก์ Apps Script ของแอปตารางเวร (ลงท้าย /exec) ===== */
 const API_URL = 'https://script.google.com/macros/s/AKfycbyuwzWGHAN6vsESulQ6ki8QEtxE4OfxdwKrKcC_X4QFBidPDSZawtjIJ4KrA3NB7Ekc/exec';
 /* ========================================================== */
@@ -1911,7 +1911,7 @@ function renderCen(el,d,s){
     const pt=c.ptype||{},lst=(o,lbl,ic)=>{const K=Object.keys(o).filter(k=>o[k]).sort((a,b)=>o[b]-o[a]);return `<div class="bsk dp"><div class="lt">${ic} ${lbl}</div>${K.map(k=>`<div class="dr"><span>${esc(k)}</span><b>${o[k]}</b></div>`).join('')||'<div class="note">-</div>'}</div>`};
     h+=`<div class="cenTop">${tile(c.admit,'Admit ตอนนี้','a')}${tile(bw.length,'เคสจอง','b')}</div><div class="cen2">${lst(pt,'แผนกที่ Admit','🏷️')}${lst(br,'การหายใจ','🫁')}</div>`;
     const pv=prevOf(d,s),pc=CEN[pv.d+pv.s],pev=(pc&&!pc.err&&pc.ev)||{};if(!pc&&!cenBusy[pv.d+pv.s])setTimeout(()=>loadCen(pv.d,pv.s),0);
-    h+=`<div class="ml" style="margin-top:10px">ในเวร${SN[pv.s]} ${ths(pv.d)} <small style="font-weight:500;color:var(--gray500)">(เวรที่ส่งมา · ตัวเล็ก = รวมทั้งวัน)</small>${pc?'':' <span class="spin"></span>'}</div><div class="cenEv">${EVL.map(([k2,l])=>{const e=pev[k2]||{s:[],d:0};return `<div class="evc${e.s.length?' on':''}${['dead','refer','ama'].includes(k2)&&e.s.length?' red':''}" title="${esc(e.s.join(', '))}"><b>${e.s.length}</b><span>${l}</span>${e.d?`<small>วันนี้ ${e.d}</small>`:''}</div>`}).join('')}</div>`;
+    h+=`<div class="ml" style="margin-top:10px">ในเวร${SN[pv.s]} ${ths(pv.d)} <small style="font-weight:500;color:var(--gray500)">(เวรที่ส่งมา · ตัวเล็ก = สะสมทั้งวัน เริ่มนับที่เวรดึก)</small>${pc?'':' <span class="spin"></span>'}</div><div class="cenEv">${EVL.map(([k2,l])=>{const e=pev[k2]||{s:[],d:0};return `<div class="evc${e.s.length?' on':''}${['dead','refer','ama'].includes(k2)&&e.s.length?' red':''}" title="${esc(e.s.join(', '))}"><b>${e.s.length}</b><span>${l}</span>${e.d?`<small>วันนี้ ${e.d}</small>`:''}</div>`}).join('')}</div>`;
     const nm=EVL.filter(([k2])=>(pev[k2]||{s:[]}).s.length).map(([k2,l])=>`<b>${l}:</b> ${pev[k2].s.map(x=>esc((String(x).match(/^เตียง\s*\S+/)||[String(x).split(/\s+/).slice(0,2).join(' ')])[0])).join(', ')}`);
     if(nm.length)h+=`<div class="note" style="padding:6px 0 0">${nm.join('<br>')}</div>`;
     {const rx=RO?{d,s}:nextOf(d,s),rn=shOf(rx.d,rx.s).rnote;if(rn)h+=`<div class="ml" style="margin-top:10px">⚠️ Risk</div><div class="note" style="padding:2px 0 0;font-size:14px;white-space:pre-wrap;color:#b71c1c">${esc(rn)}</div>`}
