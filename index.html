@@ -1079,7 +1079,7 @@ table.nbt2{width:100%;border-collapse:collapse;font-size:13px;table-layout:auto}
 </div>
 <div class="toast" id="toast"></div>
 <script>
-const BUILD='2026-12-16 22:48';
+const BUILD='2026-12-16 23:12';
 /* ===== ลิงก์ Apps Script ของแอปตารางเวร (ลงท้าย /exec) ===== */
 const API_URL = 'https://script.google.com/macros/s/AKfycbyuwzWGHAN6vsESulQ6ki8QEtxE4OfxdwKrKcC_X4QFBidPDSZawtjIJ4KrA3NB7Ekc/exec';
 /* ========================================================== */
@@ -2183,7 +2183,7 @@ function renderAsg(){dfsPrefetch();
     $('asgBody').innerHTML=`<div class="card asgGate"><div class="gi">⏳</div><h2>${p?`อินชาร์จ ${esc(TTL[p.cat]||'')}${TTL[p.cat]?'.':''} ${esc(String(p.name).replace(/^(นางสาว|น\.ส\.|นาง|นาย)\s*/,''))}`:`อินชาร์จเวร${SN[g.cur.s]}`}<br>กำลัง assign เวร${SN[A0.s]}</h2><p>โปรดเข้ามาดูอีกครั้งเวลา <b>${g.back} น.</b></p><small>ถ้าอินชาร์จกด assign เสร็จก่อน หน้านี้จะแสดงให้เองอัตโนมัติ</small></div>`;return}
   const {d,s}=A0,wait=null,sh=shOf(d,s),as=sh.assign||{},du=sh.duty||{},me=meStaff(),ic=icOf(d,s);asgKey=d+s;
   if(!PTS&&!asgPts){asgPts=true;api('patients',{}).then(r=>{PTS=r;if(curSec==='asg')renderAsg()}).catch(()=>{})}
-  const tm=C().staff.filter(p=>has(val(p.id,d),s)),pt=b=>PTS&&PTS.list&&PTS.list.find(x=>bk(x)===b),bed=b=>b.replace(/^HN:/,'');
+  const tm=C().staff.filter(p=>has(val(p.id,d),s)&&!absent(cfDate(d,p.id),s)),pt=b=>PTS&&PTS.list&&PTS.list.find(x=>bk(x)===b),bed=b=>b.replace(/^HN:/,'');
   const T=tasksOf(),byP={},asA=sh.assignA||{};Object.keys(as).forEach(b=>{(byP[as[b]]=byP[as[b]]||[]).push(b)});Object.keys(asA).forEach(b=>{(byP[asA[b]]=byP[asA[b]]||[]).push(b)});
   const sortB=L=>L.sort((a,b)=>(parseFloat(bed(a))||999)-(parseFloat(bed(b))||999)||a.localeCompare(b));
   let h=`<div class="asgHead"><div><div class="asgT">Assign เวร${SN[s]}</div><div class="asgD">${thd(d)} · ${TIME[s]} น.</div></div><div class="asgR">${ic?`<span class="ic">★ อินชาร์จ ${esc(byId(ic).name)}</span>`:''}<small>${A0.early?'อินชาร์จ assign เสร็จแล้ว':'assign ล่าสุด'}</small></div></div>`;
