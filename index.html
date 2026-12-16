@@ -1079,7 +1079,7 @@ table.nbt2{width:100%;border-collapse:collapse;font-size:13px;table-layout:auto}
 </div>
 <div class="toast" id="toast"></div>
 <script>
-const BUILD='2026-12-15 21:06';
+const BUILD='2026-12-16 17:18';
 /* ===== ลิงก์ Apps Script ของแอปตารางเวร (ลงท้าย /exec) ===== */
 const API_URL = 'https://script.google.com/macros/s/AKfycbyuwzWGHAN6vsESulQ6ki8QEtxE4OfxdwKrKcC_X4QFBidPDSZawtjIJ4KrA3NB7Ekc/exec';
 /* ========================================================== */
@@ -1857,7 +1857,7 @@ function icSumText(d,s){const nx=nextOf(d,s);if(shOf(nx.d,nx.s).sum)return sumTe
 function snapSum(d,s){const pv=prevOf(d,s),c=CEN[pv.d+pv.s]||CEN[d+s];return c&&!c.err&&c.admit!=null?cenText(c,d,s):''}
 function otLines(d,s){const L=[],nm=p=>String(p.name||'').replace(/^(นางสาว|น\.ส\.|นาง|นาย)\s*/,''),O=C().staff.filter(p=>p.cat!=='CL'&&toks(val(p.id,d)).some(t=>info(t).b===s&&info(t).k==='ot'));
   const R=O.filter(p=>p.cat==='RN'),A=O.filter(p=>p.cat!=='RN'),off=p=>cfDate(d,p.id)[s]==='cut'||(shOf(d,s).otPlan||[]).includes(p.id);
-  R.forEach((p,j)=>L.push(`${off(p)?'off ':'    '}OT${j+1} พว. ${nm(p)}`));A.forEach((p,j)=>L.push(`${off(p)?'off ':'    '}OT${A.length>1?j+1:''} ${TTL[p.cat]||'ผช'}. ${nm(p)}`));return L}
+  R.forEach((p,j)=>{if(off(p))L.push(`off OT${j+1} พว. ${nm(p)}`)});A.forEach((p,j)=>{if(off(p))L.push(`off OT${A.length>1?j+1:''} ${TTL[p.cat]||'ผช'}. ${nm(p)}`)});return L}
 function cenText(c,d,s,noOT){
   const pv=prevOf(d,s),pc=CEN[pv.d+pv.s];if(!pc&&!cenBusy[pv.d+pv.s])setTimeout(()=>loadCen(pv.d,pv.s),0);
   const L=[],bw=(c.book||[]).filter(x=>x.status==='wait'),ev=(pc&&!pc.err&&pc.ev)||{},n=k=>(ev[k]||{s:[]}).s.length,br=c.breath||{},pt=c.ptype||{};
@@ -1892,6 +1892,7 @@ function otCard(c,d,s,nxt){
     ${rn.length?`<div class="otg"><small>RN OT (${rn.length}) · วางแผนออฟ ${offRN}</small>${rn.map(row).join('')}</div>`:''}${as.length?`<div class="otg" data-otas="1"><small>ผู้ช่วย OT (${as.length}) · วางแผนออฟ ${offAS}</small>${as.map(row).join('')}</div>`:''}
     ${ed?'<div class="note" style="padding:2px 0 6px">ระบบแค่แนะนำ — ติ๊กคนที่จะออฟแล้วกดบันทึก (ยังไม่ขีดฆ่าในตาราง เผื่อตามขึ้นทีหลัง) · คนที่ติ๊กจะขึ้น "off" ในประกาศยอดทันที</div><button class="btn btn-p btn-sm" data-otgo="1">บันทึกแผน OT ออฟ</button>':'<div class="note" style="padding:2px 0 0">อินชาร์จเป็นคนเลือกว่าใครออฟ</div>'}</div>`}
 document.addEventListener('input',e=>{const x=e.target.closest('[data-otcen]');if(!x)return;const cd0=x.closest('.otcard'),host=['',cd0.dataset.otd,cd0.dataset.ots];OTC[host[1]+host[2]]=x.value;{const w=x.closest('.otcard').querySelector('.otw');const nd=x.value!==''?otNeed(+x.value):null;if(w&&nd){const cd=x.closest('.otcard');w.innerHTML='→ '+otWant(nd,cd.querySelectorAll('.otg:not([data-otas]) [data-otc]').length,cd.querySelector('[data-otas]')?1:0)}}});
+document.addEventListener('change',e=>{const x=e.target.closest('[data-otc]');if(!x)return;const g=x.closest('.otcard')&&x.closest('.otcard').querySelector('[data-otgo]');if(g)g.click()});
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-otgo]');if(!b)return;const card=b.closest('.otcard'),inIC=!!b.closest('#icCen'),d=card.dataset.otd,s=card.dataset.ots;
   const ids=[...card.querySelectorAll('[data-otc]:checked')].map(x=>x.dataset.otc),cen=card.querySelector('[data-otcen]').value;b.disabled=true;
   try{D.days[d]=await api('otPlan',{date:d,shift:s,ids,census:+cen||0});toast(ids.length?`บันทึกแผน OT ออฟ ${ids.length} คน — จะขึ้น off ในประกาศยอด`:'ยกเลิกแผน OT ออฟแล้ว')}catch(err){toast(errMsg(err),1)}if(curSec==='ic')renderIC();else renderAsg()});
