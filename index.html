@@ -1079,7 +1079,7 @@ table.nbt2{width:100%;border-collapse:collapse;font-size:13px;table-layout:auto}
 </div>
 <div class="toast" id="toast"></div>
 <script>
-const BUILD='2026-12-16 17:18';
+const BUILD='2026-12-16 17:42';
 /* ===== ลิงก์ Apps Script ของแอปตารางเวร (ลงท้าย /exec) ===== */
 const API_URL = 'https://script.google.com/macros/s/AKfycbyuwzWGHAN6vsESulQ6ki8QEtxE4OfxdwKrKcC_X4QFBidPDSZawtjIJ4KrA3NB7Ekc/exec';
 /* ========================================================== */
@@ -1852,12 +1852,15 @@ const short=p=>{const n=String(p.name||'').replace(/^(นางสาว|น\.�
 const dash=n=>n?n:'-';
 const BIGR=['MDR','Fall สูง','แผลกดทับ','NEWS2 ≥7','CPR'];
 function autoRisk(c){const L=(c.list||[]).map(p=>({p,r:(p.risks||[]).filter(x=>BIGR.includes(x))})).filter(x=>x.r.length);return L.length?'Risk: '+L.map(({p,r})=>`${p.bed?'เตียง '+p.bed:'HN '+p.hn} ${r.join(', ')}`).join(' ; '):'No risk'}
-function sumText(d,s){const SM=shOf(d,s).sum;if(!SM)return cenText(CEN[d+s]||{},d,s);let L=String(SM.t).split('\n').filter(x=>!/^(off |    )OT\d* (พว|ผช|แม่บ้าน)\./.test(x)&&!/^(Off )?OT \d/.test(x));L.splice(1,0,...otLines(d,s));const rn=shOf(d,s).rnote;if(rn)L[L.length-1]=rn;return L.join('\n')}
+function sumText(d,s){const SM=shOf(d,s).sum;if(!SM)return cenText(CEN[d+s]||{},d,s);let L=String(SM.t).split('\n').filter(x=>!/^(off |    )OT\d* (พว|ผช|แม่บ้าน)\./.test(x)&&!/^(Off )?OT \d/.test(x));L.splice(1,0,...otLines(d,s));const E=evLines(d,s);if(E)L=L.map(x=>/^รับใหม่\/รับย้าย/.test(x)?E[0]:/^จำหน่าย\/ย้าย/.test(x)?E[1]:x);const rn=shOf(d,s).rnote;if(rn)L[L.length-1]=rn;return L.join('\n')}
 function icSumText(d,s){const nx=nextOf(d,s);if(shOf(nx.d,nx.s).sum)return sumText(nx.d,nx.s);const c=CEN[d+s];return c&&!c.err&&c.admit!=null?cenText(c,nx.d,nx.s):sumText(nx.d,nx.s)}
 function snapSum(d,s){const pv=prevOf(d,s),c=CEN[pv.d+pv.s]||CEN[d+s];return c&&!c.err&&c.admit!=null?cenText(c,d,s):''}
 function otLines(d,s){const L=[],nm=p=>String(p.name||'').replace(/^(นางสาว|น\.ส\.|นาง|นาย)\s*/,''),O=C().staff.filter(p=>p.cat!=='CL'&&toks(val(p.id,d)).some(t=>info(t).b===s&&info(t).k==='ot'));
   const R=O.filter(p=>p.cat==='RN'),A=O.filter(p=>p.cat!=='RN'),off=p=>cfDate(d,p.id)[s]==='cut'||(shOf(d,s).otPlan||[]).includes(p.id);
   R.forEach((p,j)=>{if(off(p))L.push(`off OT${j+1} พว. ${nm(p)}`)});A.forEach((p,j)=>{if(off(p))L.push(`off OT${A.length>1?j+1:''} ${TTL[p.cat]||'ผช'}. ${nm(p)}`)});return L}
+// รับ/จำหน่าย ของเวรที่ส่งมา — ใช้ตัวเลขสดเสมอ ให้ตรงกับการ์ด "ในเวร…" ด้านล่าง
+function evLines(d,s){const pv=prevOf(d,s),pc=CEN[pv.d+pv.s];if(!pc||pc.err||!pc.ev)return null;const ev=pc.ev,n=k=>(ev[k]||{s:[]}).s.length;
+  return [`รับใหม่/รับย้าย  ${dash(n('new'))} / ${dash(n('tin'))} ราย`,`จำหน่าย/ย้าย  ${dash(n('dead')+n('refer')+n('ama')+n('pall'))} / ${dash(n('well')+n('bed'))} ราย`]}
 function cenText(c,d,s,noOT){
   const pv=prevOf(d,s),pc=CEN[pv.d+pv.s];if(!pc&&!cenBusy[pv.d+pv.s])setTimeout(()=>loadCen(pv.d,pv.s),0);
   const L=[],bw=(c.book||[]).filter(x=>x.status==='wait'),ev=(pc&&!pc.err&&pc.ev)||{},n=k=>(ev[k]||{s:[]}).s.length,br=c.breath||{},pt=c.ptype||{};
