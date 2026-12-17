@@ -834,6 +834,7 @@ select.pdd[data-dd1="breath"]{border-style:solid;border-color:#80cbc4;color:#006
 .pdep .dept{display:inline-block;background:#ede7f6;color:#4527a0;border-radius:7px;padding:2px 8px;font-size:12px;font-weight:600;white-space:nowrap}
 .pdoc{font-size:12.5px;min-width:110px}
 @media(max-width:600px){.ptscroll #ptTable{min-width:1100px;width:1100px}}
+select.pdd.w{border-style:solid;border-color:#cfd8dc;color:#263238;max-width:170px}
 </style>
 </head>
 <body>
@@ -1194,7 +1195,7 @@ select.pdd[data-dd1="breath"]{border-style:solid;border-color:#80cbc4;color:#006
 </div>
 <div class="toast" id="toast"></div>
 <script>
-const BUILD='2026-12-17 17:35';
+const BUILD='2026-12-17 17:40';
 /* ===== ลิงก์ Apps Script ของแอปตารางเวร (ลงท้าย /exec) ===== */
 const API_URL = 'https://script.google.com/macros/s/AKfycbyuwzWGHAN6vsESulQ6ki8QEtxE4OfxdwKrKcC_X4QFBidPDSZawtjIJ4KrA3NB7Ekc/exec';
 /* ========================================================== */
@@ -2477,6 +2478,9 @@ function renderIC(){
 const isAst=p=>p&&(p.cat==='NA'||p.cat==='PA');
 const PRISK=['Bedsore','Phlebitis','ท่อเลื่อนหลุด'];
 const pv=(dr,k,p,f)=>{const x=(dr.preg||{})[k];return x&&f in x?x[f]:(p?p[f]:'')},pset=(dr,k,f,v)=>{dr.preg=dr.preg||{};(dr.preg[k]=dr.preg[k]||{})[f]=v;dr.dirty=true;closeModal();renderPts();$('icDirty').textContent='มีการแก้ไขที่ยังไม่บันทึก'};
+// dropdown เลือก 1 ค่า (โหมดแก้ไข) / ข้อความ (โหมดดู)
+function dd1(key,p,f,optsFn,ed,cls){if(!p)return '<small>–</small>';const dr=draft(),v=String(pv(dr,key,p,f)||'');if(!(ed&&p.id))return v?(cls==='dept'?`<span class="dept">${esc(v)}</span>`:esc(v)):'<small>–</small>';
+  const O=[...new Set([...optsFn(),v].map(x=>String(x||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'th'));return `<select class="pdd w" data-dd1="${f}" data-k="${esc(key)}"><option value="">–</option>${O.map(o=>`<option${o===v?' selected':''}>${esc(o)}</option>`).join('')}<option value="__o">✏️ อื่น ๆ…</option></select>`}
 const hadOpts=()=>[...new Set([...(PTS&&PTS.hadOpts&&PTS.hadOpts.length?PTS.hadOpts:((DEF_CHECKS.find(g=>g.id==='had')||{}).items||[]).map(x=>x.n||x)),...((PTS&&PTS.my&&PTS.my.had)||[])])];
 // ป้ายที่เลือก (กด × เอาออก) + dropdown เพิ่ม
 function ddMulti(f,k,cur,opts,ed,cls,ph){const chips=cur.map(x=>`<span class="rkc on ${cls}">${esc(x)}${ed?`<b class="rmx" data-rm="${f}" data-k="${esc(k)}" data-v="${esc(x)}">×</b>`:''}</span>`).join('');
@@ -2488,7 +2492,7 @@ function ptSet(f,k,fn){const dr=draft(),p=(PTS&&PTS.list||[]).find(x=>bk(x)===k)
   else{const L=fn(f==='dx'?String(pv(dr,k,p,'dx')||'').split(',').map(x=>x.trim()).filter(Boolean):[]);dr.preg=dr.preg||{};(dr.preg[k]=dr.preg[k]||{})[f]=f==='dx'?L.join(', '):L[0]}
   dr.dirty=true;renderPts();$('icDirty').textContent='มีการแก้ไขที่ยังไม่บันทึก'}
 $('ptTable').addEventListener('change',e=>{const s=e.target.closest('[data-ddm],[data-dd1]');if(!s)return;let v=s.value;if(!v)return;if(v==='__o'){v=(prompt('พิมพ์เอง')||'').trim();if(!v){s.value='';return}}
-  if(s.dataset.ddm)return ptSet(s.dataset.ddm,s.dataset.k,L=>L.includes(v)?L:[...L,v]);const f=s.dataset.dd1;if(f==='sos'||f==='breath'){const dr=draft();dr.preg=dr.preg||{};(dr.preg[s.dataset.k]=dr.preg[s.dataset.k]||{})[f]=v;dr.dirty=true;renderPts();$('icDirty').textContent='มีการแก้ไขที่ยังไม่บันทึก'}});
+  if(s.dataset.ddm)return ptSet(s.dataset.ddm,s.dataset.k,L=>L.includes(v)?L:[...L,v]);const f=s.dataset.dd1;if(['sos','breath','type','doctor'].includes(f)){const dr=draft();dr.preg=dr.preg||{};(dr.preg[s.dataset.k]=dr.preg[s.dataset.k]||{})[f]=v;dr.dirty=true;renderPts();$('icDirty').textContent='มีการแก้ไขที่ยังไม่บันทึก'}});
 $('ptTable').addEventListener('change',e=>{const s=e.target.closest('[data-dd1]');if(!s||s.value!=='')return;const dr=draft(),f=s.dataset.dd1;dr.preg=dr.preg||{};(dr.preg[s.dataset.k]=dr.preg[s.dataset.k]||{})[f]='';dr.dirty=true;renderPts()});
 $('ptTable').addEventListener('click',e=>{const x=e.target.closest('[data-rm]');if(!x)return;ptSet(x.dataset.rm,x.dataset.k,L=>L.filter(y=>y!==x.dataset.v))});
 const hadOf=(dr,k,p)=>(dr.phad&&dr.phad[k])?dr.phad[k]:String(p&&p.had||'').split(',').map(x=>x.trim()).filter(Boolean);
@@ -2525,8 +2529,8 @@ function renderPts(){
   const sh0=shOf(icDate,icShift),AS=sh0.assign||{},AA=sh0.assignA||{},PR=dr.prisk||(dr.prisk={}),nm=id=>id&&byId(id)?esc(fullN?fullN(byId(id)):byId(id).name):'<small>–</small>';
   $('ptTable').innerHTML=`<thead><tr><th>เตียง</th><th>ผู้ป่วย</th><th>แผนก</th><th>แพทย์เจ้าของไข้</th><th>วันนอน</th><th>ยา HAD ที่ on</th><th>การหายใจ</th><th>SOS</th><th>RN</th><th>ผช</th><th>Risk</th></tr></thead><tbody>`+
     (beds.map(({key,p})=>{const R=new Set(PR[key]||[]);return `<tr><td class="bedno">${esc(key.replace(/^HN:/,''))}</td><td class="pn">${p?`${esc(p.name)}<small>HN ${esc(p.hn)}${p.age?' · '+esc(p.age)+' ปี':''}</small><div class="pdx"><b>Dx</b> ${ddMulti('dx',key,String(pv(dr,key,p,'dx')||'').split(',').map(x=>x.trim()).filter(Boolean),(PTS&&PTS.dxOpts)||[],p.id&&ped,'dx','＋ เลือก Dx')}</div>${p.allergy&&!/^(ไม่มี|ปฏิเสธ|-|no|none|nkda)$/i.test(p.allergy.trim())?`<span class="tagx tag-a">⚠ แพ้ ${esc(p.allergy)}</span>`:''}`:'<small>—</small>'}</td>
-      <td class="pdep" data-l="แผนก">${p&&p.type?`<span class="dept">${esc(p.type)}</span>`:'<small>–</small>'}</td>
-      <td class="pdoc" data-l="แพทย์">${p&&p.doctor?esc(p.doctor):'<small>–</small>'}</td>
+      <td class="pdep" data-l="แผนก">${dd1(key,p,'type',()=>['Med','Surg','Neuro sx','Neuro med','Ortho','OB-GYN','Ped','ENT','Eye','Uro','CVT',...((PTS&&PTS.deptOpts)||[]),...((PTS&&PTS.my&&PTS.my.dept)||[]),...((PTS&&PTS.list)||[]).map(x=>x.type)],ped,'dept')}</td>
+      <td class="pdoc" data-l="แพทย์">${dd1(key,p,'doctor',()=>[...((PTS&&PTS.docOpts)||[]),...((PTS&&PTS.my&&PTS.my.doc)||[]),...((PTS&&PTS.list)||[]).map(x=>x.doctor)],ped,'doc')}</td>
       <td class="plos" data-l="วันนอน">${p?(()=>{const n=losOf(p.admit);return n==null?'<small>–</small>':`<b>${n}</b> วัน`})():'<small>–</small>'}</td>
       <td class="prk phad3" data-l="ยา HAD">${p?ddMulti('had',key,hadOf(dr,key,p),hadOpts(),p.id&&ped,'had','＋ เลือกยา'):'<small>–</small>'}</td>
       <td class="pbr" data-l="การหายใจ">${(()=>{const v=p?(pv(dr,key,p,'breath')||(!(dr.preg||{})[key]?p.vent:'')):'';if(!(p&&p.id&&ped))return v?`<span class="rkc on br">${esc(v)}</span>`:'<small>–</small>';const O=[...new Set(['Ventilator','HFNC','BiPAP','Canular','T-piece','Room air',...((PTS&&PTS.my&&PTS.my.breath)||[]),...(v?[v]:[])])];return `<select class="pdd" data-dd1="breath" data-k="${esc(key)}"><option value="">–</option>${O.map(o=>`<option${o===v?' selected':''}>${esc(o)}</option>`).join('')}<option value="__o">✏️ อื่น ๆ…</option></select>`})()}</td>
