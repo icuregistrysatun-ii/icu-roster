@@ -1020,7 +1020,7 @@ select.pdd[data-dd1="breath"]{border-style:solid;border-color:#80cbc4;color:#006
         </div>
       </div>
       <div class="tw" data-icp="pt">
-        <div class="th"><div class="tt">ผู้ป่วย</div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn btn-o btn-sm" id="ptLoad">↻ โหลดผู้ป่วยจาก Registry</button><button class="btn btn-p btn-sm" id="ptEdBtn">✏️ แก้ไขตาราง</button><button class="btn btn-p btn-sm" id="ptAuto" hidden>⚡ แบ่งอัตโนมัติ</button></div></div>
+        <div class="th"><div class="tt">ผู้ป่วย</div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn btn-o btn-sm" id="ptLoad">↻ โหลดผู้ป่วยจาก Registry</button><button class="btn btn-p btn-sm" id="ptAuto" hidden>⚡ แบ่งอัตโนมัติ</button></div></div>
         <div id="ptInfo"></div>
         <div class="load" id="ptLoadBar"></div>
         <div class="ptscroll"><table class="s pt" id="ptTable"></table></div>
@@ -1029,7 +1029,7 @@ select.pdd[data-dd1="breath"]{border-style:solid;border-color:#80cbc4;color:#006
         <div class="th"><div class="tt">เวชระเบียนที่ต้องส่ง <small style="font-weight:500;color:var(--gray500)">D/C · Dead · Refer · ไม่สมัครอยู่ — ส่งภายใน 2 วัน</small></div><button class="btn btn-o btn-sm" id="mrLoad">↻ โหลดจาก Registry</button></div>
         <div id="mr"></div>
       </div>
-      <div class="savebar"><span class="hint" id="icDirty" style="align-self:center"></span><button class="btn btn-o" id="icCancel">ยกเลิก</button><button class="btn btn-p" id="icSave">💾 บันทึกแบ่งผู้ป่วย + ส่งเวร</button><button class="btn btn-p" id="icSaveX">💾 บันทึกหน้านี้</button></div>
+      <div class="savebar"><span class="hint" id="icDirty" style="align-self:center"></span><button class="btn btn-p" id="ptEdBtn" style="display:none">✏️ แก้ไข</button><button class="btn btn-o" id="icCancel">ยกเลิก</button><button class="btn btn-p" id="icSave">💾 บันทึกแบ่งผู้ป่วย + ส่งเวร</button><button class="btn btn-p" id="icSaveX">💾 บันทึกหน้านี้</button></div>
       </div>
     </section>
 
@@ -1170,7 +1170,7 @@ select.pdd[data-dd1="breath"]{border-style:solid;border-color:#80cbc4;color:#006
 </div>
 <div class="toast" id="toast"></div>
 <script>
-const BUILD='2026-12-17 14:14';
+const BUILD='2026-12-17 14:26';
 /* ===== ลิงก์ Apps Script ของแอปตารางเวร (ลงท้าย /exec) ===== */
 const API_URL = 'https://script.google.com/macros/s/AKfycbyuwzWGHAN6vsESulQ6ki8QEtxE4OfxdwKrKcC_X4QFBidPDSZawtjIJ4KrA3NB7Ekc/exec';
 /* ========================================================== */
@@ -2378,7 +2378,7 @@ function renderGate(){
 let icTab=VIEW.ict||'sum';
 function setIcTab(t){icTab=t;VIEW.ict=t;ls.set(LSK+'-view',VIEW);document.querySelectorAll('#icTabs [data-ict]').forEach(b=>b.classList.toggle('on',b.dataset.ict===t));
   document.querySelectorAll('#icMain [data-icp]').forEach(x=>x.style.display=x.dataset.icp===t?'':'none');const sb=document.querySelector('#sec-ic .savebar');if(sb){sb.style.display=(t==='pt'||t==='ho')?'':'none';const main=t==='pt'||t==='ho'||(typeof dirtyIC==='function'&&dirtyIC())&&t!=='duty';$('icSave').style.display=main?'':'none';$('icCancel').style.display=main?'':'none';$('icSaveX').style.display=main?'none':'';
-    $('icSave').textContent=t==='ho'?'💾 บันทึกส่งเวร':t==='pt'?'💾 บันทึกตาราง':'💾 บันทึกแบ่งผู้ป่วย + ส่งเวร';$('icSaveX').textContent=t==='duty'?'💾 บันทึก assign เวรถัดไป':'💾 บันทึกหน้านี้'}const tb=$('icTabs').querySelector('.on');if(tb)tb.scrollIntoView({block:'nearest',inline:'center'})}
+    $('icSave').textContent=t==='ho'?'💾 บันทึก':t==='pt'?'💾 บันทึก':'💾 บันทึกแบ่งผู้ป่วย + ส่งเวร';$('ptEdBtn').style.display='none';if(t==='pt'&&typeof ptBar==='function')ptBar(isAdmin()||isNear(icDate));$('icSaveX').textContent=t==='duty'?'💾 บันทึก assign เวรถัดไป':'💾 บันทึกหน้านี้'}const tb=$('icTabs').querySelector('.on');if(tb)tb.scrollIntoView({block:'nearest',inline:'center'})}
 $('icSaveX').onclick=()=>{if(icTab==='duty'){const b=$('dutySave');if(b&&!b.disabled)return b.click();return toast(b?'ไม่มีอะไรต้องบันทึก — ข้อมูล assign เป็นปัจจุบันแล้ว ✓':'แก้ไขได้เฉพาะอินชาร์จของเวร')}
   const msg={sum:'บันทึกแล้ว ✓ — Risk, ตัด OT และกรณีพิเศษ บันทึกทันทีทุกครั้งที่กด',chk:'บันทึกแล้ว ✓ — ผลเช็คบันทึกทันทีเมื่อกดเช็คแต่ละรายการ',team:'บันทึกแล้ว ✓ — การยืนยันขึ้นเวรบันทึกทันทีเมื่อกด',mr:'บันทึกแล้ว ✓ — การส่งเวชระเบียนบันทึกทันทีเมื่อกด'};toast(msg[icTab]||'บันทึกแล้ว ✓');renderIC()};
 $('icTabs').addEventListener('click',e=>{const b=e.target.closest('[data-ict]');if(b){setIcTab(b.dataset.ict);window.scrollTo({top:0})}});
@@ -2457,6 +2457,8 @@ $('ptTable').addEventListener('click',e=>{const pb=e.target.closest('[data-pbr]'
     const dr=draft(),k=bk(p),cur2=hadOf(dr,k,p);multiPick(`💊 ยา HAD · เตียง ${p.bed}`,[...new Set([...opts,...cur2])],cur2,L=>{dr.phad=dr.phad||{};dr.phad[k]=L;dr.dirty=true;closeModal();renderPts();$('icDirty').textContent='มีการแก้ไขที่ยังไม่บันทึก'})}});
 $('ptTable').addEventListener('click',e=>{const b=e.target.closest('[data-prk]');if(!b||b.disabled)return;const dr=draft(),k=b.dataset.prk,r=b.dataset.r;dr.prisk=dr.prisk||{};const S=new Set(dr.prisk[k]||[]);S.has(r)?S.delete(r):S.add(r);if(S.size)dr.prisk[k]=[...S];else delete dr.prisk[k];dr.dirty=true;renderPts()});
 let ptEd=false;
+// แถบล่างของหน้าผู้ป่วย: ดูอยู่ = [✏️ แก้ไข] · แก้อยู่ = [ยกเลิก][💾 บันทึก]
+function ptBar(near){if(icTab!=='pt')return;const dr=drafts[icDate+icShift],ed=ptEd||(dr&&dr.dirty);$('ptEdBtn').style.display=near&&!ed?'':'none';$('icSave').style.display=ed?'':'none';$('icCancel').style.display=ed?'':'none';$('icSave').textContent='💾 บันทึก';if(ed){$('icCancel').disabled=false;$('icSave').disabled=false}const sb=document.querySelector('#sec-ic .savebar');if(sb)sb.style.display=near||ed?'':'none'}
 $('ptEdBtn').onclick=()=>{ptEd=!ptEd;if(ptEd&&!PTS)loadPts(false);renderPts();if(ptEd)toast('โหมดแก้ไข — แก้แล้วกด 💾 บันทึกด้านล่าง')};
 function renderPts(){
   const dr=draft(),all=team().filter(nurse),tm=all.filter(p=>!isAst(p)),at=all.filter(isAst),beds=bedList(),near=icEdit();dr.assignA=dr.assignA||{};
@@ -2473,13 +2475,13 @@ function renderPts(){
       <td class="psos" data-l="SOS">${(()=>{const v=p?String(pv(dr,key,p,'sos')??''):'';if(!(p&&p.id&&ped))return v!==''?`<b class="${+v>=4?'hi':''}">${esc(v)}</b>`:'<small>–</small>';return `<select class="pdd sos${+v>=4&&v!==''?' hi':''}" data-dd1="sos" data-k="${esc(key)}"><option value="">–</option>${Array.from({length:21},(_,i)=>`<option${String(i)===v?' selected':''}>${i}</option>`).join('')}</select>`})()}</td>
       <td class="pnm" data-l="RN">${nm(AS[key])}</td><td class="pnm" data-l="ผช">${nm(AA[key])}</td>
       <td class="prk" data-l="Risk">${ddMulti('risk',key,[...R],[...PRISK,...((PTS&&PTS.my&&PTS.my.risk)||[])],ped,'','＋ เลือก Risk')}</td></tr>`}).join('')||`<tr><td colspan="9" class="empty">ยังไม่มีรายการเตียง — เชื่อม ICU Registry หรือใส่เตียงที่ ตั้งค่า → เตียง (เช่น 1-14)</td></tr>`)+'</tbody>';
-  {const eb=$('ptEdBtn');if(eb){eb.hidden=!near;eb.textContent=ptEd?'✓ แก้ไขอยู่ — กดบันทึกด้านล่าง':'✏️ แก้ไขตาราง';eb.classList.toggle('btn-p',!ptEd);eb.classList.toggle('btn-o',ptEd)}}
+  ptBar(near);
   $('ptInfo').innerHTML+=`<div class="note" style="padding:2px 12px 6px">RN / ผช มาจากการ assign ของอินชาร์จเวรก่อนหน้า${Object.keys(AS).length?'':' — <b>เวรนี้ยังไม่ได้ assign</b>'}</div>`;
   const why=!isAdmin()&&!isNear(icDate)?'แบ่งเตียงได้เฉพาะเวรของเมื่อวาน วันนี้ และพรุ่งนี้':shOf(icDate,icShift).lock&&!isAdmin()?'เวรนี้ล็อกแล้ว — กด "ขอแก้ไข" ก่อน':!all.length?'ยังไม่มีพยาบาลในเวรนี้ตามตารางเวร':'';
   if(why)$('ptInfo').innerHTML+=`<div class="banner" style="margin:6px 12px">⚠️ ${why}</div>`;
   {const P=beds.map(x=>x.p).filter(Boolean),had=P.filter(p=>hadOf(dr,bk(p),p).length).length,tube=P.filter(p=>/ventilator|t-?piece|tube|ett|tracheo/i.test(String(pv(dr,bk(p),p,'breath')||'')+' '+(p.vent&&!p.breath?p.vent:''))).length,sos=P.filter(p=>{const v=pv(dr,bk(p),p,'sos');return v!==''&&v!=null&&+v>=4}).length,bs=P.filter(p=>((dr.prisk||{})[bk(p)]||[]).some(r=>/bedsore|แผลกดทับ|pressure/i.test(r))).length;
    $('ptLoadBar').innerHTML=P.length?`<div class="ptsum"><div><b>${had}</b><span>💊 ใช้ยา HAD</span></div><div><b>${tube}</b><span>🫁 On tube</span></div><div class="${sos?'hi':''}"><b>${sos}</b><span>⚠️ SOS ≥ 4</span></div><div class="${bs?'hi':''}"><b>${bs}</b><span>🩹 Bedsore</span></div></div><div class="note" style="padding:4px 2px 0;text-align:center">จากผู้ป่วยทั้งหมด ${P.length} เตียง · On tube = Ventilator / T-piece</div>`:''}
-  $('icDirty').textContent=dr.dirty?'มีการแก้ไขที่ยังไม่บันทึก':'';$('icSave').disabled=!near;$('icCancel').disabled=!dr.dirty;
+  $('icDirty').textContent=dr.dirty?'มีการแก้ไขที่ยังไม่บันทึก':'';$('icSave').disabled=!near;$('icCancel').disabled=!dr.dirty&&!(icTab==='pt'&&ptEd);
 }
 /* แก้ Dx / ยา HAD → บันทึกกลับ ICU Registry */
 $('ptTable').addEventListener('click',e=>{const b=e.target.closest('[data-pedit]');if(b)ptEdit(b.dataset.pedit,{date:icDate,shift:icShift},()=>renderPts())});
