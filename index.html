@@ -835,12 +835,36 @@ select.pdd[data-dd1="breath"]{border-style:solid;border-color:#80cbc4;color:#006
 .pdoc{font-size:12.5px;min-width:110px}
 @media(max-width:600px){.ptscroll #ptTable{min-width:1100px;width:1100px}}
 select.pdd.w{border-style:solid;border-color:#cfd8dc;color:#263238;max-width:170px}
+/* ===== จองเตียงจากวอร์ด ===== */
+#bookPage{min-height:100vh;background:linear-gradient(180deg,#e3f2fd,#f5f9ff 40%)}
+.bkw{max-width:560px;margin:0 auto;padding:16px 14px 40px}
+.bkh{display:flex;gap:12px;align-items:center;background:linear-gradient(135deg,#1565c0,#1e88e5);color:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 4px 14px rgba(21,101,192,.3);margin-bottom:12px}
+.bkh .bkl{font-size:34px}.bkh b{display:block;font-size:18px}.bkh span{font-size:13px;opacity:.9}
+.bkc{background:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 2px 10px rgba(30,60,90,.08)}
+.bks{font-weight:700;color:#1565c0;font-size:14px;margin:14px 0 6px;border-bottom:1px solid #e3eaf2;padding-bottom:4px}.bks:first-child{margin-top:0}
+.bkc input,.bkc select,.bkc textarea{width:100%;box-sizing:border-box;font:inherit;font-size:16px;border:1px solid #cfd8dc;border-radius:10px;padding:10px 12px}
+.bk2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bkv{display:flex;gap:8px;flex-wrap:wrap}.bkv label{display:flex;align-items:center;gap:6px;border:1px solid #cfd8dc;border-radius:10px;padding:8px 12px;font-size:14.5px}.bkv input{width:auto}
+.bkok{background:#e8f5e9;color:#2e7d32;border-radius:10px;padding:10px;text-align:center;font-weight:600;margin-bottom:10px}
+.bkst{text-align:center;border-radius:14px;padding:16px;margin-bottom:12px}.bkst div{font-size:40px}.bkst b{display:block;font-size:19px}.bkst span{display:block;margin-top:6px}.bkst small{display:block;color:#78909c;margin-top:6px}
+.bkst.wait{background:#fff8e1;color:#8d6e00}.bkst.ok{background:#e8f5e9;color:#1b5e20}.bkst.no{background:#ffebee;color:#b71c1c}
+.bkinfo{display:grid;gap:6px}.bkinfo div{display:flex;gap:8px;border-bottom:1px dashed #eceff1;padding:4px 0}.bkinfo span{color:#78909c;min-width:60px}
+.brc .brn{background:#c62828;color:#fff;border-radius:999px;padding:1px 9px;font-size:12px;margin-left:6px}
+.brq{border:1px solid #e3eaf2;border-radius:12px;padding:10px 12px;margin:8px 0;background:#fff}.brq.new{border-color:#ffcc80;background:#fffaf0;box-shadow:0 0 0 2px #fff3e0}
+.brq.accept{opacity:.85}.brq.reject{opacity:.7}
+.brh{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.brh b{color:#1565c0}.brh small{color:#90a4ae}.brs{margin-left:auto;font-size:12.5px;font-weight:600}
+.brb{font-size:14px;line-height:1.55;margin-top:4px}.brr{background:#f5f5f5;border-radius:8px;padding:4px 8px;margin:4px 0;font-size:13.5px}.brm{font-size:12.5px;color:#546e7a}.brr2{font-size:12.5px;color:#2e7d32;margin-top:3px}
+.bra{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.wqr{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px}.wqr img{border:1px solid #e3eaf2;border-radius:10px}.wqr code{display:block;font-size:12px;word-break:break-all;background:#f5f7fa;border-radius:6px;padding:4px 6px;margin-top:4px}
+.wtab code.wc{font-size:16px;font-weight:700;letter-spacing:2px;color:#0d47a1}.wtab tr.off td{opacity:.45}
+.bkc textarea{min-height:0!important;height:auto}.bkv label{padding:6px 10px!important;min-height:0}.bkv label input{margin:0}
 </style>
 </head>
 <body>
 <div id="boot"><span class="spin"></span> กำลังโหลด…</div>
 
 <!-- LOGIN -->
+<div id="bookPage" style="display:none"></div>
 <div id="loginPage">
   <form class="config-box" id="loginForm">
     <img src="icon-192.png?v=4" alt="" class="c-logo">
@@ -911,7 +935,7 @@ select.pdd.w{border-style:solid;border-color:#cfd8dc;color:#263238;max-width:170
     <button class="nav-item" data-s="dash"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>Dashboard</button>
     <button class="nav-item" data-s="today"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm.5 5v5.25l4.5 2.67-.75 1.23L11 13V7h1.5z"/></svg>เวรวันนี้</button>
     <button class="nav-item" data-s="asg"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1s-2.4.84-2.82 2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm-2 14-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>Assign วันนี้</button>
-    <button class="nav-item ic-only" data-s="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>อินชาร์จ</button>
+    <button class="nav-item ic-only" data-s="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>อินชาร์จ<span class="cnt" id="brCnt" hidden></span></button>
     <button class="nav-item" data-s="work"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/></svg>งานของฉัน</button>
     <button class="nav-item" data-s="roster"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V9h14v11zM7 11h5v5H7z"/></svg>ตารางเวรทั้งหมด</button>
     <button class="nav-item" data-s="doc"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 8h-2V6a5 5 0 0 0-10 0v2H5v2h2v1a5 5 0 0 0 4 4.9V19H8v2h8v-2h-3v-3.1A5 5 0 0 0 17 11v-1h2V8zM9 6a3 3 0 0 1 6 0v2H9V6z"/></svg>ตารางเวรแพทย์ ICU</button>
@@ -1169,6 +1193,10 @@ select.pdd.w{border-style:solid;border-color:#cfd8dc;color:#263238;max-width:170
         </div>
       </div>
       <div class="tw adm-blk" style="margin-bottom:14px">
+        <div class="th"><div class="tt">🏥 วอร์ดที่จองเตียง ICU ได้ — ลิงก์ / QR / รหัสรายวอร์ด</div></div>
+        <div id="wardAdm" style="padding:10px 12px"></div>
+      </div>
+      <div class="tw adm-blk" style="margin-bottom:14px">
         <div class="th"><div class="tt">ใบมอบหมายงาน — ทีม / ตำแหน่ง / หน้าที่ CPR-อัคคีภัย / หน้าที่พิเศษ</div><button class="btn btn-o btn-sm" id="tfReset">คืนค่าตามใบเดิม</button></div>
         <div id="tfEdit"></div>
       </div>
@@ -1195,7 +1223,7 @@ select.pdd.w{border-style:solid;border-color:#cfd8dc;color:#263238;max-width:170
 </div>
 <div class="toast" id="toast"></div>
 <script>
-const BUILD='2026-12-17 17:40';
+const BUILD='2026-12-17 18:02';
 /* ===== ลิงก์ Apps Script ของแอปตารางเวร (ลงท้าย /exec) ===== */
 const API_URL = 'https://script.google.com/macros/s/AKfycbyuwzWGHAN6vsESulQ6ki8QEtxE4OfxdwKrKcC_X4QFBidPDSZawtjIJ4KrA3NB7Ekc/exec';
 /* ========================================================== */
@@ -1483,7 +1511,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closeS
 function renderAll(){if(!D)return;
   const pend=D.requests.filter(q=>q.status==='pending').length,show=isSched()&&pend>0;
   [$('reqCnt'),$('reqCnt2')].forEach(e=>{if(e){e.hidden=!show;e.textContent=pend}});
-  const pu=D.pendingUsers||0;$('usrCnt').hidden=!(isAdmin()&&pu);$('usrCnt').textContent=pu;
+  const pu=D.pendingUsers||0;$('usrCnt').hidden=!(isAdmin()&&pu);$('usrCnt').textContent=pu;{const bn=D.breqN||0;$('brCnt').hidden=!bn;$('brCnt').textContent=bn}
   ({today:renderToday,asg:renderAsg,work:renderWork,dash:renderDash,doc:renderDoc,log:renderLog,my:renderMy,roster:renderRoster,ic:renderIC,req:renderReq,summary:renderSummary,staff:renderStaff,settings:renderSettings,users:renderUsers}[curSec]||renderToday)()}
 
 
@@ -2012,6 +2040,20 @@ const otRule=()=>C().otRule||OT_DEF;
 function otNeed(cen){const R=otRule(),r=(R.rn||[]).slice().sort((a,b)=>b[0]-a[0]).find(x=>cen>=x[0]);return {rn:r?r[1]:0,ast:cen<=R.ast}}
 const OTC={};
 function otWant(nd,nr,na){const r=Math.min(nd.rn,nr),L=[];if(r>0)L.push(`RN OT ออฟ <b>${r}</b> คน`);if(na&&nd.ast)L.push(`ผู้ช่วย OT <b>ออฟ</b> <small>(ยอด ≤ ${otRule().ast})</small>`);return L.length?'แนะนำ: '+L.join(' · '):'OT ขึ้นครบ'}
+/* คำขอจองเตียงจากวอร์ดอื่น */
+let BREQ=null,BREQ_AT=0;
+async function loadBreq(){try{BREQ=await api('bookReqs');BREQ_AT=Date.now();D.breqN=BREQ.filter(x=>x.status==='new').length;$('brCnt').hidden=!D.breqN;$('brCnt').textContent=D.breqN;if(curSec==='ic')renderIC()}catch(e){}}
+function brCard(){if(!BREQ||Date.now()-BREQ_AT>60e3){if(!loadBreq.busy){loadBreq.busy=1;loadBreq().finally(()=>loadBreq.busy=0)}}if(!BREQ)return '';
+  const ed=icOk()||isAdmin(),N=BREQ.filter(x=>x.status==='new'),O=BREQ.filter(x=>x.status!=='new').slice(0,5);if(!N.length&&!O.length)return '';
+  const it=x=>`<div class="brq ${x.status}"><div class="brh"><b>${esc(x.wardName)}</b><small>${esc(x.at)}</small>${x.status!=='new'?`<span class="brs">${x.status==='accept'?'✅ รับจองแล้ว':'❌ ปฏิเสธ'}</span>`:''}</div>
+    <div class="brb"><b>${esc(x.name)}</b>${x.hn?` · HN ${esc(x.hn)}`:''}${x.age?` · ${esc(x.age)} ปี`:''}<div>Dx: ${esc(x.dx)}</div>${x.reason?`<div class="brr">${esc(x.reason)}</div>`:''}<div class="brm">${x.vent?`🫁 ${esc(x.vent)} · `:''}${x.doc?`👨‍⚕️ ${esc(x.doc)} · `:''}${x.when?`⏰ ${esc(x.when)} · `:''}📞 ${esc(x.contact)} <a href="tel:${esc(x.phone)}">${esc(x.phone)}</a></div>${x.reply?`<div class="brr2">ตอบกลับ: ${esc(x.reply)}${x.by?` (${esc(x.by)})`:''}</div>`:''}</div>
+    ${ed?(x.status==='new'?`<div class="bra"><button class="btn btn-p btn-sm" data-bra="accept" data-id="${x.id}">✓ รับจอง</button><button class="btn btn-o btn-sm" data-bra="reject" data-id="${x.id}">✕ รับไม่ได้</button><a class="btn btn-o btn-sm" href="tel:${esc(x.phone)}">📞 โทร</a></div>`:`<div class="bra"><button class="btn btn-o btn-sm" data-bra="new" data-id="${x.id}">↺ เปลี่ยนใจ</button></div>`):''}</div>`;
+  return `<div class="otcard brc"><div class="ml">🔔 คำขอจองเตียงจากวอร์ด ${N.length?`<span class="brn">${N.length} รายใหม่</span>`:''}</div>${N.map(it).join('')}${O.length?`<details><summary>ดูที่ตอบแล้ว (${O.length})</summary>${O.map(it).join('')}</details>`:''}</div>`}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-bra]');if(!b)return;const act=b.dataset.bra;let reply='';
+  if(act==='reject'){const r0=prompt('เหตุผลที่รับไม่ได้ (วอร์ดจะเห็นข้อความนี้)','เตียงเต็ม');if(r0===null)return;reply=r0}
+  if(act==='accept'){const r0=prompt('ข้อความถึงวอร์ด (ไม่ใส่ก็ได้)','รับจองแล้ว จะโทรแจ้งเมื่อเตียงพร้อม');if(r0===null)return;reply=r0}
+  b.disabled=true;try{const r=await api('bookReqAct',{id:b.dataset.id,act,reply});BREQ=r.reqs;BREQ_AT=Date.now();D.breqN=BREQ.filter(x=>x.status==='new').length;$('brCnt').hidden=!D.breqN;$('brCnt').textContent=D.breqN;
+    const k=icDate+icShift;if(CEN[k])CEN[k].book=r.books;toast(act==='accept'?'รับจองแล้ว — เพิ่มในเคสจอง ✓':act==='reject'?'แจ้งวอร์ดว่ารับไม่ได้แล้ว':'ย้อนเป็นรอพิจารณา');renderIC()}catch(err){toast(errMsg(err),1);b.disabled=false}});
 function absCard(d,s){const ed=isShiftICp(d,s)&&(isAdmin()||isNear(d))&&canConfirm(d),on=C().staff.filter(p=>p.cat!=='CL'&&has(val(p.id,d),s));if(!on.length)return '';
   return `<div class="otcard"><div class="ml">🤒 กรณีพิเศษ เวร${SN[s]} ${ths(d)} <small style="font-weight:400;color:var(--gray500)">ป่วย / ประชุม / ลา — ขึ้นในประกาศยอดด้านบน</small></div>
     <div class="atl">${on.map(p=>{const x=cfDate(d,p.id)[s],a=x&&x!=='ok';return `<button class="atc${a?' ab':''}" ${ed?`data-absx="${p.id}" data-d="${d}" data-s="${s}"`:'disabled'}>${esc(fullN?fullN(p):p.name)}${a?`<small>${esc(rsnLbl(x))}</small>`:''}</button>`}).join('')}</div>
@@ -2048,7 +2090,7 @@ function renderCen(el,d,s){
     if(nm.length)h+=`<div class="note" style="padding:6px 0 0">${nm.join('<br>')}</div>`;
     {const rx=RO?{d,s}:nextOf(d,s),rn=shOf(rx.d,rx.s).rnote;if(rn)h+=`<div class="ml" style="margin-top:10px">⚠️ Risk</div><div class="note" style="padding:2px 0 0;font-size:14px;white-space:pre-wrap;color:#b71c1c">${esc(rn)}</div>`}
     }
-    h+='</div>'+(el==='icCen'?(()=>{const n=nextOf(d,s);return otCard(c,n.d,n.s,1)+absCard(n.d,n.s)})():'');
+    h+='</div>'+(el==='icCen'?(()=>{const n=nextOf(d,s);return brCard()+otCard(c,n.d,n.s,1)+absCard(n.d,n.s)})():'');
   }
   h+=`<div class="ml" style="margin-top:10px;display:flex;align-items:center;gap:8px">📋 เคสจอง (${bw.length})${ed?'<button class="btn btn-o btn-sm" data-bk="new" style="margin-left:auto">＋ เพิ่มเคสจอง</button>':''}</div>`;
   h+=B.length?`<ul class="bklist">${B.map(x=>`<li class="${x.status}"><div><b>${esc(x.dx||x.name||'-')}</b>${x.name&&x.dx?' · '+esc(x.name):''}${x.hn?' · HN '+esc(x.hn):''}<small>${[x.from&&'จาก '+x.from,x.doc&&x.doc,x.when&&'คาดว่า '+x.when,x.note].filter(Boolean).map(esc).join(' · ')}${x.status!=='wait'?` · <b>${x.status==='admit'?'✓ รับแล้ว':'✕ ยกเลิก'}</b>`:''}</small></div>${ed&&x.status==='wait'?`<span class="ubtns"><button class="btn btn-p btn-sm" data-bk="${x.id}" data-st="admit">รับแล้ว</button><button class="btn btn-o btn-sm" data-bk="${x.id}" data-st="cancel">ยกเลิก</button></span>`:''}</li>`).join('')}</ul>`:'<div class="note">ไม่มีเคสจอง</div>';
@@ -3154,7 +3196,7 @@ $('uNew').addEventListener('submit',async e=>{e.preventDefault();const n=$('unNa
 
 
 /* ======================= SETTINGS (admin) ======================= */
-function renderSettings(){const c=C();renderCkEdit();renderTF();['M','A','N'].forEach(s=>{$('n'+s).value=c.need[s];$('r'+s).value=c.needRN[s]});
+function renderSettings(){const c=C();renderCkEdit();renderTF();if(isAdmin())renderWardAdm();['M','A','N'].forEach(s=>{$('n'+s).value=c.need[s];$('r'+s).value=c.needRN[s]});
   $('regAuth').checked=!!c.regAuth;renderRules();{const R=C().otRule||{rn:[[13,0],[11,1],[9,2],[6,3],[0,4]],ast:7};$('otRN').value=R.rn.map(x=>x.join(':')).join(', ');$('otAST').value=R.ast}$('quota').value=c.quota||0;renderOc();$('mbRN').value=bedMax({cat:'RN'});$('mbNA').value=bedMax({cat:'NA'});$('beds').value=c.beds||'';$('org').value=c.org||'';$('ward').value=c.ward||'';
   const codes=sortT(CODE_LIST.map(x=>x[0]).filter(x=>x!=='off'&&x!=='[ล]').concat(Object.keys(c.rates||{})));
   $('rates').innerHTML=`<thead><tr><th>รหัส</th>${CATS.map(k=>`<th>${CATS_SHORT[k]}</th>`).join('')}</tr></thead><tbody>`+
@@ -3215,8 +3257,58 @@ $('ckAddG').onclick=()=>{openModal('เพิ่มหมวดเช็ค',`<l
   $('mBody').querySelectorAll('[data-ngt]').forEach(b=>b.onclick=()=>{const n=$('ngN').value.trim();if(!n)return toast('ใส่ชื่อหมวดก่อน',1);ckList().push({id:'g'+Date.now().toString(36),name:n,type:b.dataset.ngt,items:[]});queueCfg();closeModal();renderCkEdit()})};
 $('ckReset').onclick=()=>{if(!confirm('ตั้งรายการเช็คกลับเป็นค่าเริ่มต้น?'))return;C().checks=JSON.parse(JSON.stringify(DEF_CHECKS));queueCfg();renderCkEdit();toast('ตั้งค่ารายการเช็คเป็นค่าเริ่มต้นแล้ว')};
 
+/* ======================= จองเตียง ICU จากวอร์ดอื่น (หน้าสาธารณะ) ======================= */
+const bookUrl=()=>location.href.split('#')[0]+'#book';
+async function bookPage(){['loginPage','regPage','cpwPage','boot','appPage'].forEach(id=>{const e=$(id);if(e)e.style.display='none'});const P=$('bookPage');P.style.display='block';
+  const tok=(location.hash.match(/^#book\/s\/([a-f0-9]+)/)||[])[1];P.innerHTML='<div class="bkw"><div class="bkc"><div class="note">กำลังโหลด…</div></div></div>';
+  if(tok)return bookStat(tok);
+  let I;try{I=await api('bookInfo')}catch(e){P.innerHTML=`<div class="bkw"><div class="bkc"><div class="banner">${esc(errMsg(e))}</div></div></div>`;return}
+  const last=(()=>{try{return JSON.parse(localStorage.getItem('bkLast')||'{}')}catch(e){return {}}})();
+  P.innerHTML=`<div class="bkw"><div class="bkh"><div class="bkl">🏥</div><div><b>ขอจองเตียง ${esc(I.icu)}</b><span>${esc(I.org||'')}</span></div></div>
+   <form class="bkc" id="bkF" autocomplete="off">
+    <div class="bks">1 · วอร์ดที่ขอ</div>
+    <div class="fg"><label for="bkW">วอร์ด *</label><select id="bkW" required><option value="">— เลือกวอร์ด —</option>${I.wards.map(w=>`<option value="${esc(w.id)}"${last.w===w.id?' selected':''}>${esc(w.name)}</option>`).join('')}</select></div>
+    <div class="fg"><label for="bkC">รหัสวอร์ด (6 หลัก) *</label><input id="bkC" inputmode="numeric" maxlength="6" required placeholder="ขอรหัสจาก ICU"></div>
+    <div class="bks">2 · ข้อมูลผู้ป่วย</div>
+    <div class="fg"><label for="bkN">ชื่อ-สกุล *</label><input id="bkN" required></div>
+    <div class="bk2"><div class="fg"><label for="bkH">HN</label><input id="bkH" inputmode="numeric"></div><div class="fg"><label for="bkA">อายุ</label><input id="bkA" inputmode="numeric"></div></div>
+    <div class="fg"><label for="bkD">Diagnosis *</label><input id="bkD" required></div>
+    <div class="fg"><label for="bkR">เหตุผลที่ขอ ICU / อาการตอนนี้</label><textarea id="bkR" rows="3" placeholder="เช่น on ETT, BP drop on NE, GCS…"></textarea></div>
+    <div class="fg"><label>ต้องการ Ventilator</label><div class="bkv">${['On ETT แล้ว','ต้องการ','ไม่ต้องการ'].map((v,i)=>`<label><input type="radio" name="bkV" value="${v}"${i===0?'':''}> ${v}</label>`).join('')}</div></div>
+    <div class="bk2"><div class="fg"><label for="bkDoc">แพทย์เจ้าของไข้</label><input id="bkDoc"></div><div class="fg"><label for="bkWhen">ต้องการย้ายเมื่อ</label><input id="bkWhen" placeholder="เช่น ด่วน / หลัง OR"></div></div>
+    <div class="bks">3 · ผู้ติดต่อ</div>
+    <div class="bk2"><div class="fg"><label for="bkCt">ชื่อผู้ติดต่อ *</label><input id="bkCt" required value="${esc(last.c||'')}"></div><div class="fg"><label for="bkPh">เบอร์โทร *</label><input id="bkPh" inputmode="tel" required value="${esc(last.p||'')}"></div></div>
+    <button class="btn btn-p" id="bkGo" style="width:100%;min-height:50px;font-size:17px;margin-top:6px">📨 ส่งคำขอจองเตียง</button>
+    <p class="note" style="text-align:center">ICU จะพิจารณาและติดต่อกลับ · ดูสถานะได้จากลิงก์หลังส่ง</p>
+   </form></div>`;
+  $('bkF').onsubmit=async e=>{e.preventDefault();const b=$('bkGo');b.disabled=true;b.textContent='กำลังส่ง…';
+    const body={ward:$('bkW').value,code:$('bkC').value.trim(),name:$('bkN').value,hn:$('bkH').value,age:$('bkA').value,dx:$('bkD').value,reason:$('bkR').value,vent:(document.querySelector('[name=bkV]:checked')||{}).value||'',doc:$('bkDoc').value,when:$('bkWhen').value,contact:$('bkCt').value,phone:$('bkPh').value};
+    try{const r=await api('bookReq',body);try{localStorage.setItem('bkLast',JSON.stringify({w:body.ward,c:body.contact,p:body.phone}))}catch(x){}location.hash='#book/s/'+r.tok;bookStat(r.tok,1)}
+    catch(err){b.disabled=false;b.textContent='📨 ส่งคำขอจองเตียง';toast(errMsg(err),1)}}}
+async function bookStat(tok,fresh){const P=$('bookPage');let x;try{x=await api('bookStatus',{tok})}catch(e){P.innerHTML=`<div class="bkw"><div class="bkc"><div class="banner">${esc(errMsg(e))}</div><a class="btn btn-o" href="#book" onclick="setTimeout(()=>location.reload(),50)">← กลับไปหน้าจอง</a></div></div>`;return}
+  const S={new:['⏳','รอ ICU พิจารณา','wait'],accept:['✅','ICU รับจองแล้ว','ok'],reject:['❌','ICU ไม่สามารถรับได้','no']}[x.status]||['⏳',x.status,'wait'],link=location.href;
+  P.innerHTML=`<div class="bkw"><div class="bkh"><div class="bkl">🏥</div><div><b>สถานะคำขอจองเตียง ICU</b><span>${esc(x.wardName)} · ส่งเมื่อ ${esc(x.at)}</span></div></div>
+   <div class="bkc">${fresh?'<div class="bkok">ส่งคำขอแล้ว ✓ — บันทึกลิงก์หน้านี้ไว้ดูสถานะ</div>':''}
+    <div class="bkst ${S[2]}"><div>${S[0]}</div><b>${S[1]}</b>${x.reply?`<span>${esc(x.reply)}</span>`:''}${x.by&&x.status!=='new'?`<small>โดย ${esc(x.by)} · ${esc(x.doneAt)}</small>`:''}</div>
+    <div class="bkinfo"><div><span>ผู้ป่วย</span><b>${esc(x.name)}</b></div><div><span>HN</span><b>${esc(x.hn||'-')}</b></div><div><span>Dx</span><b>${esc(x.dx)}</b></div></div>
+    <div style="display:flex;gap:8px;margin-top:12px"><button class="btn btn-o" id="bkRe" style="flex:1">↻ เช็คสถานะ</button><button class="btn btn-o" id="bkCp" style="flex:1">🔗 คัดลอกลิงก์</button></div>
+    <button class="btn btn-p" id="bkNew" style="width:100%;margin-top:8px">＋ ขอจองรายใหม่</button></div></div>`;
+  $('bkRe').onclick=()=>bookStat(tok);$('bkCp').onclick=async()=>{try{await navigator.clipboard.writeText(link);toast('คัดลอกลิงก์แล้ว')}catch(e){prompt('คัดลอกลิงก์',link)}};$('bkNew').onclick=()=>{location.hash='#book';bookPage()}}
+
+/* แอดมิน: รหัสวอร์ด / ลิงก์ / QR */
+async function renderWardAdm(op){const el=$('wardAdm');if(!el||!isAdmin())return;let W;try{W=await api('wardsAdm',op||{})}catch(e){el.innerHTML=`<div class="note">${esc(errMsg(e))}</div>`;return}
+  const u=bookUrl(),qr='https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=8&data='+encodeURIComponent(u);
+  el.innerHTML=`<div class="wqr"><img src="${qr}" alt="QR จองเตียง" width="140" height="140"><div><b>ลิงก์ขอจองเตียง (ใช้ร่วมทุกวอร์ด)</b><code>${esc(u)}</code><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><button class="btn btn-o btn-sm" id="wCp">🔗 คัดลอกลิงก์</button><a class="btn btn-o btn-sm" href="${qr.replace('220x220','600x600')}" target="_blank" rel="noopener">⬇️ QR ขนาดใหญ่ (พิมพ์ติดวอร์ด)</a></div><p class="note" style="padding:6px 0 0">แต่ละวอร์ดใช้รหัสของตัวเองตอนส่งคำขอ</p></div></div>
+   <table class="s wtab"><thead><tr><th>วอร์ด</th><th>รหัส</th><th></th></tr></thead><tbody>${W.map(w=>`<tr class="${w.on===false?'off':''}"><td>${esc(w.name)}</td><td><code class="wc">${esc(w.code)}</code></td><td style="white-space:nowrap"><button class="btn btn-o btn-sm" data-wrg="${w.id}">↻ รหัสใหม่</button> <button class="btn btn-o btn-sm" data-wtg="${w.id}">${w.on===false?'เปิด':'ปิด'}</button></td></tr>`).join('')}</tbody></table>
+   <div style="display:flex;gap:6px;margin-top:8px"><input id="wNew" placeholder="เพิ่มวอร์ด" style="flex:1;font:inherit;border:1px solid #cfd8dc;border-radius:8px;padding:7px 9px"><button class="btn btn-p btn-sm" id="wAdd">＋ เพิ่ม</button></div>`;
+  $('wCp').onclick=async()=>{try{await navigator.clipboard.writeText(u);toast('คัดลอกลิงก์แล้ว')}catch(e){prompt('คัดลอกลิงก์',u)}};
+  el.querySelectorAll('[data-wrg]').forEach(b=>b.onclick=()=>{if(confirm('สร้างรหัสใหม่? รหัสเดิมของวอร์ดนี้จะใช้ไม่ได้'))renderWardAdm({regen:b.dataset.wrg})});
+  el.querySelectorAll('[data-wtg]').forEach(b=>b.onclick=()=>renderWardAdm({toggle:b.dataset.wtg}));
+  $('wAdd').onclick=()=>{const n=$('wNew').value.trim();if(n)renderWardAdm({add:n})}}
+
 /* ======================= boot ======================= */
 if(!API_URL||API_URL.startsWith('__')){$('boot').innerHTML='ยังไม่ได้ใส่ลิงก์ API_URL ในไฟล์ index.html'}
+else if(/^#book/.test(location.hash))bookPage();
 else if(SESS&&SESS.sid&&SESS.exp>Date.now())start();
 else toLogin();
 }
