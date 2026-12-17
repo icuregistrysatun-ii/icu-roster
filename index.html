@@ -742,6 +742,19 @@ table.nbt2{width:100%;border-collapse:collapse;font-size:13px;table-layout:auto}
 .hopk .hbc.on{display:inline-flex;align-items:center;gap:4px;cursor:default}
 .hbx{border:0;background:rgba(255,255,255,.25);color:#fff;border-radius:50%;width:20px;height:20px;line-height:18px;padding:0;font-size:15px;cursor:pointer}
 .hbc.add{border-style:dashed;color:#1565c0;border-color:#90caf9;background:#fff}
+/* patient table */
+#ptTable th{white-space:nowrap}
+.phad2 span{display:inline-block;background:#fff3e0;color:#e65100;border-radius:6px;padding:1px 6px;margin:1px 2px 1px 0;font-size:12px;white-space:nowrap}
+.pbr{font-size:12.5px;white-space:nowrap}.psos b{font-size:15px}.psos b.hi{color:#c62828}
+.pnm{font-size:12.5px;white-space:nowrap}
+.prk{min-width:120px}.rkc{display:block;width:100%;margin:2px 0;border:1.5px solid #cfd8dc;background:#fff;border-radius:8px;padding:3px 6px;font:inherit;font-size:12px;cursor:pointer;white-space:nowrap}
+.rkc.on{background:#c62828;border-color:#c62828;color:#fff}.rkc[disabled]{cursor:default}
+[data-icp="pt"]{overflow-x:auto}
+@media(max-width:600px){
+ .pt td[data-l]{grid-column:2;display:flex;align-items:center;flex-wrap:wrap;gap:4px;padding:1px 0!important;font-size:13px}
+ .pt td[data-l]::before{content:attr(data-l);font-weight:600;color:#78909c;font-size:12px;min-width:66px}
+ .pt td.prk{min-width:0}.pt .rkc{display:inline-block;width:auto;margin:0}
+}
 </style>
 </head>
 <body>
@@ -952,7 +965,7 @@ table.nbt2{width:100%;border-collapse:collapse;font-size:13px;table-layout:auto}
         </div>
       </div>
       <div class="tw" data-icp="pt">
-        <div class="th"><div class="tt">แบ่งผู้ป่วย</div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn btn-o btn-sm" id="ptLoad">↻ โหลดผู้ป่วยจาก Registry</button><button class="btn btn-p btn-sm" id="ptAuto">⚡ แบ่งอัตโนมัติ</button></div></div>
+        <div class="th"><div class="tt">ผู้ป่วย</div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn btn-o btn-sm" id="ptLoad">↻ โหลดผู้ป่วยจาก Registry</button><button class="btn btn-p btn-sm" id="ptAuto" hidden>⚡ แบ่งอัตโนมัติ</button></div></div>
         <div id="ptInfo"></div>
         <table class="s pt" id="ptTable"></table>
         <div class="load" id="ptLoadBar"></div>
@@ -1102,7 +1115,7 @@ table.nbt2{width:100%;border-collapse:collapse;font-size:13px;table-layout:auto}
 </div>
 <div class="toast" id="toast"></div>
 <script>
-const BUILD='2026-12-17 10:00';
+const BUILD='2026-12-17 10:22';
 /* ===== ลิงก์ Apps Script ของแอปตารางเวร (ลงท้าย /exec) ===== */
 const API_URL = 'https://script.google.com/macros/s/AKfycbyuwzWGHAN6vsESulQ6ki8QEtxE4OfxdwKrKcC_X4QFBidPDSZawtjIJ4KrA3NB7Ekc/exec';
 /* ========================================================== */
@@ -2287,7 +2300,7 @@ $('hoForm').addEventListener('click',e=>{const o=e.target.closest('[data-hpo]');
 ['hoForm','hoLine'].forEach(id=>$(id).addEventListener('input',e=>{const x=e.target.closest('[data-hf]');if(!x)return;const dr=draft();dr.hof[x.dataset.hf]=x.type==='checkbox'?(x.checked?1:0):x.value;dr.dirty=true;$('icDirty').textContent='มีการแก้ไขที่ยังไม่บันทึก'}));
 $('hoCopy').onclick=async()=>{const dr=draft(),t=hoText(hoFill(dr),dr.handover,icDate,icShift);try{await navigator.clipboard.writeText(t);toast('คัดลอกแบบฟอร์มส่งเวรแล้ว 📋')}catch(e){openModal('คัดลอกแบบฟอร์มส่งเวร',`<textarea style="width:100%;height:320px">${esc(t)}</textarea>`)}};
 function draft(){const k=icDate+icShift;if(!drafts[k]||!drafts[k].dirty){const sh=((D.days[icDate]||{})[icShift])||{};
-  drafts[k]={assign:{...(sh.assign||{})},assignA:{...(sh.assignA||{})},notes:{...(sh.notes||{})},handover:sh.handover||'',hof:{...(sh.hof||{})},dirty:false}}return drafts[k]}
+  drafts[k]={assign:{...(sh.assign||{})},assignA:{...(sh.assignA||{})},notes:{...(sh.notes||{})},handover:sh.handover||'',hof:{...(sh.hof||{})},prisk:JSON.parse(JSON.stringify(sh.prisk||{})),dirty:false}}return drafts[k]}
 function team(){return C().staff.filter(p=>has(val(p.id,icDate),icShift))}
 const isShiftIC=(d,s)=>{if(isAdmin())return true;const me=meStaff(),p=prevOf(d,s);return !!me&&icOk()&&icOf(d,s)===me.id};
 const isShiftICp=(d,s)=>{if(isAdmin())return true;const me=meStaff(),p=prevOf(d,s);return !!me&&icOk()&&(icOf(d,s)===me.id||icOf(p.d,p.s)===me.id)};
@@ -2310,7 +2323,7 @@ function renderGate(){
 let icTab=VIEW.ict||'sum';
 function setIcTab(t){icTab=t;VIEW.ict=t;ls.set(LSK+'-view',VIEW);document.querySelectorAll('#icTabs [data-ict]').forEach(b=>b.classList.toggle('on',b.dataset.ict===t));
   document.querySelectorAll('#icMain [data-icp]').forEach(x=>x.style.display=x.dataset.icp===t?'':'none');const sb=document.querySelector('#sec-ic .savebar');if(sb){sb.style.display='';const main=t==='pt'||t==='ho'||(typeof dirtyIC==='function'&&dirtyIC())&&t!=='duty';$('icSave').style.display=main?'':'none';$('icCancel').style.display=main?'':'none';$('icSaveX').style.display=main?'none':'';
-    $('icSave').textContent=t==='ho'?'💾 บันทึกส่งเวร':t==='pt'?'💾 บันทึกแบ่งผู้ป่วย':'💾 บันทึกแบ่งผู้ป่วย + ส่งเวร';$('icSaveX').textContent=t==='duty'?'💾 บันทึก assign เวรถัดไป':'💾 บันทึกหน้านี้'}const tb=$('icTabs').querySelector('.on');if(tb)tb.scrollIntoView({block:'nearest',inline:'center'})}
+    $('icSave').textContent=t==='ho'?'💾 บันทึกส่งเวร':t==='pt'?'💾 บันทึก Risk ผู้ป่วย':'💾 บันทึกแบ่งผู้ป่วย + ส่งเวร';$('icSaveX').textContent=t==='duty'?'💾 บันทึก assign เวรถัดไป':'💾 บันทึกหน้านี้'}const tb=$('icTabs').querySelector('.on');if(tb)tb.scrollIntoView({block:'nearest',inline:'center'})}
 $('icSaveX').onclick=()=>{if(icTab==='duty'){const b=$('dutySave');if(b&&!b.disabled)return b.click();return toast(b?'ไม่มีอะไรต้องบันทึก — ข้อมูล assign เป็นปัจจุบันแล้ว ✓':'แก้ไขได้เฉพาะอินชาร์จของเวร')}
   const msg={sum:'บันทึกแล้ว ✓ — Risk, ตัด OT และกรณีพิเศษ บันทึกทันทีทุกครั้งที่กด',chk:'บันทึกแล้ว ✓ — ผลเช็คบันทึกทันทีเมื่อกดเช็คแต่ละรายการ',team:'บันทึกแล้ว ✓ — การยืนยันขึ้นเวรบันทึกทันทีเมื่อกด',mr:'บันทึกแล้ว ✓ — การส่งเวชระเบียนบันทึกทันทีเมื่อกด'};toast(msg[icTab]||'บันทึกแล้ว ✓');renderIC()};
 $('icTabs').addEventListener('click',e=>{const b=e.target.closest('[data-ict]');if(b){setIcTab(b.dataset.ict);window.scrollTo({top:0})}});
@@ -2351,18 +2364,25 @@ function renderIC(){
   renderCen('icCen',icDate,icShift);renderPts();renderChk();renderDuty();renderLockBan();renderUnlocks();renderMR();
 }
 const isAst=p=>p&&(p.cat==='NA'||p.cat==='PA');
+const PRISK=['Bedsore','Phlebitis','ท่อเลื่อนหลุด'];
+$('ptTable').addEventListener('click',e=>{const b=e.target.closest('[data-prk]');if(!b||b.disabled)return;const dr=draft(),k=b.dataset.prk,r=b.dataset.r;dr.prisk=dr.prisk||{};const S=new Set(dr.prisk[k]||[]);S.has(r)?S.delete(r):S.add(r);if(S.size)dr.prisk[k]=[...S];else delete dr.prisk[k];dr.dirty=true;renderPts()});
 function renderPts(){
   const dr=draft(),all=team().filter(nurse),tm=all.filter(p=>!isAst(p)),at=all.filter(isAst),beds=bedList(),near=icEdit();dr.assignA=dr.assignA||{};
   $('ptInfo').innerHTML=PTS?`<div class="note">ผู้ป่วยกำลัง admit ${PTS.list.length} ราย · อัปเดต ${esc(PTS.at)} น. จาก ICU Registry</div>`:($('ptInfo').innerHTML.includes('banner')?$('ptInfo').innerHTML:'<div class="note">ยังไม่ได้โหลดผู้ป่วย — แสดงตามรายการเตียง</div>');
   const cn={};Object.values(dr.assign).concat(Object.values(dr.assignA)).forEach(v=>cn[v]=(cn[v]||0)+1);
   const opt=(L,sel,lbl)=>`<option value="">— ${lbl} —</option>`+L.map(p=>{const mx=bedMax(p),n=cn[p.id]||0,full=n>=mx&&p.id!==sel;return `<option value="${p.id}"${p.id===sel?' selected':''}${full?' disabled':''}>${esc(short(p))} · ${n}/${mx}${full?' เต็ม':''}</option>`}).join('');
-  $('ptTable').innerHTML=`<thead><tr><th>เตียง</th><th>ผู้ป่วย</th><th style="width:${at.length?'30':'42'}%">RN / หมายเหตุ</th>${at.length?'<th style="width:22%">ผู้ช่วย</th>':''}</tr></thead><tbody>`+
-    (beds.map(({key,p})=>`<tr><td class="bedno">${esc(key.replace(/^HN:/,''))}</td><td class="pn">${p?`${esc(p.name)}<small>HN ${esc(p.hn)}${p.age?' · '+esc(p.age)+' ปี':''}</small><div class="pdx"><b>Dx</b> ${esc(p.dx||'-')}${p.had?`<div class="phad">💊 HAD: ${String(p.had).split(',').map(x=>x.trim()).filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}${p.id&&icOk()?`<button type="button" class="btn btn-o btn-sm pedit" data-pedit="${esc(p.id)}">✏️ Dx / ยา HAD</button>`:''}</div>${p.vent?`<span class="tagx tag-v">🫁 ${esc(p.vent)}</span>`:''}${p.allergy&&!/^(ไม่มี|ปฏิเสธ|-|no|none|nkda)$/i.test(p.allergy.trim())?`<span class="tagx tag-a">⚠ แพ้ ${esc(p.allergy)}</span>`:''}`:'<small>—</small>'}</td>
-      <td class="as"><select data-bed="${esc(key)}" ${near?'':'disabled'} aria-label="RN เตียง ${esc(key)}">${opt(tm,dr.assign[key],'RN')}</select><input data-note="${esc(key)}" value="${esc(dr.notes[key]||'')}" placeholder="หมายเหตุสั้นๆ" ${near?'':'disabled'} aria-label="หมายเหตุเตียง ${esc(key)}"></td>
-      ${at.length?`<td class="as"><select data-beda="${esc(key)}" ${near?'':'disabled'} aria-label="ผู้ช่วย เตียง ${esc(key)}">${opt(at,dr.assignA[key],'ผู้ช่วย')}</select></td>`:''}</tr>`).join('')||`<tr><td colspan="4" class="empty">ยังไม่มีรายการเตียง — เชื่อม ICU Registry หรือใส่เตียงที่ ตั้งค่า → เตียง (เช่น 1-14)</td></tr>`)+'</tbody>';
+  const sh0=shOf(icDate,icShift),AS=sh0.assign||{},AA=sh0.assignA||{},PR=dr.prisk||(dr.prisk={}),nm=id=>id&&byId(id)?esc(fullN?fullN(byId(id)):byId(id).name):'<small>–</small>';
+  $('ptTable').innerHTML=`<thead><tr><th>เตียง</th><th>ผู้ป่วย</th><th>ยา HAD ที่ on</th><th>การหายใจ</th><th>SOS</th><th>RN</th><th>ผช</th><th>Risk</th></tr></thead><tbody>`+
+    (beds.map(({key,p})=>{const R=new Set(PR[key]||[]);return `<tr><td class="bedno">${esc(key.replace(/^HN:/,''))}</td><td class="pn">${p?`${esc(p.name)}<small>HN ${esc(p.hn)}${p.age?' · '+esc(p.age)+' ปี':''}</small><div class="pdx"><b>Dx</b> ${esc(p.dx||'-')}${p.id&&icOk()?`<button type="button" class="btn btn-o btn-sm pedit" data-pedit="${esc(p.id)}">✏️ Dx / ยา HAD</button>`:''}</div>${p.allergy&&!/^(ไม่มี|ปฏิเสธ|-|no|none|nkda)$/i.test(p.allergy.trim())?`<span class="tagx tag-a">⚠ แพ้ ${esc(p.allergy)}</span>`:''}`:'<small>—</small>'}</td>
+      <td class="phad2" data-l="ยา HAD">${p&&p.had?String(p.had).split(',').map(x=>x.trim()).filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join(''):'<small>–</small>'}</td>
+      <td class="pbr" data-l="การหายใจ">${p&&(p.breath||p.vent)?esc(p.breath||p.vent):'<small>–</small>'}</td>
+      <td class="psos" data-l="SOS">${p&&p.sos!==''&&p.sos!=null?`<b class="${+p.sos>=4?'hi':''}">${esc(p.sos)}</b>`:'<small>–</small>'}</td>
+      <td class="pnm" data-l="RN">${nm(AS[key])}</td><td class="pnm" data-l="ผช">${nm(AA[key])}</td>
+      <td class="prk" data-l="Risk">${PRISK.map(r=>`<button type="button" class="rkc${R.has(r)?' on':''}" data-prk="${esc(key)}" data-r="${esc(r)}" ${near?'':'disabled'}>${esc(r)}</button>`).join('')}</td></tr>`}).join('')||`<tr><td colspan="8" class="empty">ยังไม่มีรายการเตียง — เชื่อม ICU Registry หรือใส่เตียงที่ ตั้งค่า → เตียง (เช่น 1-14)</td></tr>`)+'</tbody>';
+  $('ptInfo').innerHTML+=`<div class="note" style="padding:2px 12px 6px">RN / ผช มาจากการ assign ของอินชาร์จเวรก่อนหน้า${Object.keys(AS).length?'':' — <b>เวรนี้ยังไม่ได้ assign</b>'}</div>`;
   const why=!isAdmin()&&!isNear(icDate)?'แบ่งเตียงได้เฉพาะเวรของเมื่อวาน วันนี้ และพรุ่งนี้':shOf(icDate,icShift).lock&&!isAdmin()?'เวรนี้ล็อกแล้ว — กด "ขอแก้ไข" ก่อน':!all.length?'ยังไม่มีพยาบาลในเวรนี้ตามตารางเวร':'';
   if(why)$('ptInfo').innerHTML+=`<div class="banner" style="margin:6px 12px">⚠️ ${why}</div>`;
-  $('ptLoadBar').innerHTML=all.map(p=>`<span>${isAst(p)?'ผช ':''}${esc(short(p))} · ${cn[p.id]||0} เตียง</span>`).join('');
+  $('ptLoadBar').innerHTML='';
   $('icDirty').textContent=dr.dirty?'มีการแก้ไขที่ยังไม่บันทึก':'';$('icSave').disabled=!near;$('icCancel').disabled=!dr.dirty;
 }
 /* แก้ Dx / ยา HAD → บันทึกกลับ ICU Registry */
@@ -2780,7 +2800,7 @@ $('ptAuto').onclick=()=>{const all=team().filter(nurse),tm=all.filter(p=>p.cat==
   if(at.length){const n=beds.length,k=at.length;let st=0;at.forEach((p,j)=>{const c=Math.floor(n/k)+(j<n%k?1:0);beds.slice(st,st+c).forEach(b=>dr.assignA[b.key]=p.id);st+=c})}
   dr.dirty=true;renderPts();toast(left?`แบ่งแล้ว — เหลือ ${left} เตียงที่ยังไม่มี RN ดูแล (RN ≤ ${bedMax({cat:'RN'})} เตียง)`:'แบ่งผู้ป่วยแล้ว — ตรวจแล้วกดบันทึก',left?1:0)};
 $('icSave').onclick=async()=>{const dr=draft(),b=$('icSave');b.disabled=true;
-  try{const day=await api('saveDay',{date:icDate,shift:icShift,sum:(()=>{const me=meStaff(),p=prevOf(icDate,icShift);return me&&icOf(p.d,p.s)===me.id?snapSum(icDate,icShift):''})(),assign:dr.assign,assignA:dr.assignA||{},notes:dr.notes,handover:dr.handover,hof:hoFill(dr)});D.days[icDate]=day;delete drafts[icDate+icShift];toast('บันทึกแบ่งผู้ป่วยและส่งเวรแล้ว ✓')}
+  try{const day=await api('saveDay',{date:icDate,shift:icShift,sum:(()=>{const me=meStaff(),p=prevOf(icDate,icShift);return me&&icOf(p.d,p.s)===me.id?snapSum(icDate,icShift):''})(),assign:dr.assign,assignA:dr.assignA||{},notes:dr.notes,handover:dr.handover,hof:hoFill(dr),prisk:dr.prisk||{}});D.days[icDate]=day;delete drafts[icDate+icShift];toast('บันทึกแบ่งผู้ป่วยและส่งเวรแล้ว ✓')}
   catch(e){toast(errMsg(e),1)}b.disabled=false;renderIC()};
 $('iSeg').addEventListener('click',e=>{const b=e.target.closest('[data-sh]');if(b){icShift=b.dataset.sh;renderIC()}});
 $('iPrev').onclick=()=>{icDate=addD(icDate,-1);renderIC()};$('iNext').onclick=()=>{icDate=addD(icDate,1);renderIC()};
