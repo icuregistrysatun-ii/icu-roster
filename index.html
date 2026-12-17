@@ -797,6 +797,19 @@ select.pdd[data-dd1="breath"]{border-style:solid;border-color:#80cbc4;color:#006
  .ptscroll #ptTable{min-width:900px;width:900px;table-layout:auto}
 }
 .ptsum span{white-space:nowrap;font-size:12px}@media(max-width:600px){.ptscroll::before{content:"← เลื่อนซ้าย-ขวาเพื่อดูทุกคอลัมน์ →";display:block;text-align:center;font-size:11.5px;color:#90a4ae;padding:2px 0 4px}}
+/* ทีมในเวร (โทรศัพท์): ปุ่มอยู่ใต้ชื่อ ให้เห็นชื่อเต็ม */
+@media(max-width:600px){
+ #team li{flex-wrap:wrap;align-items:flex-start}
+ #team li .nmx{flex:1 1 calc(100% - 30px);min-width:0;white-space:normal}
+ #team li .nmx b,#team li .nmx{overflow:visible;text-overflow:clip}
+ #team li .acts{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-start;margin-top:6px;padding-left:0}
+}
+.ptsum{grid-template-columns:repeat(4,1fr)!important;gap:6px!important}
+@media(max-width:600px){
+ .ptscroll #ptTable td.bedno,.ptscroll #ptTable th:first-child{position:sticky;left:0;background:#fff!important;z-index:3;box-shadow:2px 0 4px rgba(30,60,90,.12)}
+ .ptscroll #ptTable th:first-child{background:#eef4fb!important;z-index:4}
+}
+@media(max-width:600px){.ptsum{grid-template-columns:repeat(2,1fr)!important}.ptsum b{font-size:22px}}.ptsum span{background:none!important}
 </style>
 </head>
 <body>
@@ -1157,7 +1170,7 @@ select.pdd[data-dd1="breath"]{border-style:solid;border-color:#80cbc4;color:#006
 </div>
 <div class="toast" id="toast"></div>
 <script>
-const BUILD='2026-12-17 12:04';
+const BUILD='2026-12-17 14:14';
 /* ===== ลิงก์ Apps Script ของแอปตารางเวร (ลงท้าย /exec) ===== */
 const API_URL = 'https://script.google.com/macros/s/AKfycbyuwzWGHAN6vsESulQ6ki8QEtxE4OfxdwKrKcC_X4QFBidPDSZawtjIJ4KrA3NB7Ekc/exec';
 /* ========================================================== */
@@ -2364,7 +2377,7 @@ function renderGate(){
 /* หน้าอินชาร์จแบ่งเป็นแท็บ */
 let icTab=VIEW.ict||'sum';
 function setIcTab(t){icTab=t;VIEW.ict=t;ls.set(LSK+'-view',VIEW);document.querySelectorAll('#icTabs [data-ict]').forEach(b=>b.classList.toggle('on',b.dataset.ict===t));
-  document.querySelectorAll('#icMain [data-icp]').forEach(x=>x.style.display=x.dataset.icp===t?'':'none');const sb=document.querySelector('#sec-ic .savebar');if(sb){sb.style.display='';const main=t==='pt'||t==='ho'||(typeof dirtyIC==='function'&&dirtyIC())&&t!=='duty';$('icSave').style.display=main?'':'none';$('icCancel').style.display=main?'':'none';$('icSaveX').style.display=main?'none':'';
+  document.querySelectorAll('#icMain [data-icp]').forEach(x=>x.style.display=x.dataset.icp===t?'':'none');const sb=document.querySelector('#sec-ic .savebar');if(sb){sb.style.display=(t==='pt'||t==='ho')?'':'none';const main=t==='pt'||t==='ho'||(typeof dirtyIC==='function'&&dirtyIC())&&t!=='duty';$('icSave').style.display=main?'':'none';$('icCancel').style.display=main?'':'none';$('icSaveX').style.display=main?'none':'';
     $('icSave').textContent=t==='ho'?'💾 บันทึกส่งเวร':t==='pt'?'💾 บันทึกตาราง':'💾 บันทึกแบ่งผู้ป่วย + ส่งเวร';$('icSaveX').textContent=t==='duty'?'💾 บันทึก assign เวรถัดไป':'💾 บันทึกหน้านี้'}const tb=$('icTabs').querySelector('.on');if(tb)tb.scrollIntoView({block:'nearest',inline:'center'})}
 $('icSaveX').onclick=()=>{if(icTab==='duty'){const b=$('dutySave');if(b&&!b.disabled)return b.click();return toast(b?'ไม่มีอะไรต้องบันทึก — ข้อมูล assign เป็นปัจจุบันแล้ว ✓':'แก้ไขได้เฉพาะอินชาร์จของเวร')}
   const msg={sum:'บันทึกแล้ว ✓ — Risk, ตัด OT และกรณีพิเศษ บันทึกทันทีทุกครั้งที่กด',chk:'บันทึกแล้ว ✓ — ผลเช็คบันทึกทันทีเมื่อกดเช็คแต่ละรายการ',team:'บันทึกแล้ว ✓ — การยืนยันขึ้นเวรบันทึกทันทีเมื่อกด',mr:'บันทึกแล้ว ✓ — การส่งเวชระเบียนบันทึกทันทีเมื่อกด'};toast(msg[icTab]||'บันทึกแล้ว ✓');renderIC()};
@@ -2464,8 +2477,8 @@ function renderPts(){
   $('ptInfo').innerHTML+=`<div class="note" style="padding:2px 12px 6px">RN / ผช มาจากการ assign ของอินชาร์จเวรก่อนหน้า${Object.keys(AS).length?'':' — <b>เวรนี้ยังไม่ได้ assign</b>'}</div>`;
   const why=!isAdmin()&&!isNear(icDate)?'แบ่งเตียงได้เฉพาะเวรของเมื่อวาน วันนี้ และพรุ่งนี้':shOf(icDate,icShift).lock&&!isAdmin()?'เวรนี้ล็อกแล้ว — กด "ขอแก้ไข" ก่อน':!all.length?'ยังไม่มีพยาบาลในเวรนี้ตามตารางเวร':'';
   if(why)$('ptInfo').innerHTML+=`<div class="banner" style="margin:6px 12px">⚠️ ${why}</div>`;
-  {const P=beds.map(x=>x.p).filter(Boolean),had=P.filter(p=>hadOf(dr,bk(p),p).length).length,tube=P.filter(p=>/ventilator|t-?piece|tube|ett|tracheo/i.test(String(pv(dr,bk(p),p,'breath')||'')+' '+(p.vent&&!p.breath?p.vent:''))).length,sos=P.filter(p=>{const v=pv(dr,bk(p),p,'sos');return v!==''&&v!=null&&+v>=4}).length;
-   $('ptLoadBar').innerHTML=P.length?`<div class="ptsum"><div><b>${had}</b><span>💊 ใช้ยา HAD</span></div><div><b>${tube}</b><span>🫁 On tube</span></div><div class="${sos?'hi':''}"><b>${sos}</b><span>⚠️ SOS ≥ 4</span></div></div><div class="note" style="padding:4px 2px 0;text-align:center">จากผู้ป่วยทั้งหมด ${P.length} เตียง · On tube = Ventilator / T-piece</div>`:''}
+  {const P=beds.map(x=>x.p).filter(Boolean),had=P.filter(p=>hadOf(dr,bk(p),p).length).length,tube=P.filter(p=>/ventilator|t-?piece|tube|ett|tracheo/i.test(String(pv(dr,bk(p),p,'breath')||'')+' '+(p.vent&&!p.breath?p.vent:''))).length,sos=P.filter(p=>{const v=pv(dr,bk(p),p,'sos');return v!==''&&v!=null&&+v>=4}).length,bs=P.filter(p=>((dr.prisk||{})[bk(p)]||[]).some(r=>/bedsore|แผลกดทับ|pressure/i.test(r))).length;
+   $('ptLoadBar').innerHTML=P.length?`<div class="ptsum"><div><b>${had}</b><span>💊 ใช้ยา HAD</span></div><div><b>${tube}</b><span>🫁 On tube</span></div><div class="${sos?'hi':''}"><b>${sos}</b><span>⚠️ SOS ≥ 4</span></div><div class="${bs?'hi':''}"><b>${bs}</b><span>🩹 Bedsore</span></div></div><div class="note" style="padding:4px 2px 0;text-align:center">จากผู้ป่วยทั้งหมด ${P.length} เตียง · On tube = Ventilator / T-piece</div>`:''}
   $('icDirty').textContent=dr.dirty?'มีการแก้ไขที่ยังไม่บันทึก':'';$('icSave').disabled=!near;$('icCancel').disabled=!dr.dirty;
 }
 /* แก้ Dx / ยา HAD → บันทึกกลับ ICU Registry */
