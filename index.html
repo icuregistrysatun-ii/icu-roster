@@ -839,7 +839,7 @@ select.pdd[data-dd1="breath"]{border-style:solid;border-color:#80cbc4;color:#006
     <div class="c-sub">MyICU</div>
     <div class="err-box" id="rErr"></div>
     <div class="steps" style="line-height:1.6">ℹ️ หลังสมัครแล้วต้องรอ <b>ผู้ดูแลอนุมัติ</b> ก่อนจึงจะเข้าสู่ระบบได้</div>
-    <div class="fg"><label for="rPos">ตำแหน่ง</label><select id="rPos"><option value="" selected>— เลือกตำแหน่งก่อน —</option><option value="RN">👩‍⚕️ พยาบาลวิชาชีพ</option><option value="NA">ผู้ช่วยพยาบาล</option><option value="PA">พนักงานช่วยเหลือคนไข้</option><option value="CL">พนักงานทำความสะอาด</option><option value="MD">👨‍⚕️ แพทย์</option></select></div>
+    <div class="fg"><label for="rPos">ตำแหน่ง</label><select id="rPos"><option value="" selected>— เลือกตำแหน่งก่อน —</option><option value="RN">👩‍⚕️ พยาบาลวิชาชีพ</option><option value="NA">ผู้ช่วยพยาบาล</option><option value="PA">พนักงานช่วยเหลือคนไข้</option><option value="MD">👨‍⚕️ แพทย์</option></select></div>
     <div id="rRest" hidden>
     <div class="fg" id="rDocF" hidden><label for="rDoc">ชื่อของคุณในตารางเวรแพทย์ ICU</label><select id="rDoc"><option value="">— ไม่มีชื่อ / ให้ผู้ดูแลเพิ่มให้ —</option></select><small class="hint">แพทย์ใช้ตารางเวรแพทย์ ไม่เกี่ยวกับตารางเวรพยาบาล</small></div>
     <div class="fg" id="rStaffF" hidden><label for="rStaff">ชื่อของคุณในตารางเวร</label><select id="rStaff"><option value="">กำลังโหลดรายชื่อ…</option></select><small class="hint">เลือกชื่อตัวเอง แล้วระบบจะผูกบัญชีกับตารางเวรให้หลังผู้ดูแลอนุมัติ</small></div>
@@ -1092,7 +1092,7 @@ select.pdd[data-dd1="breath"]{border-style:solid;border-color:#80cbc4;color:#006
           <div class="fg"><label for="unName">ชื่อ-สกุล</label><input id="unName"></div>
           <div class="fg"><label for="unUser">ชื่อผู้ใช้</label><input id="unUser" autocapitalize="off" autocomplete="off"></div>
           <div class="fg"><label for="unPw">รหัสผ่านเริ่มต้น</label><input id="unPw" autocomplete="new-password" placeholder="อย่างน้อย 6 ตัว"></div>
-          <div class="fg"><label for="unPos">ตำแหน่ง</label><select id="unPos"><option value="RN">พยาบาลวิชาชีพ</option><option value="NA">ผู้ช่วยพยาบาล</option><option value="PA">พนักงานช่วยเหลือคนไข้</option><option value="CL">พนักงานทำความสะอาด</option></select></div>
+          <div class="fg"><label for="unPos">ตำแหน่ง</label><select id="unPos"><option value="RN">พยาบาลวิชาชีพ</option><option value="NA">ผู้ช่วยพยาบาล</option><option value="PA">พนักงานช่วยเหลือคนไข้</option></select></div>
           <label class="chk"><input type="checkbox" id="unRoster" checked> เพิ่มในรายชื่อตารางเวรด้วย</label>
           <div class="fg"><label for="unRole">สิทธิ์</label><select id="unRole"><option value="staff">พยาบาล / ผู้ใช้ทั่วไป</option><option value="sched">ผู้ดูแลตารางเวร (จัดเวร / อนุมัติคำขอ)</option><option value="admin">ผู้ดูแลระบบ (ทำได้ทุกอย่าง)</option></select></div>
           <button class="btn btn-p" style="width:100%;min-height:44px">＋ สร้างบัญชี</button>
@@ -1170,7 +1170,7 @@ select.pdd[data-dd1="breath"]{border-style:solid;border-color:#80cbc4;color:#006
 </div>
 <div class="toast" id="toast"></div>
 <script>
-const BUILD='2026-12-17 14:26';
+const BUILD='2026-12-17 14:33';
 /* ===== ลิงก์ Apps Script ของแอปตารางเวร (ลงท้าย /exec) ===== */
 const API_URL = 'https://script.google.com/macros/s/AKfycbyuwzWGHAN6vsESulQ6ki8QEtxE4OfxdwKrKcC_X4QFBidPDSZawtjIJ4KrA3NB7Ekc/exec';
 /* ========================================================== */
@@ -1523,7 +1523,7 @@ function renderToday(){
   $('mine').innerHTML=h;
   $('tDate').textContent=(tDay===t0?'วันนี้ · ':'')+ths(tDay)+' '+(pd(tDay).getFullYear()+543);
   $('shift3').innerHTML=SO.map(s=>shiftCard(tDay,s,me)).join('');
-  const lv=C().staff.filter(p=>isLv(val(p.id,tDay)));
+  const lv=C().staff.filter(p=>p.cat!=='CL'&&isLv(val(p.id,tDay)));
   $('leaveCard').innerHTML=`<div class="ct" style="margin-bottom:8px">ลา ${ths(tDay)}</div>`+(lv.length?lv.map(p=>`<span class="pill pL" style="margin:2px">${esc(p.name)}</span>`).join(' '):'<span style="color:var(--gray400);font-size:13px">ไม่มีคนลา</span>');
 }
 $('tPrev').onclick=()=>{tDay=addD(tDay,-1);renderToday()};$('tNext').onclick=()=>{tDay=addD(tDay,1);renderToday()};
@@ -1606,7 +1606,7 @@ $('myWho').onchange=()=>{myWho=$('myWho').value;renderMy()};
 $('myBody').addEventListener('click',e=>{const b=e.target.closest('[data-mym]');if(b){myReal=b.dataset.mym==='1';renderMy()}});
 $('myBody').addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(!b)return;const p=myPerson(),d=+b.dataset.day,ds=MY.y+'-'+pad(MY.m+1)+'-'+pad(d),v=val(p.id,ds),me=meStaff();
   let h=`<div class="info"><b>${esc(v||'ว่าง')}</b><br>${toks(v).map(t=>`${esc(info(t).d)}${timeOf(t,p.cat)?' · '+timeOf(t,p.cat):''}`).join('<br>')}</div>`;
-  const others=['N','M','A'].filter(s=>has(v,s)).map(s=>`<div class="ml" style="margin-top:10px">เพื่อนร่วมเวร${SN[s]}</div><div style="font-size:13px">${C().staff.filter(q=>q.id!==p.id&&has(val(q.id,ds),s)).map(q=>(icOf(ds,s)===q.id?'★':'')+esc(q.name)).join(', ')||'-'}</div>`).join('');
+  const others=['N','M','A'].filter(s=>has(v,s)).map(s=>`<div class="ml" style="margin-top:10px">เพื่อนร่วมเวร${SN[s]}</div><div style="font-size:13px">${C().staff.filter(q=>q.id!==p.id&&q.cat!=='CL'&&has(val(q.id,ds),s)).map(q=>(icOf(ds,s)===q.id?'★':'')+esc(q.name)).join(', ')||'-'}</div>`).join('');
   h+=others;const own=isOwn(p);
   if(own){const my=MYD(),cur=ds in my.c?my.c[ds]:v,px=pendX(p,ds),fut=ds>=today();
     h=`${h}<div class="myedit"><div class="ml" style="margin-top:12px">✏️ เวรของฉัน <small style="font-weight:400">(แก้ได้อิสระ — ตารางจริงยังไม่เปลี่ยน)</small></div>
@@ -1958,7 +1958,7 @@ function otLines(d,s){const L=[],nm=p=>String(p.name||'').replace(/^(นาง�
 function evLines(d,s){const pv=prevOf(d,s),pc=CEN[pv.d+pv.s];if(!pc||pc.err||!pc.ev)return null;const ev=pc.ev,n=k=>(ev[k]||{s:[]}).s.length;
   return [`รับใหม่/รับย้าย  ${dash(n('new'))} / ${dash(n('tin'))} ราย`,`จำหน่าย/ย้าย  ${dash(n('dead')+n('refer')+n('ama')+n('pall'))} / ${dash(n('well')+n('bed'))} ราย`]}
 function absLines(d,s){const nm=p=>String(p.name||'').replace(/^(นางสาว|น\.ส\.|นาง|นาย)\s*/,'');
-  const ab=C().staff.filter(p=>has(val(p.id,d),s)).map(p=>[p,cfDate(d,p.id)[s]]).filter(([p,x])=>x&&x!=='ok'&&!(x==='cut'&&toks(val(p.id,d)).some(t=>info(t).b===s&&info(t).k==='ot')));
+  const ab=C().staff.filter(p=>p.cat!=='CL'&&has(val(p.id,d),s)).map(p=>[p,cfDate(d,p.id)[s]]).filter(([p,x])=>x&&x!=='ok'&&!(x==='cut'&&toks(val(p.id,d)).some(t=>info(t).b===s&&info(t).k==='ot')));
   const tt=p=>p.cat==='RN'?'พว.':(TTL[p.cat]||'ผช')+'.',L=ab.map(([p,x])=>`${tt(p)} ${nm(p)}  ${rsnLbl(x)}`);
   // คนที่ถูกเพิ่ม/ดึงขึ้นเวรแทน (เทียบกับตารางเดิมก่อนอินชาร์จแก้)
   const ko=kOf(d),O=((MOk(ko.k)||{}).orig||{})[ko.d]||{};
@@ -1987,7 +1987,7 @@ const otRule=()=>C().otRule||OT_DEF;
 function otNeed(cen){const R=otRule(),r=(R.rn||[]).slice().sort((a,b)=>b[0]-a[0]).find(x=>cen>=x[0]);return {rn:r?r[1]:0,ast:cen<=R.ast}}
 const OTC={};
 function otWant(nd,nr,na){const r=Math.min(nd.rn,nr),L=[];if(r>0)L.push(`RN OT ออฟ <b>${r}</b> คน`);if(na&&nd.ast)L.push(`ผู้ช่วย OT <b>ออฟ</b> <small>(ยอด ≤ ${otRule().ast})</small>`);return L.length?'แนะนำ: '+L.join(' · '):'OT ขึ้นครบ'}
-function absCard(d,s){const ed=isShiftICp(d,s)&&(isAdmin()||isNear(d))&&canConfirm(d),on=C().staff.filter(p=>has(val(p.id,d),s));if(!on.length)return '';
+function absCard(d,s){const ed=isShiftICp(d,s)&&(isAdmin()||isNear(d))&&canConfirm(d),on=C().staff.filter(p=>p.cat!=='CL'&&has(val(p.id,d),s));if(!on.length)return '';
   return `<div class="otcard"><div class="ml">🤒 กรณีพิเศษ เวร${SN[s]} ${ths(d)} <small style="font-weight:400;color:var(--gray500)">ป่วย / ประชุม / ลา — ขึ้นในประกาศยอดด้านบน</small></div>
     <div class="atl">${on.map(p=>{const x=cfDate(d,p.id)[s],a=x&&x!=='ok';return `<button class="atc${a?' ab':''}" ${ed?`data-absx="${p.id}" data-d="${d}" data-s="${s}"`:'disabled'}>${esc(fullN?fullN(p):p.name)}${a?`<small>${esc(rsnLbl(x))}</small>`:''}</button>`}).join('')}</div>
     ${ed?'<div class="note" style="padding:0">กดชื่อเพื่อเลือก ลาป่วย / ประชุม / ตัดออฟ … · กดอีกครั้งเพื่อยกเลิก · ใช้ข้อมูลเดียวกับแท็บ "เวรถัดไป"</div>':''}</div>`}
@@ -2220,7 +2220,7 @@ function renderWork(){document.querySelectorAll('#wkTabs [data-wt]').forEach(b=>
   if(wkTab==='hpt')return renderHpt();if(wkTab==='risk')return renderRisk();
   if(!onDutyNow()){$('workBody').innerHTML=REST_HTML+'<div class="note" style="text-align:center">งาน HPT และงาน Risk ยังใช้ได้ตามปกติ — กดแท็บด้านบน</div>';return}
   const {d,s}=workShift(),me=wkMe(),sh=shOf(d,s);let h=wkAdmBar()+`<div class="asgHead"><div><div class="asgT">เวร${SN[s]}</div><div class="asgD">${thd(d)} · ${TIME[s]} น.</div></div></div>`;
-  if(isAdmin()&&!wkWho){const tm=C().staff.filter(p=>has(val(p.id,d),s)),T=tasksOf(),A={...(sh.assign||{}),...Object.fromEntries(Object.entries(sh.assignA||{}).map(([b,v])=>['A'+b,v]))};
+  if(isAdmin()&&!wkWho){const tm=C().staff.filter(p=>p.cat!=='CL'&&has(val(p.id,d),s)),T=tasksOf(),A={...(sh.assign||{}),...Object.fromEntries(Object.entries(sh.assignA||{}).map(([b,v])=>['A'+b,v]))};
     h+=`<div class="info" style="margin-bottom:10px">👑 มุมมองแอดมิน: เห็นงานของทุกคนในเวรนี้ — เลือกชื่อด้านบนเพื่อดูหน้าที่คนนั้นเห็น</div><div class="card" style="margin-bottom:12px"><div class="ct">📋 งานทั้งหมดเวร${SN[s]} (${tm.length} คน)</div>${tm.length?tm.map(p=>{const B=Object.keys(sh.assign||{}).filter(b=>sh.assign[b]===p.id).concat(Object.keys(sh.assignA||{}).filter(b=>sh.assignA[b]===p.id)),TT=T.filter(t=>(sh.duty||{})[t.k]===p.id);
       return `<div class="wkrow"><b>${icOf(d,s)===p.id?'★ ':''}${esc(p.name)}</b> <small>${esc(val(p.id,d))}</small><div class="note">${B.length?'🛏️ เตียง '+B.map(esc).join(', '):'ไม่มีเตียง'}${TT.length?' · 🧰 '+TT.map(t=>esc(t.label)).join(', '):''}</div></div>`}).join(''):'<div class="note">ไม่มีคนในเวรนี้</div>'}</div>`+chkCard(d,s,false)}
   else if(!me)h+='<div class="banner">บัญชียังไม่ได้ผูกกับรายชื่อในตารางเวร</div>';
@@ -2291,7 +2291,7 @@ function renderAsg(){dfsPrefetch();
     $('asgBody').innerHTML=`<div class="card asgGate"><div class="gi">⏳</div><h2>${p?`อินชาร์จ ${esc(TTL[p.cat]||'')}${TTL[p.cat]?'.':''} ${esc(String(p.name).replace(/^(นางสาว|น\.ส\.|นาง|นาย)\s*/,''))}`:`อินชาร์จเวร${SN[g.cur.s]}`}<br>กำลัง assign เวร${SN[A0.s]}</h2><p>โปรดเข้ามาดูอีกครั้งเวลา <b>${g.back} น.</b></p><small>ถ้าอินชาร์จกด assign เสร็จก่อน หน้านี้จะแสดงให้เองอัตโนมัติ</small></div>`;return}
   const {d,s}=A0,wait=null,sh=shOf(d,s),as=sh.assign||{},du=sh.duty||{},me=meStaff(),ic=icOf(d,s);asgKey=d+s;
   if(!PTS&&!asgPts){asgPts=true;api('patients',{}).then(r=>{PTS=r;if(curSec==='asg')renderAsg()}).catch(()=>{})}
-  const tm=C().staff.filter(p=>has(val(p.id,d),s)&&!absent(cfDate(d,p.id),s)),pt=b=>PTS&&PTS.list&&PTS.list.find(x=>bk(x)===b),bed=b=>b.replace(/^HN:/,'');
+  const tm=C().staff.filter(p=>p.cat!=='CL'&&has(val(p.id,d),s)&&!absent(cfDate(d,p.id),s)),pt=b=>PTS&&PTS.list&&PTS.list.find(x=>bk(x)===b),bed=b=>b.replace(/^HN:/,'');
   const T=tasksOf(),byP={},asA=sh.assignA||{};Object.keys(as).forEach(b=>{(byP[as[b]]=byP[as[b]]||[]).push(b)});Object.keys(asA).forEach(b=>{(byP[asA[b]]=byP[asA[b]]||[]).push(b)});
   const sortB=L=>L.sort((a,b)=>(parseFloat(bed(a))||999)-(parseFloat(bed(b))||999)||a.localeCompare(b));
   let h=`<div class="asgHead"><div><div class="asgT">Assign เวร${SN[s]}</div><div class="asgD">${thd(d)} · ${TIME[s]} น.</div></div><div class="asgR">${ic?`<span class="ic">★ อินชาร์จ ${esc(byId(ic).name)}</span>`:''}<small>${A0.early?'อินชาร์จ assign เสร็จแล้ว':'assign ล่าสุด'}</small></div></div>`;
@@ -2356,7 +2356,7 @@ $('hoForm').addEventListener('click',e=>{const o=e.target.closest('[data-hpo]');
 $('hoCopy').onclick=async()=>{const dr=draft(),t=hoText(hoFill(dr),dr.handover,icDate,icShift);try{await navigator.clipboard.writeText(t);toast('คัดลอกแบบฟอร์มส่งเวรแล้ว 📋')}catch(e){openModal('คัดลอกแบบฟอร์มส่งเวร',`<textarea style="width:100%;height:320px">${esc(t)}</textarea>`)}};
 function draft(){const k=icDate+icShift;if(!drafts[k]||!drafts[k].dirty){const sh=((D.days[icDate]||{})[icShift])||{};
   drafts[k]={assign:{...(sh.assign||{})},assignA:{...(sh.assignA||{})},notes:{...(sh.notes||{})},handover:sh.handover||'',hof:{...(sh.hof||{})},prisk:JSON.parse(JSON.stringify(sh.prisk||{})),dirty:false}}return drafts[k]}
-function team(){return C().staff.filter(p=>has(val(p.id,icDate),icShift))}
+function team(){return C().staff.filter(p=>p.cat!=='CL'&&has(val(p.id,icDate),icShift))}
 const isShiftIC=(d,s)=>{if(isAdmin())return true;const me=meStaff(),p=prevOf(d,s);return !!me&&icOk()&&icOf(d,s)===me.id};
 const isShiftICp=(d,s)=>{if(isAdmin())return true;const me=meStaff(),p=prevOf(d,s);return !!me&&icOk()&&(icOf(d,s)===me.id||icOf(p.d,p.s)===me.id)};
 let icView=false;
@@ -2582,7 +2582,7 @@ function bedPick(pid,A){const {nx,dr}=curDr();if(!dr)return;const p=byId(pid),M=
 function renderDuty(){
   const nx=nextOf(icDate,icShift),k=nx.d+nx.s,sh=shOf(nx.d,nx.s),ed=(isAdmin()||isNear(nx.d))&&(!sh.lock||isAdmin())&&isShiftICp(nx.d,nx.s);
   if(!dutyDr[k]||!dutyDr[k].dirty)dutyDr[k]={duty:{...(sh.duty||{})},assign:{...(sh.assign||{})},assignA:{...(sh.assignA||{})},team:{...(sh.team||{})},brk:{...(sh.brk||{})},acu:{...(sh.acu||{})},spx:{...(sh.spx||{})},cprx:{...(sh.cprx||{})},dirty:false,bd:false};
-  const dr=dutyDr[k],onS=C().staff.filter(p=>has(val(p.id,nx.d),nx.s)),abs=p=>absent(cfDate(nx.d,p.id),nx.s),tm=onS.filter(p=>nurse(p)&&!abs(p)),T=tasksOf();
+  const dr=dutyDr[k],onS=C().staff.filter(p=>p.cat!=='CL'&&has(val(p.id,nx.d),nx.s)),abs=p=>absent(cfDate(nx.d,p.id),nx.s),tm=onS.filter(p=>nurse(p)&&!abs(p)),T=tasksOf();
   {const gone=new Set(onS.filter(abs).map(p=>p.id)),rm=new Set();[dr.team,dr.assign,dr.assignA,dr.duty].forEach(M=>Object.keys(M).forEach(x=>{if(gone.has(M[x])){rm.add(M[x]);delete M[x]}}));
    if(rm.size){dr.dirty=dr.bd=true;setTimeout(()=>toast(`เอา ${[...rm].map(i=>fullN(byId(i))).join(', ')} ออกจากทีม/เตียงแล้ว (ไม่ได้ขึ้นเวร) — กดบันทึก`,1),50)}}
   $('dutyT').textContent=`มอบหมายงานเวร${SN[nx.s]} ${ths(nx.d)}`;
@@ -2596,7 +2596,7 @@ function renderDuty(){
     h+=`<div class="ml">🙋 คนขึ้นเวร${SN[nx.s]} <small style="font-weight:400;color:var(--gray500)">${cf?'กดชื่อเพื่อระบุ ตัดออฟ / ลา — จะขึ้นในสรุปยอด':''}</small></div><div class="atl">${onS.map(p=>{const x=cfDate(nx.d,p.id)[nx.s],a=x&&x!=='ok',ot=toks(val(p.id,nx.d)).some(t=>info(t).b===nx.s&&info(t).k==='ot');
       return `<button class="atc${a?' ab':''}" ${cf?`data-abs="${p.id}"`:'disabled'}>${esc(fullN(p))}${ot?' <i>OT</i>':''}${a?`<small>${esc(rsnLbl(x))}</small>`:''}</button>`}).join('')}${cf?'<button class="atc add" data-addx="1">＋ เพิ่มคนขึ้นเวร</button>':''}${cf&&(onS.some(abs)||Object.keys((MOk(kOf(nx.d).k).orig||{})[kOf(nx.d).d]||{}).length)?'<button class="atc undo" id="attReset">⟲ กลับไปค่าเริ่มต้น</button>':''}</div>`}
   {const S=slotsFor(nx.d,nx.s),used=Object.values(dr.team),tl=t=>(T.find(x=>x.k===t)||{}).label||t;let cur='';
-   h+=`<div class="ml" style="margin-top:6px">👥 ทีมและหน้าที่ (ตามใบมอบหมายงาน)</div><div class="tmt">${S.map(sl=>{const hd=sl.team!==cur?(cur=sl.team,`<div class="tmh">${esc(sl.team)}${sl.beds?` <small>เตียง ${esc(sl.beds)}</small>`:''}</div>`):'',pid=sl.k==='IC'?nic:dr.team[sl.k],L=sl.role==='ANY'?C().staff.filter(p=>has(val(p.id,nx.d),nx.s)):tm.filter(p=>sl.role==='AST'?isAst(p):!isAst(p));
+   h+=`<div class="ml" style="margin-top:6px">👥 ทีมและหน้าที่ (ตามใบมอบหมายงาน)</div><div class="tmt">${S.map(sl=>{const hd=sl.team!==cur?(cur=sl.team,`<div class="tmh">${esc(sl.team)}${sl.beds?` <small>เตียง ${esc(sl.beds)}</small>`:''}</div>`):'',pid=sl.k==='IC'?nic:dr.team[sl.k],L=sl.role==='ANY'?C().staff.filter(p=>p.cat!=='CL'&&has(val(p.id,nx.d),nx.s)):tm.filter(p=>sl.role==='AST'?isAst(p):!isAst(p));
      return hd+`<div class="tmr"><div class="tml"><b>${esc(sl.lbl==='Team lead'?'RN Team Lead':sl.lbl||(sl.role==='AST'?'ผู้ช่วย':'RN'))}</b>${sl.k==='IC'?`<div class="note" style="padding:0">★ ${pid?esc(fullN(byId(pid))):'ยังไม่ assign'}</div>`:`<select data-slot="${sl.k}" ${ed?'':'disabled'}><option value="">— ว่าง —</option>${L.map(p=>`<option value="${p.id}"${p.id===pid?' selected':''}${used.includes(p.id)&&p.id!==pid?' disabled':''}>${esc(fullN(p))}</option>`).join('')}</select>`}
        </div>
        <div class="tmd">${(()=>{const c=cpD(dr,sl),v=spD(dr,sl);return `${c?`<div class="cpr">🚨 ${esc(c).replace(/\n/g,' · ')}</div>`:''}<button class="spbtn" data-spe="${sl.k}">📝 หน้าที่พิเศษ${(dr.spx[sl.k]!=null||dr.cprx[sl.k]!=null)?' <i>(แก้แล้ว)</i>':''}</button>`})()}${(sl.tasks||[]).length?`<div class="tkc">${sl.tasks.map(t=>`<span>✅ ${esc(tl(t))}</span>`).join('')}</div>`:''}</div></div>`}).join('')}</div>`;
@@ -2638,14 +2638,14 @@ $('duty').addEventListener('click',async e=>{const b=e.target.closest('button');
   if(b.dataset.spe)return spEdit(b.dataset.spe);
   if(b.dataset.pkb)return bedPick(b.dataset.pkb,!!b.dataset.pka);
   if(b.dataset.abs){const id=b.dataset.abs;attLog(k,[...attLog(k),{t:'cf',id,prev:cfDate(nx.d,id)[nx.s]||''}]);return reasonModal(nx.d,id,nx.s,()=>renderIC())}
-  if(b.dataset.addx){const cs=candidates(C().staff.filter(p=>has(val(p.id,nx.d),nx.s)).map(p=>p.id),nx.d,nx.s);
+  if(b.dataset.addx){const cs=candidates(C().staff.filter(p=>p.cat!=='CL'&&has(val(p.id,nx.d),nx.s)).map(p=>p.id),nx.d,nx.s);
     openModal(`เพิ่มคนขึ้นเวร${SN[nx.s]} · ${ths(nx.d)}`,pickList(cs));
     $('mBody').querySelectorAll('[data-pick]').forEach(x=>x.onclick=()=>{const q=byId(x.dataset.pick),t=codeFor(nx.s,$('repK').value,q.cat);attLog(k,[...attLog(k),{t:'cell',id:q.id,prev:val(q.id,nx.d)}]);cells([{date:nx.d,staffId:q.id,v:addTok(val(q.id,nx.d),t,nx.s)}],`เพิ่ม ${q.name} ขึ้นเวร${SN[nx.s]}แล้ว (${t})`)});return}
   if(b.id==='dutyAuto'){const tm=C().staff.filter(p=>nurse(p)&&p.cat!=='PA'&&has(val(p.id,nx.d),nx.s)),ic=icOf(nx.d,nx.s),o=[...tm.filter(p=>p.id!==ic),...tm.filter(p=>p.id===ic)];if(!o.length)return toast('ยังไม่มีพยาบาลในเวรถัดไป',1);
     dr.duty={};tasksOf().forEach((t,i)=>dr.duty[t.k]=o[i%o.length].id);dr.dirty=true;renderDuty();return toast('แบ่งงานแล้ว — ตรวจแล้วกดบันทึก')}
   if(b.id==='allAuto'){const all=C().staff.filter(p=>nurse(p)&&p.cat!=='PA'&&p.cat!=='CL'&&has(val(p.id,nx.d),nx.s)&&!absent(cfDate(nx.d,p.id),nx.s)),ic=icOf(nx.d,nx.s),S=slotsFor(nx.d,nx.s).filter(x=>x.k!=='IC'),used=new Set([ic,...Object.values(dr.team)]);
     // หัวหน้าแผนก/เสมียน: ใช้คนเดิมจากครั้งก่อน (ถ้าวันนี้ขึ้นเวร) หรือเดาจากตำแหน่ง ไม่แบ่งงานให้
-    S.filter(x=>x.man&&!dr.team[x.k]).forEach(sl=>{const on=C().staff.filter(p=>has(val(p.id,nx.d),nx.s)&&!used.has(p.id));let pid=null;Object.keys(D.days).sort().reverse().some(dd=>['M','A','N'].some(z=>{const v=(((D.days[dd]||{})[z]||{}).team||{})[sl.k];if(v&&on.some(p=>p.id===v)){pid=v;return true}}));if(!pid){const re=sl.k==='HEAD'?/หัวหน้า(?!เวร)/:/เสมียน|ธุรการ/;const q=on.find(p=>re.test((p.title||'')+' '+(p.name||''))&&!/รอง/.test(p.title||''));if(q)pid=q.id}if(pid){dr.team[sl.k]=pid;used.add(pid)}});
+    S.filter(x=>x.man&&!dr.team[x.k]).forEach(sl=>{const on=C().staff.filter(p=>p.cat!=='CL'&&has(val(p.id,nx.d),nx.s)&&!used.has(p.id));let pid=null;Object.keys(D.days).sort().reverse().some(dd=>['M','A','N'].some(z=>{const v=(((D.days[dd]||{})[z]||{}).team||{})[sl.k];if(v&&on.some(p=>p.id===v)){pid=v;return true}}));if(!pid){const re=sl.k==='HEAD'?/หัวหน้า(?!เวร)/:/เสมียน|ธุรการ/;const q=on.find(p=>re.test((p.title||'')+' '+(p.name||''))&&!/รอง/.test(p.title||''));if(q)pid=q.id}if(pid){dr.team[sl.k]=pid;used.add(pid)}});
     const pool=r=>all.filter(p=>!used.has(p.id)&&(r==='AST'?isAst(p):!isAst(p)));let miss=0;
     // วนทีมสลับกัน: ช่องลำดับต้นของแต่ละทีมได้ก่อน
     const ord=[...S].sort((a,b)=>(S.filter(x=>x.team===a.team).indexOf(a)-S.filter(x=>x.team===b.team).indexOf(b))||(S.indexOf(a)-S.indexOf(b)));
