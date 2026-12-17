@@ -831,6 +831,9 @@ select.pdd[data-dd1="breath"]{border-style:solid;border-color:#80cbc4;color:#006
 .hvf{background:#e8f5e9;border:1px solid #c8e6c9;border-left:5px solid #43a047;border-radius:12px;padding:10px 12px;font-size:14.5px;line-height:1.6}
 .hvline{display:flex;gap:8px;flex-wrap:wrap}.hvline span{border-radius:999px;padding:5px 12px;font-size:13px;background:#eceff1;color:#78909c;font-weight:600}.hvline span.on{background:#e8f5e9;color:#2e7d32}
 @media(max-width:400px){.hvs b{font-size:19px}.hvs span{font-size:10.5px}}
+.pdep .dept{display:inline-block;background:#ede7f6;color:#4527a0;border-radius:7px;padding:2px 8px;font-size:12px;font-weight:600;white-space:nowrap}
+.pdoc{font-size:12.5px;min-width:110px}
+@media(max-width:600px){.ptscroll #ptTable{min-width:1100px;width:1100px}}
 </style>
 </head>
 <body>
@@ -1191,7 +1194,7 @@ select.pdd[data-dd1="breath"]{border-style:solid;border-color:#80cbc4;color:#006
 </div>
 <div class="toast" id="toast"></div>
 <script>
-const BUILD='2026-12-17 17:22';
+const BUILD='2026-12-17 17:35';
 /* ===== ลิงก์ Apps Script ของแอปตารางเวร (ลงท้าย /exec) ===== */
 const API_URL = 'https://script.google.com/macros/s/AKfycbyuwzWGHAN6vsESulQ6ki8QEtxE4OfxdwKrKcC_X4QFBidPDSZawtjIJ4KrA3NB7Ekc/exec';
 /* ========================================================== */
@@ -2520,14 +2523,16 @@ function renderPts(){
   const opt=(L,sel,lbl)=>`<option value="">— ${lbl} —</option>`+L.map(p=>{const mx=bedMax(p),n=cn[p.id]||0,full=n>=mx&&p.id!==sel;return `<option value="${p.id}"${p.id===sel?' selected':''}${full?' disabled':''}>${esc(short(p))} · ${n}/${mx}${full?' เต็ม':''}</option>`}).join('');
   const ped=near&&ptEd;
   const sh0=shOf(icDate,icShift),AS=sh0.assign||{},AA=sh0.assignA||{},PR=dr.prisk||(dr.prisk={}),nm=id=>id&&byId(id)?esc(fullN?fullN(byId(id)):byId(id).name):'<small>–</small>';
-  $('ptTable').innerHTML=`<thead><tr><th>เตียง</th><th>ผู้ป่วย</th><th>วันนอน</th><th>ยา HAD ที่ on</th><th>การหายใจ</th><th>SOS</th><th>RN</th><th>ผช</th><th>Risk</th></tr></thead><tbody>`+
+  $('ptTable').innerHTML=`<thead><tr><th>เตียง</th><th>ผู้ป่วย</th><th>แผนก</th><th>แพทย์เจ้าของไข้</th><th>วันนอน</th><th>ยา HAD ที่ on</th><th>การหายใจ</th><th>SOS</th><th>RN</th><th>ผช</th><th>Risk</th></tr></thead><tbody>`+
     (beds.map(({key,p})=>{const R=new Set(PR[key]||[]);return `<tr><td class="bedno">${esc(key.replace(/^HN:/,''))}</td><td class="pn">${p?`${esc(p.name)}<small>HN ${esc(p.hn)}${p.age?' · '+esc(p.age)+' ปี':''}</small><div class="pdx"><b>Dx</b> ${ddMulti('dx',key,String(pv(dr,key,p,'dx')||'').split(',').map(x=>x.trim()).filter(Boolean),(PTS&&PTS.dxOpts)||[],p.id&&ped,'dx','＋ เลือก Dx')}</div>${p.allergy&&!/^(ไม่มี|ปฏิเสธ|-|no|none|nkda)$/i.test(p.allergy.trim())?`<span class="tagx tag-a">⚠ แพ้ ${esc(p.allergy)}</span>`:''}`:'<small>—</small>'}</td>
+      <td class="pdep" data-l="แผนก">${p&&p.type?`<span class="dept">${esc(p.type)}</span>`:'<small>–</small>'}</td>
+      <td class="pdoc" data-l="แพทย์">${p&&p.doctor?esc(p.doctor):'<small>–</small>'}</td>
       <td class="plos" data-l="วันนอน">${p?(()=>{const n=losOf(p.admit);return n==null?'<small>–</small>':`<b>${n}</b> วัน`})():'<small>–</small>'}</td>
       <td class="prk phad3" data-l="ยา HAD">${p?ddMulti('had',key,hadOf(dr,key,p),hadOpts(),p.id&&ped,'had','＋ เลือกยา'):'<small>–</small>'}</td>
       <td class="pbr" data-l="การหายใจ">${(()=>{const v=p?(pv(dr,key,p,'breath')||(!(dr.preg||{})[key]?p.vent:'')):'';if(!(p&&p.id&&ped))return v?`<span class="rkc on br">${esc(v)}</span>`:'<small>–</small>';const O=[...new Set(['Ventilator','HFNC','BiPAP','Canular','T-piece','Room air',...((PTS&&PTS.my&&PTS.my.breath)||[]),...(v?[v]:[])])];return `<select class="pdd" data-dd1="breath" data-k="${esc(key)}"><option value="">–</option>${O.map(o=>`<option${o===v?' selected':''}>${esc(o)}</option>`).join('')}<option value="__o">✏️ อื่น ๆ…</option></select>`})()}</td>
       <td class="psos" data-l="SOS">${(()=>{const v=p?String(pv(dr,key,p,'sos')??''):'';if(!(p&&p.id&&ped))return v!==''?`<b class="${+v>=4?'hi':''}">${esc(v)}</b>`:'<small>–</small>';return `<select class="pdd sos${+v>=4&&v!==''?' hi':''}" data-dd1="sos" data-k="${esc(key)}"><option value="">–</option>${Array.from({length:21},(_,i)=>`<option${String(i)===v?' selected':''}>${i}</option>`).join('')}</select>`})()}</td>
       <td class="pnm" data-l="RN">${nm(AS[key])}</td><td class="pnm" data-l="ผช">${nm(AA[key])}</td>
-      <td class="prk" data-l="Risk">${ddMulti('risk',key,[...R],[...PRISK,...((PTS&&PTS.my&&PTS.my.risk)||[])],ped,'','＋ เลือก Risk')}</td></tr>`}).join('')||`<tr><td colspan="9" class="empty">ยังไม่มีรายการเตียง — เชื่อม ICU Registry หรือใส่เตียงที่ ตั้งค่า → เตียง (เช่น 1-14)</td></tr>`)+'</tbody>';
+      <td class="prk" data-l="Risk">${ddMulti('risk',key,[...R],[...PRISK,...((PTS&&PTS.my&&PTS.my.risk)||[])],ped,'','＋ เลือก Risk')}</td></tr>`}).join('')||`<tr><td colspan="11" class="empty">ยังไม่มีรายการเตียง — เชื่อม ICU Registry หรือใส่เตียงที่ ตั้งค่า → เตียง (เช่น 1-14)</td></tr>`)+'</tbody>';
   ptBar(near);
   $('ptInfo').innerHTML+=`<div class="note" style="padding:2px 12px 6px">RN / ผช มาจากการ assign ของอินชาร์จเวรก่อนหน้า${Object.keys(AS).length?'':' — <b>เวรนี้ยังไม่ได้ assign</b>'}</div>`;
   const why=!isAdmin()&&!isNear(icDate)?'แบ่งเตียงได้เฉพาะเวรของเมื่อวาน วันนี้ และพรุ่งนี้':shOf(icDate,icShift).lock&&!isAdmin()?'เวรนี้ล็อกแล้ว — กด "ขอแก้ไข" ก่อน':!all.length?'ยังไม่มีพยาบาลในเวรนี้ตามตารางเวร':'';
