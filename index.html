@@ -1079,7 +1079,7 @@ table.nbt2{width:100%;border-collapse:collapse;font-size:13px;table-layout:auto}
 </div>
 <div class="toast" id="toast"></div>
 <script>
-const BUILD='2026-12-17 08:12';
+const BUILD='2026-12-17 08:26';
 /* ===== ลิงก์ Apps Script ของแอปตารางเวร (ลงท้าย /exec) ===== */
 const API_URL = 'https://script.google.com/macros/s/AKfycbyuwzWGHAN6vsESulQ6ki8QEtxE4OfxdwKrKcC_X4QFBidPDSZawtjIJ4KrA3NB7Ekc/exec';
 /* ========================================================== */
@@ -1863,7 +1863,11 @@ function evLines(d,s){const pv=prevOf(d,s),pc=CEN[pv.d+pv.s];if(!pc||pc.err||!pc
   return [`รับใหม่/รับย้าย  ${dash(n('new'))} / ${dash(n('tin'))} ราย`,`จำหน่าย/ย้าย  ${dash(n('dead')+n('refer')+n('ama')+n('pall'))} / ${dash(n('well')+n('bed'))} ราย`]}
 function absLines(d,s){const nm=p=>String(p.name||'').replace(/^(นางสาว|น\.ส\.|นาง|นาย)\s*/,'');
   const ab=C().staff.filter(p=>has(val(p.id,d),s)).map(p=>[p,cfDate(d,p.id)[s]]).filter(([p,x])=>x&&x!=='ok'&&!(x==='cut'&&toks(val(p.id,d)).some(t=>info(t).b===s&&info(t).k==='ot')));
-  return ab.map(([p,x])=>`${rsnLbl(x)} ${p.cat==='RN'?'พว.':(TTL[p.cat]||'ผช')+'.'} ${nm(p)}`.replace(/\s+/g,' '))}
+  const tt=p=>p.cat==='RN'?'พว.':(TTL[p.cat]||'ผช')+'.',L=ab.map(([p,x])=>`${tt(p)} ${nm(p)}  ${rsnLbl(x)}`);
+  // คนที่ถูกเพิ่ม/ดึงขึ้นเวรแทน (เทียบกับตารางเดิมก่อนอินชาร์จแก้)
+  const ko=kOf(d),O=((MOk(ko.k)||{}).orig||{})[ko.d]||{};
+  Object.keys(O).forEach(id=>{const p=byId(id);if(!p||!has(val(id,d),s)||has(O[id]||'',s)||absent(cfDate(d,id),s))return;const oc=toks(O[id]||'').some(t=>info(t).b===s&&info(t).k==='on');L.push(`${tt(p)} ${nm(p)}  ${oc?'on call ':''}ขึ้นเวรแทน`)});
+  return L}
 function cenText(c,d,s,noOT){
   const pv=prevOf(d,s),pc=CEN[pv.d+pv.s];if(!pc&&!cenBusy[pv.d+pv.s])setTimeout(()=>loadCen(pv.d,pv.s),0);
   const L=[],bw=(c.book||[]).filter(x=>x.status==='wait'),ev=(pc&&!pc.err&&pc.ev)||{},n=k=>(ev[k]||{s:[]}).s.length,br=c.breath||{},pt=c.ptype||{};
