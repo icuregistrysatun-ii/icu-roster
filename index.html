@@ -1191,7 +1191,7 @@ select.pdd[data-dd1="breath"]{border-style:solid;border-color:#80cbc4;color:#006
 </div>
 <div class="toast" id="toast"></div>
 <script>
-const BUILD='2026-12-17 17:19';
+const BUILD='2026-12-17 17:22';
 /* ===== ลิงก์ Apps Script ของแอปตารางเวร (ลงท้าย /exec) ===== */
 const API_URL = 'https://script.google.com/macros/s/AKfycbyuwzWGHAN6vsESulQ6ki8QEtxE4OfxdwKrKcC_X4QFBidPDSZawtjIJ4KrA3NB7Ekc/exec';
 /* ========================================================== */
@@ -2346,7 +2346,11 @@ function renderAsg(){dfsPrefetch();
 }
 let asgPoll=0;setInterval(()=>{if(curSec!=='asg')return;if(isAdmin()&&asgSel)return;const a=asgShift();if(!isAdmin()&&a.d+a.s+(a.gate?'g':'')!==asgKey||isAdmin()&&a.d+a.s!==asgKey)return renderAsg();
   if(a.gate&&++asgPoll%4===0)reload(true)},30000);
-const HO_PICK=['star','vap','ps'];
+const HO_PICK=['star','emp','vap','ps'];
+// รายการเตียงให้เลือก: เตียงว่าง = ทุกเตียงในตั้งค่า (เตียงที่มีผู้ป่วยมี Dx กำกับ) · อื่น ๆ = เตียงที่มีผู้ป่วย
+function hoBeds(k,c){const L=c.list||[],nb=b=>{const x=String(b||'').match(/\d+/);return x?String(+x[0]):String(b||'').trim()},lab=b=>/^\d+$/.test(nb(b))?'ICU'+nb(b):String(b);
+  if(k==='emp'){const all=parseBeds(C().beds);if(all.length)return all.map(b=>{const p=L.find(x=>nb(x.bed)===nb(b));return{b:lab(b),dx:p?'มีผู้ป่วย':'ว่าง'}})}
+  return L.length?L.filter(x=>String(x.bed||'').trim()).map(x=>({b:lab(x.bed),dx:x.dx})):parseBeds(C().beds).map(b=>({b:lab(b)}))}
 const HO_VM=['Bennet 840','Nihon','Bellavista','Hamilton'];
 const HO_F=[['star','⭐ เคสติดดาว — เตียง'],['emp','🛏️ เตียงว่าง (มี Vent พร้อมใช้) — เตียง'],['watch','👁️ เตียงที่ต้องเฝ้าระวัง / อาการหนัก / Plan Refer',1],['proc','💉 หัตถการที่ Plan ทำในเวร (เตียง / หัตถการ)',1],['risk','⚠️ Risk ในเวร',1],['vap','🦠 IC: VAP / MDR — เตียง'],['ps','🩹 Bedsore / Pressure Sore — เตียง'],['oc','📞 แจ้ง On call Standby — พว.']];
 // ค่าที่ระบบเติมให้ (แก้ได้)
@@ -2391,12 +2395,12 @@ function hoView(f,hand,d,s){f=f||{};const c=CEN[d+s]||{},ev=c.ev||{},n=k=>(ev[k]
   </div>`}
 function renderHoForm(near){const hl=$('ho').closest('label');if(!hoEd){const dr=draft();if(hl)hl.hidden=true;$('hoLine').innerHTML='';$('hoForm').innerHTML=hoView(hoFill(dr),dr.handover,icDate,icShift);if(typeof ptBar==='function')ptBar(near);return}if(hl)hl.hidden=false;if(!CEN[icDate+icShift]&&!cenBusy[icDate+icShift]){const d0=icDate,s0=icShift;Promise.resolve(loadCen(d0,s0)).then(()=>{if(curSec==='ic'&&icDate===d0&&icShift===s0)renderHoForm(near)})}const dr=draft(),A=hoAuto(icDate,icShift),f=dr.hof,v=k=>!hoIsAuto(f,k)?f[k]:(A[k]||''),c=CEN[icDate+icShift]||{},ev=c.ev||{},n=k=>(ev[k]||{s:[]}).s.length,bk=(c.book||[]).filter(x=>x.status==='wait').length,dis=near?'':'disabled';
   $('hoForm').innerHTML=`<div class="hoauto"><b>ยอด ${c.admit!=null?c.admit:'–'}</b> · รับใหม่ ${n('new')} / รับย้าย ${n('tin')} · จำหน่าย ${n('dead')+n('refer')+n('ama')+n('pall')} / ย้าย ${n('well')+n('bed')} · จอง <b>${bk}</b> เคส<small>จาก ICU Registry และเคสจอง (หน้าสรุปเวร)</small></div>
-   ${HO_F.map(([k,l,ta])=>HO_PICK.includes(k)?(()=>{const sel=new Set(String(v(k)).split(/[,\s]+/).filter(Boolean)),bl=(c.list||[]).length?c.list.map(x=>({b:'ICU'+String(x.bed).trim(),dx:x.dx})).filter(x=>x.b!=='ICU'):parseBeds(C().beds).map(b=>({b:'ICU'+b}));
+   ${HO_F.map(([k,l,ta])=>HO_PICK.includes(k)?(()=>{const sel=new Set(String(v(k)).split(/[,\s]+/).filter(Boolean)),bl=hoBeds(k,c);
       return `<div class="hof"><span>${l}${A[k]&&hoIsAuto(f,k)?' <i>ระบบเติมให้</i>':''} <em class="hocnt">${sel.size?sel.size+' เตียง':''}</em></span><div class="hopk">${[...sel].map(b=>`<span class="hbc on">${esc(b)}${dis?'':`<button type="button" class="hbx" data-hpk="${k}" data-hb="${esc(b)}" title="เอาออก">×</button>`}</span>`).join('')}${dis?(sel.size?'':'<span class="note">–</span>'):`<button type="button" class="hbc add" data-hpo="${k}">＋ เลือกเตียง</button>`}</div></div>`})():`<label class="fg hof"><span>${l}${A[k]&&hoIsAuto(f,k)?' <i>ระบบเติมให้</i>':''}</span>${ta?`<textarea data-hf="${k}" rows="2" ${dis}>${esc(v(k))}</textarea>`:`<input data-hf="${k}" value="${esc(v(k))}" ${dis}>`}</label>`).join('')}
    <div class="hof"><span>🫁 Ventilator + Circuit พร้อมใช้</span><table class="hovt"><tr><th></th>${HO_VM.map(x=>`<th>${x}</th>`).join('')}</tr><tr><td>Vent</td>${HO_VM.map((x,i)=>`<td><input type="number" min="0" data-hf="v${i}" value="${esc(f['v'+i]||'')}" ${dis}></td>`).join('')}</tr><tr><td>Circuit</td>${HO_VM.map((x,i)=>`<td><input type="number" min="0" data-hf="c${i}" value="${esc(f['c'+i]||'')}" ${dis}></td>`).join('')}</tr></table></div>`;
   if(typeof ptBar==='function')setTimeout(()=>ptBar(near),0);
   $('hoLine').innerHTML=`<div class="holine"><label><input type="checkbox" data-hf="lineY" ${f.lineY?'checked':''} ${dis}> ไลน์แจ้งยอด</label><label><input type="checkbox" data-hf="lineD" ${f.lineD?'checked':''} ${dis}> ไลน์ Dashboard</label></div>`}
-function hoPick(k){const lbl=(HO_F.find(x=>x[0]===k)||[])[1]||'',draw=()=>{const dr=draft(),A=hoAuto(icDate,icShift),c=CEN[icDate+icShift]||{},cur=!hoIsAuto(dr.hof,k)?dr.hof[k]:(A[k]||''),S=new Set(String(cur).split(/[,\s]+/).filter(Boolean)),bl=(c.list||[]).length?c.list.map(x=>({b:'ICU'+String(x.bed).trim(),dx:x.dx})).filter(x=>x.b!=='ICU'):parseBeds(C().beds).map(b=>({b:'ICU'+b}));
+function hoPick(k){const lbl=(HO_F.find(x=>x[0]===k)||[])[1]||'',draw=()=>{const dr=draft(),A=hoAuto(icDate,icShift),c=CEN[icDate+icShift]||{},cur=!hoIsAuto(dr.hof,k)?dr.hof[k]:(A[k]||''),S=new Set(String(cur).split(/[,\s]+/).filter(Boolean)),bl=hoBeds(k,c);
     openModal(lbl,`<div class="note" style="padding:0 0 8px">กดเลือกเตียง (กดซ้ำเพื่อเอาออก)</div><div class="bpk">${bl.map(x=>`<button class="bch${S.has(x.b)?' on':''}" data-hpk="${k}" data-hb="${esc(x.b)}"><b>${esc(x.b)}</b><small>${esc(String(x.dx||'').slice(0,18))}</small></button>`).join('')}</div><button class="btn btn-p" id="hpOk" style="width:100%;margin-top:12px">✓ เสร็จ (${S.size} เตียง)</button>`);
     $('hpOk').onclick=()=>closeModal();$('mBody').querySelectorAll('[data-hpk]').forEach(b=>b.onclick=()=>{hoTog(k,b.dataset.hb);draw()})};draw()}
 function hoTog(k,bed){const dr=draft(),A=hoAuto(icDate,icShift),cur=!hoIsAuto(dr.hof,k)?dr.hof[k]:(A[k]||'');hoEdited(dr,k);const _u=0,S=new Set(String(cur).split(/[,\s]+/).filter(Boolean));S.has(bed)?S.delete(bed):S.add(bed);dr.hof[k]=[...S].sort((a,c)=>(parseFloat(a.replace(/\D/g,''))||0)-(parseFloat(c.replace(/\D/g,''))||0)).join(', ');dr.dirty=true;$('icDirty').textContent='มีการแก้ไขที่ยังไม่บันทึก';renderHoForm(true)}
