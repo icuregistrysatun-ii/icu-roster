@@ -1223,7 +1223,7 @@ select.pdd.w{border-style:solid;border-color:#cfd8dc;color:#263238;max-width:170
 </div>
 <div class="toast" id="toast"></div>
 <script>
-const BUILD='2026-12-17 18:02';
+const BUILD='2026-12-17 18:13';
 /* ===== ลิงก์ Apps Script ของแอปตารางเวร (ลงท้าย /exec) ===== */
 const API_URL = 'https://script.google.com/macros/s/AKfycbyuwzWGHAN6vsESulQ6ki8QEtxE4OfxdwKrKcC_X4QFBidPDSZawtjIJ4KrA3NB7Ekc/exec';
 /* ========================================================== */
@@ -3306,13 +3306,6 @@ async function renderWardAdm(op){const el=$('wardAdm');if(!el||!isAdmin())return
   el.querySelectorAll('[data-wtg]').forEach(b=>b.onclick=()=>renderWardAdm({toggle:b.dataset.wtg}));
   $('wAdd').onclick=()=>{const n=$('wNew').value.trim();if(n)renderWardAdm({add:n})}}
 
-/* ======================= boot ======================= */
-if(!API_URL||API_URL.startsWith('__')){$('boot').innerHTML='ยังไม่ได้ใส่ลิงก์ API_URL ในไฟล์ index.html'}
-else if(/^#book/.test(location.hash))bookPage();
-else if(SESS&&SESS.sid&&SESS.exp>Date.now())start();
-else toLogin();
-}
-
 /* ใบมอบหมายงาน: แก้ช่องทีม/ตำแหน่ง/หน้าที่ */
 function renderTF(){const S=teamOf();$('tfReset').onclick=()=>{if(!confirm('คืนค่าใบมอบหมายงานตามใบเดิม?'))return;delete C().teamForm;delete C().teamFormV;queueCfg();renderTF()};
   $('tfEdit').innerHTML=`<div class="tblw"><table class="s tfe"><thead><tr><th>ทีม</th><th>ตำแหน่ง</th><th>ผู้ช่วย?</th><th>ช่วงเตียง</th><th>เฉพาะเช้า<br>วันทำการ</th><th>CPR / อัคคีภัย</th><th>หน้าที่พิเศษ (บรรทัดละข้อ)</th></tr></thead><tbody>${S.map((s,i)=>`<tr data-tf="${i}">
@@ -3322,6 +3315,12 @@ function renderTF(){const S=teamOf();$('tfReset').onclick=()=>{if(!confirm('ค�
     <p class="note">งานเช็คที่ผูกกับตำแหน่ง: ${S.filter(s=>(s.tasks||[]).length).map(s=>esc(slN(s))+' → '+s.tasks.join(', ')).join(' · ')}</p>`;
   $('tfEdit').querySelectorAll('[data-f]').forEach(x=>x.onchange=()=>{const L=teamOf().map(o=>({...o})),i=+x.closest('[data-tf]').dataset.tf,f=x.dataset.f;
     if(f==='wd'){if(x.checked){L[i].wd=1;L[i].sh=['M']}else{delete L[i].wd;delete L[i].sh}}else L[i][f]=f==='role'?(x.checked?'AST':'RN'):x.value;C().teamForm=L;C().teamFormV=TF_VER;queueCfg()})}
+/* ======================= boot ======================= */
+if(!API_URL||API_URL.startsWith('__')){$('boot').innerHTML='ยังไม่ได้ใส่ลิงก์ API_URL ในไฟล์ index.html'}
+else if(/^#book/.test(location.hash))bookPage();
+else if(SESS&&SESS.sid&&SESS.exp>Date.now())start();
+else toLogin();
+}
 
 </script>
 </body>
