@@ -811,6 +811,26 @@ select.pdd[data-dd1="breath"]{border-style:solid;border-color:#80cbc4;color:#006
 }
 @media(max-width:600px){.ptsum{grid-template-columns:repeat(2,1fr)!important}.ptsum b{font-size:22px}}.ptsum span{background:none!important}
 .hotx{white-space:pre-wrap;font-size:14px;line-height:1.7;background:#f8fbff;border:1px solid #e3eaf2;border-radius:10px;padding:12px;margin:4px 0 8px}
+/* ส่งเวร: มุมมองการ์ด */
+.hv{display:flex;flex-direction:column;gap:10px;margin:4px 0 6px}
+.hvh{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(135deg,#1565c0,#1e88e5);color:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 3px 10px rgba(21,101,192,.25)}
+.hvh b{display:block;font-size:16px}.hvh span{font-size:13px;opacity:.9}
+.hvsh{background:rgba(255,255,255,.22);border-radius:999px;padding:4px 12px;font-weight:700;font-size:14px!important;opacity:1!important}
+.hvs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.hvs>div{background:#fff;border:1px solid #e3eaf2;border-radius:12px;padding:9px 4px;text-align:center;box-shadow:0 1px 4px rgba(30,60,90,.06)}
+.hvs b{display:block;font-size:22px;color:#0d47a1;line-height:1.15}.hvs b i{font-style:normal;color:#b0bec5;font-weight:500;margin:0 2px;font-size:16px}
+.hvs span{font-size:11.5px;color:#607d8b}.hvs .bk b{color:#e65100}
+.hvl2{background:#fff;border:1px solid #e3eaf2;border-radius:14px;overflow:hidden}
+.hvr{display:flex;gap:10px;padding:10px 12px;border-top:1px solid #eef2f6}.hvr:first-child{border-top:0}
+.hvi{font-size:20px;line-height:1.2;flex:none;width:26px;text-align:center}
+.hvb{flex:1;min-width:0}.hvl{font-size:12px;color:#78909c;font-weight:600;margin-bottom:3px}.hvv{font-size:14.5px;color:#263238;line-height:1.55}
+.hvr.warn{background:#fffaf2}.hvr.star .hvc{background:#fff8e1;color:#8d6e00;border-color:#ffe082}.hvr.ic .hvc{background:#fce4ec;color:#ad1457;border-color:#f8bbd0}
+.hvc{display:inline-block;background:#e3f2fd;color:#0d47a1;border:1px solid #bbdefb;border-radius:8px;padding:2px 8px;margin:2px 4px 2px 0;font-weight:600;font-size:13px}
+.hvt{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.hvt>div{background:#f1f8e9;border-radius:10px;padding:6px 4px;text-align:center}
+.hvt>div.z{background:#f5f5f5;opacity:.6}.hvt small{display:block;font-size:11px;color:#558b2f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hvt b{display:block;font-size:20px;color:#33691e;line-height:1.1}.hvt em{font-style:normal;font-size:11px;color:#689f38}
+.hvf{background:#e8f5e9;border:1px solid #c8e6c9;border-left:5px solid #43a047;border-radius:12px;padding:10px 12px;font-size:14.5px;line-height:1.6}
+.hvline{display:flex;gap:8px;flex-wrap:wrap}.hvline span{border-radius:999px;padding:5px 12px;font-size:13px;background:#eceff1;color:#78909c;font-weight:600}.hvline span.on{background:#e8f5e9;color:#2e7d32}
+@media(max-width:400px){.hvs b{font-size:19px}.hvs span{font-size:10.5px}}
 </style>
 </head>
 <body>
@@ -1171,7 +1191,7 @@ select.pdd[data-dd1="breath"]{border-style:solid;border-color:#80cbc4;color:#006
 </div>
 <div class="toast" id="toast"></div>
 <script>
-const BUILD='2026-12-17 14:43';
+const BUILD='2026-12-17 17:09';
 /* ===== ลิงก์ Apps Script ของแอปตารางเวร (ลงท้าย /exec) ===== */
 const API_URL = 'https://script.google.com/macros/s/AKfycbyuwzWGHAN6vsESulQ6ki8QEtxE4OfxdwKrKcC_X4QFBidPDSZawtjIJ4KrA3NB7Ekc/exec';
 /* ========================================================== */
@@ -2342,7 +2362,30 @@ function hoText(f,hand,d,s){f=f||{};const c=CEN[d+s]||{},ev=c.ev||{},n=k=>(ev[k]
   if(vv.length)L.push('Ventilator พร้อมใช้: '+vv.join(', '));if(cc.length)L.push('Circuit พร้อมใช้: '+cc.join(', '));
   [['watch','เตียงที่ต้องเฝ้าระวัง/อาการหนัก/Plan Refer'],['proc','หัตถการที่ Plan ทำในเวร'],['risk','Risk ในเวร'],['vap','IC: VAP / MDR เตียง'],['ps','Pressure Sore เตียง']].forEach(([k,l])=>{if(f[k])L.push(l+': '+f[k])});
   if(hand)L.push('ฝาก Incharge เวรต่อไปติดตาม: '+hand);L.push(`ไลน์แจ้งยอด ${f.lineY?'✓':'✗'} · ไลน์ Dashboard ${f.lineD?'✓':'✗'}`);return L.join('\n')}
-function renderHoForm(near){const hl=$('ho').closest('label');if(!hoEd){const dr=draft();if(hl)hl.hidden=true;$('hoLine').innerHTML='';$('hoForm').innerHTML=`<pre class="sumtx hotx">${esc(hoText(hoFill(dr),dr.handover,icDate,icShift))}</pre>`;if(typeof ptBar==='function')ptBar(near);return}if(hl)hl.hidden=false;if(!CEN[icDate+icShift]&&!cenBusy[icDate+icShift]){const d0=icDate,s0=icShift;Promise.resolve(loadCen(d0,s0)).then(()=>{if(curSec==='ic'&&icDate===d0&&icShift===s0)renderHoForm(near)})}const dr=draft(),A=hoAuto(icDate,icShift),f=dr.hof,v=k=>f[k]!=null?f[k]:(A[k]||''),c=CEN[icDate+icShift]||{},ev=c.ev||{},n=k=>(ev[k]||{s:[]}).s.length,bk=(c.book||[]).filter(x=>x.status==='wait').length,dis=near?'':'disabled';
+// มุมมองอ่านอย่างเดียวแบบการ์ด
+function hoView(f,hand,d,s){f=f||{};const c=CEN[d+s]||{},ev=c.ev||{},n=k=>(ev[k]||{s:[]}).s.length,bk=(c.book||[]).filter(x=>x.status==='wait').length,
+  chips=v=>String(v||'').split(/,\s*/).filter(Boolean).map(x=>`<span class="hvc">${esc(x)}</span>`).join(''),
+  row=(ic,l,v,cls)=>v?`<div class="hvr ${cls||''}"><div class="hvi">${ic}</div><div class="hvb"><div class="hvl">${l}</div><div class="hvv">${v}</div></div></div>`:'',
+  txt=v=>v?esc(v).replace(/\n/g,'<br>'):'',vv=HO_VM.map((x,i)=>({x,v:+f['v'+i]||0,c:+f['c'+i]||0})),anyV=vv.some(x=>x.v||x.c);
+  return `<div class="hv">
+   <div class="hvh"><div><b>แบบฟอร์มส่งเวร Incharge</b><span>${ths(d)} · เวร${SN[s]} ${TIME[s]||''}</span></div><span class="hvsh s${s}">${SN[s]}</span></div>
+   <div class="hvs"><div><b>${c.admit!=null?c.admit:'–'}</b><span>ยอด</span></div><div><b>${n('new')}<i>/</i>${n('tin')}</b><span>รับใหม่ / รับย้าย</span></div><div><b>${n('dead')+n('refer')+n('ama')+n('pall')}<i>/</i>${n('well')+n('bed')}</b><span>จำหน่าย / ย้าย</span></div><div class="${bk?'bk':''}"><b>${bk}</b><span>เคสจอง</span></div></div>
+   <div class="hvl2">
+    ${row('📞','แจ้ง On call Standby',f.oc?esc(f.oc):'')}
+    ${row('⭐','เคสติดดาว',chips(f.star),'star')}
+    ${row('🛏️','เตียงว่าง (มี Vent พร้อมใช้)',chips(f.emp))}
+    ${anyV?`<div class="hvr"><div class="hvi">🫁</div><div class="hvb"><div class="hvl">Ventilator + Circuit พร้อมใช้</div><div class="hvt">${vv.map(x=>`<div class="${x.v||x.c?'':'z'}"><small>${esc(x.x)}</small><b>${x.v}</b><em>Circuit ${x.c}</em></div>`).join('')}</div></div></div>`:''}
+    ${row('👁️','เตียงที่ต้องเฝ้าระวัง / อาการหนัก / Plan Refer',txt(f.watch),'warn')}
+    ${row('💉','หัตถการที่ Plan ทำในเวร',txt(f.proc))}
+    ${row('⚠️','Risk ในเวร',txt(f.risk),'warn')}
+    ${row('🦠','IC: VAP / MDR',chips(f.vap),'ic')}
+    ${row('🩹','Bedsore / Pressure Sore',chips(f.ps),'ic')}
+   </div>
+   ${hand?`<div class="hvf"><div class="hvl">📌 ฝาก Incharge เวรต่อไปติดตาม</div><div>${txt(hand)}</div></div>`:''}
+   <div class="hvline"><span class="${f.lineY?'on':''}">${f.lineY?'✓':'○'} ไลน์แจ้งยอด</span><span class="${f.lineD?'on':''}">${f.lineD?'✓':'○'} ไลน์ Dashboard</span></div>
+   ${!f.star&&!f.watch&&!f.proc&&!hand&&!anyV?'<div class="note" style="text-align:center;padding:6px 0 0">ยังไม่ได้กรอกแบบฟอร์ม — กด ✏️ แก้ไข ด้านล่าง</div>':''}
+  </div>`}
+function renderHoForm(near){const hl=$('ho').closest('label');if(!hoEd){const dr=draft();if(hl)hl.hidden=true;$('hoLine').innerHTML='';$('hoForm').innerHTML=hoView(hoFill(dr),dr.handover,icDate,icShift);if(typeof ptBar==='function')ptBar(near);return}if(hl)hl.hidden=false;if(!CEN[icDate+icShift]&&!cenBusy[icDate+icShift]){const d0=icDate,s0=icShift;Promise.resolve(loadCen(d0,s0)).then(()=>{if(curSec==='ic'&&icDate===d0&&icShift===s0)renderHoForm(near)})}const dr=draft(),A=hoAuto(icDate,icShift),f=dr.hof,v=k=>f[k]!=null?f[k]:(A[k]||''),c=CEN[icDate+icShift]||{},ev=c.ev||{},n=k=>(ev[k]||{s:[]}).s.length,bk=(c.book||[]).filter(x=>x.status==='wait').length,dis=near?'':'disabled';
   $('hoForm').innerHTML=`<div class="hoauto"><b>ยอด ${c.admit!=null?c.admit:'–'}</b> · รับใหม่ ${n('new')} / รับย้าย ${n('tin')} · จำหน่าย ${n('dead')+n('refer')+n('ama')+n('pall')} / ย้าย ${n('well')+n('bed')} · จอง <b>${bk}</b> เคส<small>จาก ICU Registry และเคสจอง (หน้าสรุปเวร)</small></div>
    ${HO_F.map(([k,l,ta])=>HO_PICK.includes(k)?(()=>{const sel=new Set(String(v(k)).split(/[,\s]+/).filter(Boolean)),bl=(c.list||[]).length?c.list.map(x=>({b:'ICU'+String(x.bed).trim(),dx:x.dx})).filter(x=>x.b!=='ICU'):parseBeds(C().beds).map(b=>({b:'ICU'+b}));
       return `<div class="hof"><span>${l}${A[k]&&f[k]==null?' <i>ระบบเติมให้</i>':''} <em class="hocnt">${sel.size?sel.size+' เตียง':''}</em></span><div class="hopk">${[...sel].map(b=>`<span class="hbc on">${esc(b)}${dis?'':`<button type="button" class="hbx" data-hpk="${k}" data-hb="${esc(b)}" title="เอาออก">×</button>`}</span>`).join('')}${dis?(sel.size?'':'<span class="note">–</span>'):`<button type="button" class="hbc add" data-hpo="${k}">＋ เลือกเตียง</button>`}</div></div>`})():`<label class="fg hof"><span>${l}${A[k]&&f[k]==null?' <i>ระบบเติมให้</i>':''}</span>${ta?`<textarea data-hf="${k}" rows="2" ${dis}>${esc(v(k))}</textarea>`:`<input data-hf="${k}" value="${esc(v(k))}" ${dis}>`}</label>`).join('')}
