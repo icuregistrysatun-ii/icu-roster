@@ -958,7 +958,7 @@ table.nbt2{width:100%;border-collapse:collapse;font-size:13px;table-layout:auto}
         <div class="th"><div class="tt">เวชระเบียนที่ต้องส่ง <small style="font-weight:500;color:var(--gray500)">D/C · Dead · Refer · ไม่สมัครอยู่ — ส่งภายใน 2 วัน</small></div><button class="btn btn-o btn-sm" id="mrLoad">↻ โหลดจาก Registry</button></div>
         <div id="mr"></div>
       </div>
-      <div class="savebar"><span class="hint" id="icDirty" style="align-self:center"></span><button class="btn btn-o" id="icCancel">ยกเลิก</button><button class="btn btn-p" id="icSave">💾 บันทึกแบ่งผู้ป่วย + ส่งเวร</button></div>
+      <div class="savebar"><span class="hint" id="icDirty" style="align-self:center"></span><button class="btn btn-o" id="icCancel">ยกเลิก</button><button class="btn btn-p" id="icSave">💾 บันทึกแบ่งผู้ป่วย + ส่งเวร</button><button class="btn btn-p" id="icSaveX">💾 บันทึกหน้านี้</button></div>
       </div>
     </section>
 
@@ -1099,7 +1099,7 @@ table.nbt2{width:100%;border-collapse:collapse;font-size:13px;table-layout:auto}
 </div>
 <div class="toast" id="toast"></div>
 <script>
-const BUILD='2026-12-17 09:43';
+const BUILD='2026-12-17 09:53';
 /* ===== ลิงก์ Apps Script ของแอปตารางเวร (ลงท้าย /exec) ===== */
 const API_URL = 'https://script.google.com/macros/s/AKfycbyuwzWGHAN6vsESulQ6ki8QEtxE4OfxdwKrKcC_X4QFBidPDSZawtjIJ4KrA3NB7Ekc/exec';
 /* ========================================================== */
@@ -2302,7 +2302,10 @@ function renderGate(){
 /* หน้าอินชาร์จแบ่งเป็นแท็บ */
 let icTab=VIEW.ict||'sum';
 function setIcTab(t){icTab=t;VIEW.ict=t;ls.set(LSK+'-view',VIEW);document.querySelectorAll('#icTabs [data-ict]').forEach(b=>b.classList.toggle('on',b.dataset.ict===t));
-  document.querySelectorAll('#icMain [data-icp]').forEach(x=>x.style.display=x.dataset.icp===t?'':'none');const sb=document.querySelector('#sec-ic .savebar');if(sb)sb.style.display=(t==='pt'||t==='ho'||(typeof dirtyIC==='function'&&dirtyIC()))?'':'none';const tb=$('icTabs').querySelector('.on');if(tb)tb.scrollIntoView({block:'nearest',inline:'center'})}
+  document.querySelectorAll('#icMain [data-icp]').forEach(x=>x.style.display=x.dataset.icp===t?'':'none');const sb=document.querySelector('#sec-ic .savebar');if(sb){sb.style.display='';const main=t==='pt'||t==='ho'||(typeof dirtyIC==='function'&&dirtyIC())&&t!=='duty';$('icSave').style.display=main?'':'none';$('icCancel').style.display=main?'':'none';$('icSaveX').style.display=main?'none':'';
+    $('icSave').textContent=t==='ho'?'💾 บันทึกส่งเวร':t==='pt'?'💾 บันทึกแบ่งผู้ป่วย':'💾 บันทึกแบ่งผู้ป่วย + ส่งเวร';$('icSaveX').textContent=t==='duty'?'💾 บันทึก assign เวรถัดไป':'💾 บันทึกหน้านี้'}const tb=$('icTabs').querySelector('.on');if(tb)tb.scrollIntoView({block:'nearest',inline:'center'})}
+$('icSaveX').onclick=()=>{if(icTab==='duty'){const b=$('dutySave');if(b&&!b.disabled)return b.click();return toast(b?'ไม่มีอะไรต้องบันทึก — ข้อมูล assign เป็นปัจจุบันแล้ว ✓':'แก้ไขได้เฉพาะอินชาร์จของเวร')}
+  const msg={sum:'บันทึกแล้ว ✓ — Risk, ตัด OT และกรณีพิเศษ บันทึกทันทีทุกครั้งที่กด',chk:'บันทึกแล้ว ✓ — ผลเช็คบันทึกทันทีเมื่อกดเช็คแต่ละรายการ',team:'บันทึกแล้ว ✓ — การยืนยันขึ้นเวรบันทึกทันทีเมื่อกด',mr:'บันทึกแล้ว ✓ — การส่งเวชระเบียนบันทึกทันทีเมื่อกด'};toast(msg[icTab]||'บันทึกแล้ว ✓');renderIC()};
 $('icTabs').addEventListener('click',e=>{const b=e.target.closest('[data-ict]');if(b){setIcTab(b.dataset.ict);window.scrollTo({top:0})}});
 function renderIC(){
   if(!onDutyNow()){$('icMain').hidden=true;$('icGate').hidden=false;$('icGate').innerHTML=REST_HTML+'<div id="mrMine"></div>';return renderMRMine()}
