@@ -771,6 +771,32 @@ table.nbt2{width:100%;border-collapse:collapse;font-size:13px;table-layout:auto}
 select.pdd[data-dd1="breath"]{border-style:solid;border-color:#80cbc4;color:#00695c;font-weight:600}
 .rmx{margin-left:4px;cursor:pointer;font-weight:700;opacity:.85}
 .prk .rkc.on,.pdx .rkc.on{display:inline-flex;align-items:center}
+/* เวชระเบียน: จัดแถวใหม่ ไม่ให้ตัวหนังสือทับกัน */
+.mrl li{display:grid!important;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:6px 10px;padding:10px 12px}
+.mrl li .mrt{grid-row:1;grid-column:1}.mrl li .nmx{grid-column:2;min-width:0;word-break:normal;overflow-wrap:anywhere;line-height:1.45}
+.mrl li .nmx small{display:block;white-space:normal}
+.mrl li .acts{grid-column:1/-1;justify-content:space-between!important;flex-wrap:nowrap}
+.mrl li .acts .mrd{flex:1;min-width:0;white-space:normal;line-height:1.35}
+.mrl li .acts .btn{flex:none}
+.nl li.mrlate{background:#fff5f5}.nl li.mrlate .nmx{color:#b71c1c}
+/* หน้าผู้ป่วย: โทรศัพท์ก็เป็นตาราง เลื่อนซ้าย-ขวาได้ */
+@media(max-width:600px){
+ .pt thead{display:table-header-group!important}.pt tr{display:table-row!important}
+ .pt td,.pt td[data-l]{display:table-cell!important;padding:6px 6px!important;font-size:12.5px;vertical-align:top}
+ .pt td[data-l]::before{content:none!important}
+ [data-icp="pt"] .pt{min-width:880px}
+ .pt td.bedno{position:sticky;left:0;background:#fff;z-index:1;font-weight:800}
+ .pt th:first-child{position:sticky;left:0;z-index:2}
+ .pt td.pn{min-width:150px}
+}
+[data-icp="pt"]{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.pt th{background:#eef4fb!important;color:#37474f!important;font-size:12px!important}
+.pt tbody tr td{border-bottom:1px solid #e3eaf2}
+@media(max-width:600px){
+ .ptscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+ .ptscroll #ptTable{min-width:900px;width:900px;table-layout:auto}
+}
+.ptsum span{white-space:nowrap;font-size:12px}@media(max-width:600px){.ptscroll::before{content:"← เลื่อนซ้าย-ขวาเพื่อดูทุกคอลัมน์ →";display:block;text-align:center;font-size:11.5px;color:#90a4ae;padding:2px 0 4px}}
 </style>
 </head>
 <body>
@@ -984,7 +1010,7 @@ select.pdd[data-dd1="breath"]{border-style:solid;border-color:#80cbc4;color:#006
         <div class="th"><div class="tt">ผู้ป่วย</div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn btn-o btn-sm" id="ptLoad">↻ โหลดผู้ป่วยจาก Registry</button><button class="btn btn-p btn-sm" id="ptEdBtn">✏️ แก้ไขตาราง</button><button class="btn btn-p btn-sm" id="ptAuto" hidden>⚡ แบ่งอัตโนมัติ</button></div></div>
         <div id="ptInfo"></div>
         <div class="load" id="ptLoadBar"></div>
-        <table class="s pt" id="ptTable"></table>
+        <div class="ptscroll"><table class="s pt" id="ptTable"></table></div>
       </div>
       <div class="tw" data-icp="mr">
         <div class="th"><div class="tt">เวชระเบียนที่ต้องส่ง <small style="font-weight:500;color:var(--gray500)">D/C · Dead · Refer · ไม่สมัครอยู่ — ส่งภายใน 2 วัน</small></div><button class="btn btn-o btn-sm" id="mrLoad">↻ โหลดจาก Registry</button></div>
@@ -1131,7 +1157,7 @@ select.pdd[data-dd1="breath"]{border-style:solid;border-color:#80cbc4;color:#006
 </div>
 <div class="toast" id="toast"></div>
 <script>
-const BUILD='2026-12-17 11:40';
+const BUILD='2026-12-17 12:04';
 /* ===== ลิงก์ Apps Script ของแอปตารางเวร (ลงท้าย /exec) ===== */
 const API_URL = 'https://script.google.com/macros/s/AKfycbyuwzWGHAN6vsESulQ6ki8QEtxE4OfxdwKrKcC_X4QFBidPDSZawtjIJ4KrA3NB7Ekc/exec';
 /* ========================================================== */
@@ -2834,7 +2860,7 @@ function mrDue(r,left){if(r.sent)return `<span class="cfok">✓ ส่งแล�
 async function renderMRMine(){const me=meStaff(),el=$('mrMine');if(!me||!el)return;
   if(!MR){try{MR=await api('records',{})}catch(e){return}}
   const t=today(),L=(MR.list||[]).filter(r=>!r.sent&&r.due<=t&&mrIC(r)===me.id);if(!$('mrMine'))return;if(!L.length){$('mrMine').innerHTML='';return}
-  $('mrMine').innerHTML=`<div class="card" style="margin:12px;border-color:#ef9a9a"><div class="ct">📁 เวชระเบียนที่คุณต้องยืนยันการส่ง (${L.length})</div><ul class="nl mrl">${L.map(r=>`<li class="cfabs"><span class="mrt">${esc(r.type)}</span><span class="nmx">${esc(r.name)}<small>HN ${esc(r.hn)} · ครบกำหนด ${ths(r.due)}</small></span><span class="acts">${mrDue(r,dDiff(r.due,t))}<button class="btn btn-p btn-sm" data-mrx="${esc(r.id)}" data-due="${esc(r.due)}">✓ ยืนยันส่งแล้ว</button></span></li>`).join('')}</ul><div class="note">ยืนยันย้อนหลังได้เฉพาะการส่งเวชระเบียน</div></div>`;
+  $('mrMine').innerHTML=`<div class="card" style="margin:12px;border-color:#ef9a9a"><div class="ct">📁 เวชระเบียนที่คุณต้องยืนยันการส่ง (${L.length})</div><ul class="nl mrl">${L.map(r=>`<li class="mrlate"><span class="mrt">${esc(r.type)}</span><span class="nmx">${esc(r.name)}<small>HN ${esc(r.hn)} · ครบกำหนด ${ths(r.due)}</small></span><span class="acts">${mrDue(r,dDiff(r.due,t))}<button class="btn btn-p btn-sm" data-mrx="${esc(r.id)}" data-due="${esc(r.due)}">✓ ยืนยันส่งแล้ว</button></span></li>`).join('')}</ul><div class="note">ยืนยันย้อนหลังได้เฉพาะการส่งเวชระเบียน</div></div>`;
   $('mrMine').querySelectorAll('[data-mrx]').forEach(b=>b.onclick=async()=>{b.disabled=true;try{const r=await api('mrSend',{id:b.dataset.mrx,due:b.dataset.due});const it=(MR.list||[]).find(x=>x.id===b.dataset.mrx);if(it)it.sent=r.sent;toast('ยืนยันการส่งเวชระเบียนแล้ว ✓')}catch(err){toast(errMsg(err),1)}renderMRMine()})}
 function renderMR(){
   if(!MR){if(!mrBusy)loadMR(false);return}
@@ -2842,7 +2868,7 @@ function renderMR(){
   const t=today(),L=(MR.list||[]).filter(r=>!r.sent);
   $('mr').innerHTML=(L.length?`<ul class="nl mrl">${L.map(r=>{const left=dDiff(r.due,t);
     const due=mrDue(r,left);
-    return `<li class="${r.sent?'cfdone':left<0?'cfabs':''}"><span class="mrt t-${r.type==='D/C'?'dc':r.type==='Dead'?'dead':r.type==='Refer'?'rf':'ama'}">${esc(r.type)}</span><span class="nmx">${esc(r.name)}<small>HN ${esc(r.hn)}${r.bed?' · เตียง '+esc(r.bed):''} · ${esc(r.type)} ${ths(r.dc)}${r.guess?' (วันที่พบในระบบ)':''} · ครบกำหนด ${ths(r.due)}</small></span>
+    return `<li class="${r.sent?'cfdone':left<0?'mrlate':''}"><span class="mrt t-${r.type==='D/C'?'dc':r.type==='Dead'?'dead':r.type==='Refer'?'rf':'ama'}">${esc(r.type)}</span><span class="nmx">${esc(r.name)}<small>HN ${esc(r.hn)}${r.bed?' · เตียง '+esc(r.bed):''} · ${esc(r.type)} ${ths(r.dc)}${r.guess?' (วันที่พบในระบบ)':''} · ครบกำหนด ${ths(r.due)}</small></span>
       <span class="acts">${due}${r.sent?`<button class="btn btn-o btn-sm" data-mru="${esc(r.id)}">ยกเลิก</button>`:`<button class="btn btn-p btn-sm" data-mrs="${esc(r.id)}" data-due="${esc(r.due)}">✓ ส่งแล้ว</button>`}</span></li>`}).join('')}</ul>`:'<div class="note" style="padding:10px 12px">ไม่มีเวชระเบียนค้างส่ง ✓</div>')+
     `<div class="note" style="padding:4px 12px 10px">อัปเดต ${esc(MR.at||'')} น. จาก ICU Registry</div>`}
 $('mr').addEventListener('click',async e=>{const b=e.target.closest('[data-mrs],[data-mru]');if(!b)return;b.disabled=true;const id=b.dataset.mrs||b.dataset.mru;
