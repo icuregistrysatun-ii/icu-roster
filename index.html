@@ -797,10 +797,10 @@ table.nbt2{width:100%;border-collapse:collapse;font-size:13px;table-layout:auto}
     <button class="nav-item" data-s="dash"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>Dashboard</button>
     <button class="nav-item" data-s="today"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm.5 5v5.25l4.5 2.67-.75 1.23L11 13V7h1.5z"/></svg>เวรวันนี้</button>
     <button class="nav-item" data-s="asg"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1s-2.4.84-2.82 2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm-2 14-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>Assign วันนี้</button>
+    <button class="nav-item ic-only" data-s="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>อินชาร์จ</button>
     <button class="nav-item" data-s="work"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/></svg>งานของฉัน</button>
     <button class="nav-item" data-s="roster"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V9h14v11zM7 11h5v5H7z"/></svg>ตารางเวรทั้งหมด</button>
     <button class="nav-item" data-s="doc"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 8h-2V6a5 5 0 0 0-10 0v2H5v2h2v1a5 5 0 0 0 4 4.9V19H8v2h8v-2h-3v-3.1A5 5 0 0 0 17 11v-1h2V8zM9 6a3 3 0 0 1 6 0v2H9V6z"/></svg>ตารางเวรแพทย์ ICU</button>
-    <button class="nav-item ic-only" data-s="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>อินชาร์จ</button>
     <button class="nav-item" data-s="req"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>คำขอหยุด / ขอเวร<span class="cnt" id="reqCnt" hidden></span></button>
     <button class="nav-item" data-s="summary"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 9.2h3V19H5zM10.6 5h2.8v14h-2.8zm5.6 8H19v6h-2.8z"/></svg>สรุปเวร / ค่าเวร</button>
     <div class="nav-sec sc-only">ผู้ดูแล</div>
@@ -1079,7 +1079,7 @@ table.nbt2{width:100%;border-collapse:collapse;font-size:13px;table-layout:auto}
 </div>
 <div class="toast" id="toast"></div>
 <script>
-const BUILD='2026-12-16 23:12';
+const BUILD='2026-12-17 08:12';
 /* ===== ลิงก์ Apps Script ของแอปตารางเวร (ลงท้าย /exec) ===== */
 const API_URL = 'https://script.google.com/macros/s/AKfycbyuwzWGHAN6vsESulQ6ki8QEtxE4OfxdwKrKcC_X4QFBidPDSZawtjIJ4KrA3NB7Ekc/exec';
 /* ========================================================== */
@@ -1852,15 +1852,18 @@ const short=p=>{const n=String(p.name||'').replace(/^(นางสาว|น\.�
 const dash=n=>n?n:'-';
 const BIGR=['MDR','Fall สูง','แผลกดทับ','NEWS2 ≥7','CPR'];
 function autoRisk(c){const L=(c.list||[]).map(p=>({p,r:(p.risks||[]).filter(x=>BIGR.includes(x))})).filter(x=>x.r.length);return L.length?'Risk: '+L.map(({p,r})=>`${p.bed?'เตียง '+p.bed:'HN '+p.hn} ${r.join(', ')}`).join(' ; '):'No risk'}
-function sumText(d,s){const SM=shOf(d,s).sum;if(!SM)return cenText(CEN[d+s]||{},d,s);let L=String(SM.t).split('\n').filter(x=>!/^(off |    )OT\d* (พว|ผช|แม่บ้าน)\./.test(x)&&!/^(Off )?OT \d/.test(x));L.splice(1,0,...otLines(d,s));const E=evLines(d,s);if(E)L=L.map(x=>/^รับใหม่\/รับย้าย/.test(x)?E[0]:/^จำหน่าย\/ย้าย/.test(x)?E[1]:x);const rn=shOf(d,s).rnote;if(rn)L[L.length-1]=rn;return L.join('\n')}
+function sumText(d,s){const SM=shOf(d,s).sum;if(!SM)return cenText(CEN[d+s]||{},d,s);let L=String(SM.t).split('\n').filter(x=>!/^(off |    )OT\d* (พว|ผช|แม่บ้าน)\./.test(x)&&!/^(Off )?OT \d/.test(x));L=L.filter(x=>!/^ไม่ขึ้นเวร:/.test(x));L.splice(1,0,...otLines(d,s),...absLines(d,s));const E=evLines(d,s);if(E)L=L.map(x=>/^รับใหม่\/รับย้าย/.test(x)?E[0]:/^จำหน่าย\/ย้าย/.test(x)?E[1]:x);const rn=shOf(d,s).rnote;if(rn)L[L.length-1]=rn;return L.join('\n')}
 function icSumText(d,s){const nx=nextOf(d,s);if(shOf(nx.d,nx.s).sum)return sumText(nx.d,nx.s);const c=CEN[d+s];return c&&!c.err&&c.admit!=null?cenText(c,nx.d,nx.s):sumText(nx.d,nx.s)}
-function snapSum(d,s){const pv=prevOf(d,s),c=CEN[pv.d+pv.s]||CEN[d+s];return c&&!c.err&&c.admit!=null?cenText(c,d,s):''}
+function snapSum(d,s){const pv=prevOf(d,s),c=CEN[pv.d+pv.s]||CEN[d+s];return c&&!c.err&&c.admit!=null?cenText(c,d,s,true):''}
 function otLines(d,s){const L=[],nm=p=>String(p.name||'').replace(/^(นางสาว|น\.ส\.|นาง|นาย)\s*/,''),O=C().staff.filter(p=>p.cat!=='CL'&&toks(val(p.id,d)).some(t=>info(t).b===s&&info(t).k==='ot'));
   const R=O.filter(p=>p.cat==='RN'),A=O.filter(p=>p.cat!=='RN'),off=p=>cfDate(d,p.id)[s]==='cut'||(shOf(d,s).otPlan||[]).includes(p.id);
   R.forEach((p,j)=>{if(off(p))L.push(`off OT${j+1} พว. ${nm(p)}`)});A.forEach((p,j)=>{if(off(p))L.push(`off OT${A.length>1?j+1:''} ${TTL[p.cat]||'ผช'}. ${nm(p)}`)});return L}
 // รับ/จำหน่าย ของเวรที่ส่งมา — ใช้ตัวเลขสดเสมอ ให้ตรงกับการ์ด "ในเวร…" ด้านล่าง
 function evLines(d,s){const pv=prevOf(d,s),pc=CEN[pv.d+pv.s];if(!pc||pc.err||!pc.ev)return null;const ev=pc.ev,n=k=>(ev[k]||{s:[]}).s.length;
   return [`รับใหม่/รับย้าย  ${dash(n('new'))} / ${dash(n('tin'))} ราย`,`จำหน่าย/ย้าย  ${dash(n('dead')+n('refer')+n('ama')+n('pall'))} / ${dash(n('well')+n('bed'))} ราย`]}
+function absLines(d,s){const nm=p=>String(p.name||'').replace(/^(นางสาว|น\.ส\.|นาง|นาย)\s*/,'');
+  const ab=C().staff.filter(p=>has(val(p.id,d),s)).map(p=>[p,cfDate(d,p.id)[s]]).filter(([p,x])=>x&&x!=='ok'&&!(x==='cut'&&toks(val(p.id,d)).some(t=>info(t).b===s&&info(t).k==='ot')));
+  return ab.map(([p,x])=>`${rsnLbl(x)} ${p.cat==='RN'?'พว.':(TTL[p.cat]||'ผช')+'.'} ${nm(p)}`.replace(/\s+/g,' '))}
 function cenText(c,d,s,noOT){
   const pv=prevOf(d,s),pc=CEN[pv.d+pv.s];if(!pc&&!cenBusy[pv.d+pv.s])setTimeout(()=>loadCen(pv.d,pv.s),0);
   const L=[],bw=(c.book||[]).filter(x=>x.status==='wait'),ev=(pc&&!pc.err&&pc.ev)||{},n=k=>(ev[k]||{s:[]}).s.length,br=c.breath||{},pt=c.ptype||{};
@@ -1869,8 +1872,7 @@ function cenText(c,d,s,noOT){
   if(0){const nm=p=>String(p.name||'').replace(/^(นางสาว|น\.ส\.|นาง|นาย)\s*/,''),O=C().staff.filter(p=>p.cat!=='CL'&&toks(val(p.id,d)).some(t=>info(t).b===s&&info(t).k==='ot'));
     const R=O.filter(p=>p.cat==='RN'),A=O.filter(p=>p.cat!=='RN'),off=p=>cfDate(d,p.id)[s]==='cut'||(shOf(d,s).otPlan||[]).includes(p.id);
     R.forEach((p,j)=>L.push(`${off(p)?'off ':'    '}OT${j+1} พว. ${nm(p)}`));A.forEach((p,j)=>L.push(`${off(p)?'off ':'    '}OT${A.length>1?j+1:''} ${TTL[p.cat]||'ผช'}. ${nm(p)}`))}
-  {const ab=C().staff.filter(p=>has(val(p.id,d),s)).map(p=>[p,cfDate(d,p.id)[s]]).filter(([p,x])=>x&&x!=='ok'&&!(x==='cut'&&toks(val(p.id,d)).some(t=>info(t).b===s&&info(t).k==='ot')));
-   if(ab.length)L.push('ไม่ขึ้นเวร: '+ab.map(([p,x])=>`${rsnLbl(x)} ${TTL[p.cat]||''} ${short(p)}`.replace(/\s+/g,' ')).join(', '))}
+  if(!noOT)L.push(...absLines(d,s));
   const P=Object.keys(pt).sort((a,b)=>pt[b]-pt[a]);if(P.length)L.push(P.map(k=>`${k} ${pt[k]}`).join(' , '));
   L.push(`รับใหม่/รับย้าย  ${dash(n('new'))} / ${dash(n('tin'))} ราย`);
   L.push(`จำหน่าย/ย้าย  ${dash(n('dead')+n('refer')+n('ama')+n('pall'))} / ${dash(n('well')+n('bed'))} ราย`);
@@ -1885,6 +1887,11 @@ const otRule=()=>C().otRule||OT_DEF;
 function otNeed(cen){const R=otRule(),r=(R.rn||[]).slice().sort((a,b)=>b[0]-a[0]).find(x=>cen>=x[0]);return {rn:r?r[1]:0,ast:cen<=R.ast}}
 const OTC={};
 function otWant(nd,nr,na){const r=Math.min(nd.rn,nr),L=[];if(r>0)L.push(`RN OT ออฟ <b>${r}</b> คน`);if(na&&nd.ast)L.push(`ผู้ช่วย OT <b>ออฟ</b> <small>(ยอด ≤ ${otRule().ast})</small>`);return L.length?'แนะนำ: '+L.join(' · '):'OT ขึ้นครบ'}
+function absCard(d,s){const ed=isShiftICp(d,s)&&(isAdmin()||isNear(d))&&canConfirm(d),on=C().staff.filter(p=>has(val(p.id,d),s));if(!on.length)return '';
+  return `<div class="otcard"><div class="ml">🤒 กรณีพิเศษ เวร${SN[s]} ${ths(d)} <small style="font-weight:400;color:var(--gray500)">ป่วย / ประชุม / ลา — ขึ้นในประกาศยอดด้านบน</small></div>
+    <div class="atl">${on.map(p=>{const x=cfDate(d,p.id)[s],a=x&&x!=='ok';return `<button class="atc${a?' ab':''}" ${ed?`data-absx="${p.id}" data-d="${d}" data-s="${s}"`:'disabled'}>${esc(fullN?fullN(p):p.name)}${a?`<small>${esc(rsnLbl(x))}</small>`:''}</button>`}).join('')}</div>
+    ${ed?'<div class="note" style="padding:0">กดชื่อเพื่อเลือก ลาป่วย / ประชุม / ตัดออฟ … · กดอีกครั้งเพื่อยกเลิก · ใช้ข้อมูลเดียวกับแท็บ "เวรถัดไป"</div>':''}</div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-absx]');if(!b)return;reasonModal(b.dataset.d,b.dataset.absx,b.dataset.s,()=>renderIC())});
 function otCard(c,d,s,nxt){
   const ots=C().staff.filter(p=>p.cat!=='CL'&&toks(val(p.id,d)).some(t=>info(t).b===s&&info(t).k==='ot'));if(!ots.length)return '';
   const k=d+s,plan=shOf(d,s).otPlan||[],cen=OTC[k]!=null&&OTC[k]!==''?OTC[k]:(c.admit!=null&&!c.err?c.admit:(shOf(d,s).otCen||null)),rn=ots.filter(p=>p.cat==='RN'),as=ots.filter(p=>p.cat!=='RN'),st=p=>cfDate(d,p.id)[s]==='cut'||plan.includes(p.id)?'cut':'',ed=(nxt?isShiftICp(d,s):isShiftIC(d,s))&&(isAdmin()||isNear(d)&&!shOf(d,s).lock);
@@ -1916,7 +1923,7 @@ function renderCen(el,d,s){
     if(nm.length)h+=`<div class="note" style="padding:6px 0 0">${nm.join('<br>')}</div>`;
     {const rx=RO?{d,s}:nextOf(d,s),rn=shOf(rx.d,rx.s).rnote;if(rn)h+=`<div class="ml" style="margin-top:10px">⚠️ Risk</div><div class="note" style="padding:2px 0 0;font-size:14px;white-space:pre-wrap;color:#b71c1c">${esc(rn)}</div>`}
     }
-    h+='</div>'+(el==='icCen'?(()=>{const n=nextOf(d,s);return otCard(c,n.d,n.s,1)})():'');
+    h+='</div>'+(el==='icCen'?(()=>{const n=nextOf(d,s);return otCard(c,n.d,n.s,1)+absCard(n.d,n.s)})():'');
   }
   h+=`<div class="ml" style="margin-top:10px;display:flex;align-items:center;gap:8px">📋 เคสจอง (${bw.length})${ed?'<button class="btn btn-o btn-sm" data-bk="new" style="margin-left:auto">＋ เพิ่มเคสจอง</button>':''}</div>`;
   h+=B.length?`<ul class="bklist">${B.map(x=>`<li class="${x.status}"><div><b>${esc(x.dx||x.name||'-')}</b>${x.name&&x.dx?' · '+esc(x.name):''}${x.hn?' · HN '+esc(x.hn):''}<small>${[x.from&&'จาก '+x.from,x.doc&&x.doc,x.when&&'คาดว่า '+x.when,x.note].filter(Boolean).map(esc).join(' · ')}${x.status!=='wait'?` · <b>${x.status==='admit'?'✓ รับแล้ว':'✕ ยกเลิก'}</b>`:''}</small></div>${ed&&x.status==='wait'?`<span class="ubtns"><button class="btn btn-p btn-sm" data-bk="${x.id}" data-st="admit">รับแล้ว</button><button class="btn btn-o btn-sm" data-bk="${x.id}" data-st="cancel">ยกเลิก</button></span>`:''}</li>`).join('')}</ul>`:'<div class="note">ไม่มีเคสจอง</div>';
