@@ -1282,7 +1282,7 @@ select.pdd.w{border-style:solid;border-color:#cfd8dc;color:#263238;max-width:170
 </div>
 <div class="toast" id="toast"></div>
 <script>
-const BUILD='2026-12-18 09:23';
+const BUILD='2026-12-18 09:46';
 /* ===== ลิงก์ Apps Script ของแอปตารางเวร (ลงท้าย /exec) ===== */
 const API_URL = 'https://script.google.com/macros/s/AKfycbyuwzWGHAN6vsESulQ6ki8QEtxE4OfxdwKrKcC_X4QFBidPDSZawtjIJ4KrA3NB7Ekc/exec';
 /* ========================================================== */
@@ -2115,13 +2115,15 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-bra]
     const k=icDate+icShift;if(CEN[k])CEN[k].book=r.books;if(r.all)BKALL=r.all;toast(act==='accept'?'รับจองแล้ว — เพิ่มในเคสจอง ✓':act==='reject'?'แจ้งวอร์ดว่ารับไม่ได้แล้ว':'ย้อนเป็นรอพิจารณา');curSec==='book'?renderBookMenu(1):renderIC()}catch(err){toast(errMsg(err),1);b.disabled=false}});
 /* ===== เมนูจองเตียง ICU ===== */
 let BKALL=null;
+// แยก "ติดต่อ ชื่อ เบอร์" ที่เคยต่อท้ายเหตุผล ออกมาไว้คอลัมน์ญาติ/เบอร์
+const bkNote=x=>{let note=String(x.note||''),ct=x.contact||'',ph=x.phone||'';const mm=note.match(/\s*·?\s*ติดต่อ\s+(.+?)\s+([0-9][0-9\- ]{5,})\s*$/);if(mm){note=note.slice(0,mm.index).replace(/\s*·\s*$/,'');if(!ct)ct=mm[1];if(!ph)ph=mm[2].trim()}return{note,ct,ph,rel:x.rel||'',relPhone:x.relPhone||''}};
 const bkDur=x=>{const a=x.ts||Date.parse(String(x.at||'').replace(' ','T')),b=x.status==='wait'?Date.now():(x.done||Date.now());if(!a||isNaN(a))return '–';const mn=Math.max(0,Math.round((b-a)/60000)),d=Math.floor(mn/1440),h=Math.floor(mn%1440/60),mi=mn%60;return (d?d+' วัน ':'')+(d||h?h+' ชม. ':'')+(d?'':mi+' นาที')};
 async function renderBookMenu(noFetch){if(!noFetch||!BKALL){try{const r=await api('bookList');BKALL=r.books;BREQ=r.reqs;BREQ_AT=Date.now();D.breqN=BREQ.filter(x=>x.status==='new').length;$('brCnt').hidden=!D.breqN;$('brCnt').textContent=D.breqN}catch(e){$('bmTable').innerHTML=`<tr><td class="empty">${esc(errMsg(e))}</td></tr>`;return}}
   $('bmReq').innerHTML=brCard();const f=$('bmFil').value,ed=icOk()||isAdmin();
   const L=[...BKALL].filter(x=>!f||x.status===f).sort((a,b)=>(a.status==='wait'?0:1)-(b.status==='wait'?0:1)||(b.ts||0)-(a.ts||0));
   const st=x=>x.status==='wait'?`<span class="bst w">⏳ รอเข้า</span>${ed?`<div class="bsa"><button class="btn btn-p btn-sm" data-bks="admit" data-id="${x.id}">✓ เข้า ICU แล้ว</button><button class="btn btn-o btn-sm" data-bks="cancel" data-id="${x.id}">✕ ยกเลิก</button></div>`:''}`:x.status==='admit'?`<span class="bst a">✅ เข้าจริง</span><small>${esc(x.doneAt||'')}</small>`:`<span class="bst c">❌ ยกเลิก</span>${x.why?`<small>${esc(x.why)}</small>`:''}<small>${esc(x.doneAt||'')}</small>`;
   $('bmTable').innerHTML=`<thead><tr><th>วอร์ดที่จอง</th><th>เวลาจอง</th><th>ชื่อ</th><th>Dx</th><th>แพทย์</th><th>ญาติ / เบอร์</th><th>เหตุผลที่จอง</th><th>ระยะเวลาจอง</th><th>เข้าจริง / ยกเลิก</th></tr></thead><tbody>${L.map(x=>`<tr class="bk-${x.status}">
-    <td><b>${esc(x.from||'-')}</b></td><td class="nw">${esc(x.at||'')}</td><td>${esc(x.name||'-')}${x.hn?`<small>HN ${esc(x.hn)}</small>`:''}</td><td>${esc(x.dx||'-')}</td><td>${esc(x.doc||'-')}</td><td>${x.rel||x.relPhone?`${esc(x.rel||'')}${x.relPhone?`<small><a href="tel:${esc(x.relPhone)}">📞 ${esc(x.relPhone)}</a></small>`:''}`:'-'}</td><td class="rs">${esc(x.note||'-')}</td>
+    <td><b>${esc(x.from||'-')}</b></td><td class="nw">${esc(x.at||'')}</td><td>${esc(x.name||'-')}${x.hn?`<small>HN ${esc(x.hn)}</small>`:''}</td><td>${esc(x.dx||'-')}</td><td>${esc(x.doc||'-')}</td>${(()=>{const N=bkNote(x);return `<td>${N.rel||N.relPhone?`<div>👪 ${esc(N.rel||'ญาติ')}${N.relPhone?` <a href="tel:${esc(N.relPhone)}">${esc(N.relPhone)}</a>`:''}</div>`:''}${N.ct||N.ph?`<small>ติดต่อ ${esc(N.ct)}${N.ph?` <a href="tel:${esc(N.ph)}">${esc(N.ph)}</a>`:''}</small>`:''}${!N.rel&&!N.relPhone&&!N.ct&&!N.ph?'-':''}</td><td class="rs">${esc(N.note||'-')}</td>`})()}
     <td class="nw"><b>${bkDur(x)}</b>${x.status==='wait'?'<small>ยังรออยู่</small>':''}</td><td>${st(x)}</td></tr>`).join('')||'<tr><td colspan="9" class="empty">ยังไม่มีเคสจอง</td></tr>'}</tbody>`}
 $('bmFil').onchange=()=>renderBookMenu(1);$('bmRe').onclick=()=>renderBookMenu();
 document.getElementById('sec-book').addEventListener('click',async e=>{const b=e.target.closest('[data-bks],[data-bkm]');if(!b)return;
