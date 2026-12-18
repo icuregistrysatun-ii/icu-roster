@@ -970,7 +970,7 @@ select.pdd.w{border-style:solid;border-color:#cfd8dc;color:#263238;max-width:170
     <button class="nav-item" data-s="today"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm.5 5v5.25l4.5 2.67-.75 1.23L11 13V7h1.5z"/></svg>เวรวันนี้</button>
     <button class="nav-item" data-s="asg"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1s-2.4.84-2.82 2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm-2 14-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>Assign วันนี้</button>
     <button class="nav-item ic-only" data-s="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>อินชาร์จ</button>
-    <button class="nav-item ic-only" data-s="book"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 13c1.66 0 3-1.34 3-3S8.66 7 7 7s-3 1.34-3 3 1.34 3 3 3zm12-6h-8v7H3V5H1v15h2v-3h18v3h2v-9c0-2.21-1.79-4-4-4z"/></svg>จองเตียง ICU<span class="cnt" id="brCnt" hidden></span></button>
+    <button class="nav-item" data-s="book"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 13c1.66 0 3-1.34 3-3S8.66 7 7 7s-3 1.34-3 3 1.34 3 3 3zm12-6h-8v7H3V5H1v15h2v-3h18v3h2v-9c0-2.21-1.79-4-4-4z"/></svg>จองเตียง ICU<span class="cnt" id="brCnt" hidden></span></button>
     <button class="nav-item" data-s="work"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/></svg>งานของฉัน</button>
     <button class="nav-item" data-s="roster"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V9h14v11zM7 11h5v5H7z"/></svg>ตารางเวรทั้งหมด</button>
     <button class="nav-item" data-s="doc"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 8h-2V6a5 5 0 0 0-10 0v2H5v2h2v1a5 5 0 0 0 4 4.9V19H8v2h8v-2h-3v-3.1A5 5 0 0 0 17 11v-1h2V8zM9 6a3 3 0 0 1 6 0v2H9V6z"/></svg>ตารางเวรแพทย์ ICU</button>
@@ -1070,8 +1070,10 @@ select.pdd.w{border-style:solid;border-color:#cfd8dc;color:#263238;max-width:170
     <section class="sec" id="sec-book">
       <div class="th" style="margin-bottom:10px"><div class="tt">🛏️ จองเตียง ICU</div><div style="display:flex;gap:6px"><button class="btn btn-o btn-sm" id="bmRe">↻</button><button class="btn btn-p btn-sm" data-bkm="new">＋ เพิ่มเคสจอง</button></div></div>
       <div id="bmReq"></div>
-      <div class="tw"><div class="th"><div class="tt">รายการจอง <small style="font-weight:500;color:var(--gray500)">30 วันล่าสุด</small></div><select id="bmFil" class="btn btn-o btn-sm"><option value="">ทั้งหมด</option><option value="wait">รอเข้า</option><option value="admit">เข้าจริง</option><option value="cancel">ยกเลิก</option></select></div>
+      <div class="tw" style="margin-bottom:14px"><div class="th"><div class="tt">⏳ รอเข้า ICU</div></div>
         <div class="ptscroll2"><table class="s bmt" id="bmTable"></table></div></div>
+      <div class="tw"><div class="th"><div class="tt">🗂️ ประวัติ <small style="font-weight:500;color:var(--gray500)">เข้าจริง / ยกเลิก · ดูย้อนหลังได้ 1 เดือน</small></div><div style="display:flex;gap:6px"><select id="bmMon" class="btn btn-o btn-sm"></select><select id="bmFil" class="btn btn-o btn-sm"><option value="">ทั้งหมด</option><option value="admit">เข้าจริง</option><option value="cancel">ยกเลิก</option></select></div></div>
+        <div class="ptscroll2"><table class="s bmt" id="bmHist"></table></div></div>
     </section>
     <section class="sec" id="sec-ic">
       <div id="icGate" hidden></div>
@@ -1284,7 +1286,7 @@ select.pdd.w{border-style:solid;border-color:#cfd8dc;color:#263238;max-width:170
 </div>
 <div class="toast" id="toast"></div>
 <script>
-const BUILD='2026-12-18 10:51';
+const BUILD='2026-12-18 11:04';
 /* ===== ลิงก์ Apps Script ของแอปตารางเวร (ลงท้าย /exec) ===== */
 const API_URL = 'https://script.google.com/macros/s/AKfycbyuwzWGHAN6vsESulQ6ki8QEtxE4OfxdwKrKcC_X4QFBidPDSZawtjIJ4KrA3NB7Ekc/exec';
 /* ========================================================== */
@@ -1538,7 +1540,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&U)reload(
 setInterval(()=>{if(U&&!document.hidden&&['today','ic','req'].includes(curSec)&&!Object.values(drafts).some(x=>x.dirty))reload(true)},120000);
 
 /* ---------- role / nav ---------- */
-function allowed(s){if(isDoc()&&!isSched())return ['my','dash','doc','more'].includes(s);if(s==='ic'||s==='book')return canIC()||isAdmin();if(s==='staff'||s==='settings')return isSched();if(s==='users'||s==='log')return isAdmin();return true}
+function allowed(s){if(isDoc()&&!isSched())return ['my','dash','doc','more','book'].includes(s);if(s==='ic')return canIC()||isAdmin();if(s==='book')return canIC()||isAdmin()||isDoc();if(s==='staff'||s==='settings')return isSched();if(s==='users'||s==='log')return isAdmin();return true}
 function applyRole(){
   document.querySelectorAll('.ad-only').forEach(e=>e.style.display=isAdmin()?'':'none');document.querySelectorAll('.sidebar [data-s],#bnav [data-s]').forEach(e=>{e.style.display=allowed(e.dataset.s)?'':'none'});document.querySelectorAll('.sidebar .nav-sec').forEach(e=>{if(isDoc()&&!isSched())e.style.display='none'});document.querySelectorAll('.sc-only').forEach(e=>e.style.display=isSched()?'':'none');document.querySelectorAll('.adm-card').forEach(e=>e.hidden=!isAdmin());document.querySelectorAll('.adm-blk').forEach(e=>e.style.display=isAdmin()?'':'none');document.querySelectorAll('.sch-only').forEach(e=>e.style.display=isSched()&&!isAdmin()?'':'none');
   document.querySelectorAll('.ic-only').forEach(e=>e.style.display=canIC()?'':'none');
@@ -2116,18 +2118,26 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-bra]
   b.disabled=true;try{const r=await api('bookReqAct',{id:b.dataset.id,act,reply});BREQ=r.reqs;BREQ_AT=Date.now();D.breqN=BREQ.filter(x=>x.status==='new').length;$('brCnt').hidden=!D.breqN;$('brCnt').textContent=D.breqN;
     const k=icDate+icShift;if(CEN[k])CEN[k].book=r.books;if(r.all)BKALL=r.all;toast(act==='accept'?'รับจองแล้ว — เพิ่มในเคสจอง ✓':act==='reject'?'แจ้งวอร์ดว่ารับไม่ได้แล้ว':'ย้อนเป็นรอพิจารณา');curSec==='book'?renderBookMenu(1):renderIC()}catch(err){toast(errMsg(err),1);b.disabled=false}});
 /* ===== เมนูจองเตียง ICU ===== */
-let BKALL=null;
+let BKALL=null,BKDOC=false;
 // แยก "ติดต่อ ชื่อ เบอร์" ที่เคยต่อท้ายเหตุผล ออกมาไว้คอลัมน์ญาติ/เบอร์
 const bkNote=x=>{let note=String(x.note||''),ct=x.contact||'',ph=x.phone||'';const mm=note.match(/\s*·?\s*ติดต่อ\s+(.+?)\s+([0-9][0-9\- ]{5,})\s*$/);if(mm){note=note.slice(0,mm.index).replace(/\s*·\s*$/,'');if(!ct)ct=mm[1];if(!ph)ph=mm[2].trim()}return{note,ct,ph,rel:x.rel||'',relPhone:x.relPhone||''}};
 const bkDur=x=>{const a=x.ts||Date.parse(String(x.at||'').replace(' ','T')),b=x.status==='wait'?Date.now():(x.done||Date.now());if(!a||isNaN(a))return '–';const mn=Math.max(0,Math.round((b-a)/60000)),d=Math.floor(mn/1440),h=Math.floor(mn%1440/60),mi=mn%60;return (d?d+' วัน ':'')+(d||h?h+' ชม. ':'')+(d?'':mi+' นาที')};
-async function renderBookMenu(noFetch){if(!noFetch||!BKALL){try{const r=await api('bookList');BKALL=r.books;BREQ=r.reqs;BREQ_AT=Date.now();D.breqN=BREQ.filter(x=>x.status==='new').length;$('brCnt').hidden=!D.breqN;$('brCnt').textContent=D.breqN}catch(e){$('bmTable').innerHTML=`<tr><td class="empty">${esc(errMsg(e))}</td></tr>`;return}}
-  $('bmReq').innerHTML=brCard();const f=$('bmFil').value,ed=icOk()||isAdmin();
-  const L=[...BKALL].filter(x=>!f||x.status===f).sort((a,b)=>(a.status==='wait'?0:1)-(b.status==='wait'?0:1)||(b.ts||0)-(a.ts||0));
+async function renderBookMenu(noFetch){if(!noFetch||!BKALL){try{const r=await api('bookList');BKALL=r.books;BKDOC=!!r.doc;BREQ=r.reqs;BREQ_AT=Date.now();D.breqN=BREQ.filter(x=>x.status==='new').length;$('brCnt').hidden=!D.breqN;$('brCnt').textContent=D.breqN}catch(e){$('bmTable').innerHTML=`<tr><td class="empty">${esc(errMsg(e))}</td></tr>`;return}}
+  const doc=!!BKDOC,ed=!doc&&(icOk()||isAdmin());$('bmReq').innerHTML=doc?'':brCard();document.querySelector('[data-bkm=new]').hidden=doc;
   const st=x=>x.status==='wait'?`<span class="bst w">⏳ รอเข้า</span>${ed?`<div class="bsa"><button class="btn btn-p btn-sm" data-bks="admit" data-id="${x.id}">✓ เข้า ICU แล้ว</button><button class="btn btn-o btn-sm" data-bks="cancel" data-id="${x.id}">✕ ยกเลิก</button></div>`:''}`:x.status==='admit'?`<span class="bst a">✅ เข้าจริง</span><small>${esc(x.doneAt||'')}</small>`:`<span class="bst c">❌ ยกเลิก</span>${x.why?`<small>${esc(x.why)}</small>`:''}<small>${esc(x.doneAt||'')}</small>`;
-  $('bmTable').innerHTML=`<thead><tr><th>วอร์ดที่จอง</th><th>เวลาจอง</th><th>ชื่อ</th><th>Dx</th><th>แพทย์</th><th>ผู้ติดต่อ / เบอร์</th><th>เหตุผลที่จอง</th><th>ระยะเวลาจอง</th><th>เข้าจริง / ยกเลิก</th></tr></thead><tbody>${L.map(x=>`<tr class="bk-${x.status}">
-    <td><b>${esc(x.from||'-')}</b></td><td class="nw">${esc(x.at||'')}</td><td>${esc(x.name||'-')}${x.hn?`<small>HN ${esc(x.hn)}</small>`:''}</td><td>${esc(x.dx||'-')}</td><td>${esc(x.doc||'-')}</td>${(()=>{const N=bkNote(x);return `<td>${N.rel||N.relPhone?`<div>👪 ${esc(N.rel||'ญาติ')}${N.relPhone?` <a href="tel:${esc(N.relPhone)}">${esc(N.relPhone)}</a>`:''}</div>`:''}${N.ct||N.ph?`<div>📞 ${esc(N.ct)}${N.ph?` <a href="tel:${esc(N.ph)}">${esc(N.ph)}</a>`:''}</div>`:''}${!N.rel&&!N.relPhone&&!N.ct&&!N.ph?'-':''}</td><td class="rs">${esc(N.note||'-')}</td>`})()}
-    <td class="nw"><b>${bkDur(x)}</b>${x.status==='wait'?'<small>ยังรออยู่</small>':''}</td><td>${st(x)}</td></tr>`).join('')||'<tr><td colspan="9" class="empty">ยังไม่มีเคสจอง</td></tr>'}</tbody>`}
-$('bmFil').onchange=()=>renderBookMenu(1);$('bmRe').onclick=()=>renderBookMenu();
+  const head=`<thead><tr><th>วอร์ดที่จอง</th><th>เวลาจอง</th>${doc?'':'<th>ชื่อ</th>'}<th>Dx</th><th>แพทย์</th>${doc?'':'<th>ผู้ติดต่อ / เบอร์</th>'}<th>เหตุผลที่จอง</th><th>ระยะเวลาจอง</th><th>เข้าจริง / ยกเลิก</th></tr></thead>`,nc=doc?7:9;
+  const row=x=>{const N=bkNote(x);return `<tr class="bk-${x.status}"><td><b>${esc(x.from||'-')}</b></td><td class="nw">${esc(x.at||'')}</td>${doc?'':`<td>${esc(x.name||'-')}${x.hn?`<small>HN ${esc(x.hn)}</small>`:''}</td>`}<td>${esc(x.dx||'-')}</td><td>${esc(x.doc||'-')}</td>
+    ${doc?'':`<td>${N.rel||N.relPhone?`<div>👪 ${esc(N.rel||'ญาติ')}${N.relPhone?` <a href="tel:${esc(N.relPhone)}">${esc(N.relPhone)}</a>`:''}</div>`:''}${N.ct||N.ph?`<div>📞 ${esc(N.ct)}${N.ph?` <a href="tel:${esc(N.ph)}">${esc(N.ph)}</a>`:''}</div>`:''}${!N.rel&&!N.relPhone&&!N.ct&&!N.ph?'-':''}</td>`}<td class="rs">${esc(N.note||'-')}</td>
+    <td class="nw"><b>${bkDur(x)}</b>${x.status==='wait'?'<small>ยังรออยู่</small>':''}</td><td>${st(x)}</td></tr>`};
+  const W=BKALL.filter(x=>x.status==='wait').sort((a,b)=>(a.ts||0)-(b.ts||0));
+  $('bmTable').innerHTML=head+`<tbody>${W.map(row).join('')||`<tr><td colspan="${nc}" class="empty">ไม่มีเคสรอเข้า</td></tr>`}</tbody>`;
+  // ประวัติ: เดือนนี้ / เดือนก่อน
+  const now=new Date(),mk=(y,mo)=>`${y}-${String(mo+1).padStart(2,'0')}`,ms=[mk(now.getFullYear(),now.getMonth()),mk(new Date(now.getFullYear(),now.getMonth()-1,1).getFullYear(),new Date(now.getFullYear(),now.getMonth()-1,1).getMonth())];
+  const sel=$('bmMon');if(!sel.options.length){sel.innerHTML=ms.map((k,i)=>`<option value="${k}">${MON[+k.slice(5)-1]} ${+k.slice(0,4)+543}${i?'':' (เดือนนี้)'}</option>`).join('')}
+  const f=$('bmFil').value,mon=sel.value,dm=x=>{const t=new Date(x.done||x.ts||0);return mk(t.getFullYear(),t.getMonth())};
+  const H=BKALL.filter(x=>x.status!=='wait'&&(!f||x.status===f)&&dm(x)===mon).sort((a,b)=>(b.done||0)-(a.done||0));
+  $('bmHist').innerHTML=head+`<tbody>${H.map(row).join('')||`<tr><td colspan="${nc}" class="empty">ไม่มีประวัติในเดือนนี้</td></tr>`}</tbody>`}
+$('bmFil').onchange=()=>renderBookMenu(1);$('bmMon').onchange=()=>renderBookMenu(1);$('bmRe').onclick=()=>renderBookMenu();
 document.getElementById('sec-book').addEventListener('click',async e=>{const b=e.target.closest('[data-bks],[data-bkm]');if(!b)return;
   if(b.dataset.bkm==='new'){const DL=allDoctors();openModal('เพิ่มเคสจอง',`<label class="fg"><span>วอร์ดที่จอง</span><input id="bkFrom" list="bkWards" placeholder="เช่น ER, OR, อายุรกรรมชาย"><datalist id="bkWards">${['ER','OR','อายุรกรรมหญิง','อายุรกรรมชาย','ศัลยกรรมหญิง','ศัลยกรรมชาย','ห้องคลอด','นรีเวช','Semi-ICU','เด็ก'].map(x=>`<option value="${x}">`).join('')}</datalist></label>
     <label class="fg"><span>ชื่อผู้ป่วย</span><input id="bkNm"></label><label class="fg"><span>HN</span><input id="bkHn" inputmode="numeric"></label><label class="fg"><span>Dx *</span><input id="bkDx"></label>
@@ -3357,7 +3367,10 @@ async function bookPage(){['loginPage','regPage','cpwPage','boot','appPage'].for
     <div class="fg"><label for="bkD">Diagnosis *</label><input id="bkD" required></div>
     <div class="fg"><label for="bkR">เหตุผลที่ขอ ICU / อาการตอนนี้</label><textarea id="bkR" rows="3" placeholder="เช่น on ETT, BP drop on NE, GCS…"></textarea></div>
     <div class="fg"><label for="bkBr">การหายใจ on อะไร</label><select id="bkBr"><option value="">— เลือก —</option>${['Ventilator','HFNC','Mask c Bag','Canular','Room air'].map(v=>`<option>${v}</option>`).join('')}</select></div>
-    <div class="fg"><label>on ยา HAD / IV ให้อะไรบ้าง <small style="font-weight:400;color:#78909c">(เลือกได้หลายตัว)</small></label><div id="bkHadC" class="bkhc"></div><select id="bkHad"><option value="">＋ เลือกยา / IV</option>${[...new Set([...(I.had||[]),...['Norepinephrine','Adrenaline','Dopamine','Dobutamine','Vasopressin','Nicardipine','Amiodarone','Heparin','Insulin','KCl','MgSO4','Fentanyl','Morphine','Midazolam','Propofol','NaHCO3','Nitroglycerin','Potassium phosphate']])].map(v=>`<option>${esc(v)}</option>`).join('')}<option value="__o">✏️ อื่น ๆ (พิมพ์เอง)…</option></select></div>
+    <div class="fg"><label>on ยา HAD / IV ให้อะไรบ้าง <small style="font-weight:400;color:#78909c">(เลือกได้หลายตัว)</small></label><div id="bkHadC" class="bkhc"></div><select id="bkHad"><option value="">＋ เลือกยา / IV</option>${(()=>{const HADL=[...new Set([...(I.had||[]),'Norepinephrine','Adrenaline','Dopamine','Dobutamine','Vasopressin','Nicardipine','Nitroglycerin','Amiodarone','Heparin','Insulin','KCl','MgSO4','Potassium phosphate','NaHCO3','Fentanyl','Morphine','Midazolam','Propofol','Dexmedetomidine','Cisatracurium'])],
+      IVL=['NSS (0.9% NaCl)','Acetar','LRS (Lactated Ringer)','Sterofundin','Plasma-Lyte','5%D/W','10%D/W','50%D/W','5%D/NSS','5%D/N/2','5%D/N/3','5%D/N/5','0.45% NaCl (N/2)','3% NaCl','7.5% NaHCO3','20% Mannitol','20% Albumin','5% Albumin','Gelofusine','Voluven (HES)'],
+      BL=['PRC','LPRC','FFP','Platelet concentrate','SDP (Single donor platelet)','Cryoprecipitate','Whole blood'],o=L=>L.map(v=>`<option>${esc(v)}</option>`).join('');
+      return `<optgroup label="ยา HAD">${o(HADL)}</optgroup><optgroup label="สารน้ำ IV">${o(IVL)}</optgroup><optgroup label="เลือด / ส่วนประกอบเลือด">${o(BL)}</optgroup>`})()}<option value="__o">✏️ อื่น ๆ (พิมพ์เอง)…</option></select></div>
     <div class="fg"><label for="bkAp">SOS Score</label><select id="bkAp"><option value="">— ไม่ทราบ / ยังไม่ประเมิน —</option>${Array.from({length:21},(_,i)=>`<option value="${i}">${i}${i>=4?' ⚠️':''}</option>`).join('')}</select></div>
     <div class="bk2"><div class="fg"><label for="bkDoc">แพทย์เจ้าของไข้</label><input id="bkDoc"></div><div class="fg"><label for="bkWhen">ต้องการย้ายเมื่อ</label><input id="bkWhen" placeholder="เช่น ด่วน / หลัง OR"></div></div>
     <div class="bks">3 · ผู้ติดต่อ</div>
