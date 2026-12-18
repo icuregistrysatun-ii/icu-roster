@@ -881,6 +881,15 @@ select.pdd.w{border-style:solid;border-color:#cfd8dc;color:#263238;max-width:170
  .sflist>.sfold[open]{grid-column:auto}
  .sfold .scroll,.sfold .tblw,.sfold #tfEdit,.sfold #ckEdit{overflow-x:auto}
 }
+/* เมนูจองเตียง */
+.ptscroll2{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.bmt{min-width:980px}.bmt td{vertical-align:top;font-size:13px}.bmt td small{display:block;color:#78909c;font-size:11.5px}
+.bmt td.nw{white-space:nowrap}.bmt td.rs{max-width:220px}
+.bmt tr.bk-wait td{background:#fffdf5}.bmt tr.bk-cancel td{color:#90a4ae}
+.bst{display:inline-block;border-radius:8px;padding:2px 8px;font-weight:700;font-size:12.5px;white-space:nowrap}.bst.w{background:#fff3e0;color:#e65100}.bst.a{background:#e8f5e9;color:#2e7d32}.bst.c{background:#eceff1;color:#78909c}
+.bsa{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}.bsa .btn{white-space:nowrap}
+.bkline a{font-weight:500;font-size:13px;margin-left:6px}
+#bmFil{width:auto}
 </style>
 </head>
 <body>
@@ -958,7 +967,8 @@ select.pdd.w{border-style:solid;border-color:#cfd8dc;color:#263238;max-width:170
     <button class="nav-item" data-s="dash"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>Dashboard</button>
     <button class="nav-item" data-s="today"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm.5 5v5.25l4.5 2.67-.75 1.23L11 13V7h1.5z"/></svg>เวรวันนี้</button>
     <button class="nav-item" data-s="asg"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1s-2.4.84-2.82 2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm-2 14-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>Assign วันนี้</button>
-    <button class="nav-item ic-only" data-s="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>อินชาร์จ<span class="cnt" id="brCnt" hidden></span></button>
+    <button class="nav-item ic-only" data-s="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>อินชาร์จ</button>
+    <button class="nav-item ic-only" data-s="book"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 13c1.66 0 3-1.34 3-3S8.66 7 7 7s-3 1.34-3 3 1.34 3 3 3zm12-6h-8v7H3V5H1v15h2v-3h18v3h2v-9c0-2.21-1.79-4-4-4z"/></svg>จองเตียง ICU<span class="cnt" id="brCnt" hidden></span></button>
     <button class="nav-item" data-s="work"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/></svg>งานของฉัน</button>
     <button class="nav-item" data-s="roster"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V9h14v11zM7 11h5v5H7z"/></svg>ตารางเวรทั้งหมด</button>
     <button class="nav-item" data-s="doc"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 8h-2V6a5 5 0 0 0-10 0v2H5v2h2v1a5 5 0 0 0 4 4.9V19H8v2h8v-2h-3v-3.1A5 5 0 0 0 17 11v-1h2V8zM9 6a3 3 0 0 1 6 0v2H9V6z"/></svg>ตารางเวรแพทย์ ICU</button>
@@ -1055,6 +1065,12 @@ select.pdd.w{border-style:solid;border-color:#cfd8dc;color:#263238;max-width:170
     </section>
 
     <!-- IN-CHARGE -->
+    <section class="sec" id="sec-book">
+      <div class="th" style="margin-bottom:10px"><div class="tt">🛏️ จองเตียง ICU</div><div style="display:flex;gap:6px"><button class="btn btn-o btn-sm" id="bmRe">↻</button><button class="btn btn-p btn-sm" data-bkm="new">＋ เพิ่มเคสจอง</button></div></div>
+      <div id="bmReq"></div>
+      <div class="tw"><div class="th"><div class="tt">รายการจอง <small style="font-weight:500;color:var(--gray500)">30 วันล่าสุด</small></div><select id="bmFil" class="btn btn-o btn-sm"><option value="">ทั้งหมด</option><option value="wait">รอเข้า</option><option value="admit">เข้าจริง</option><option value="cancel">ยกเลิก</option></select></div>
+        <div class="ptscroll2"><table class="s bmt" id="bmTable"></table></div></div>
+    </section>
     <section class="sec" id="sec-ic">
       <div id="icGate" hidden></div>
       <div id="icMain">
@@ -1266,7 +1282,7 @@ select.pdd.w{border-style:solid;border-color:#cfd8dc;color:#263238;max-width:170
 </div>
 <div class="toast" id="toast"></div>
 <script>
-const BUILD='2026-12-18 08:14';
+const BUILD='2026-12-18 08:30';
 /* ===== ลิงก์ Apps Script ของแอปตารางเวร (ลงท้าย /exec) ===== */
 const API_URL = 'https://script.google.com/macros/s/AKfycbyuwzWGHAN6vsESulQ6ki8QEtxE4OfxdwKrKcC_X4QFBidPDSZawtjIJ4KrA3NB7Ekc/exec';
 /* ========================================================== */
@@ -1520,7 +1536,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&U)reload(
 setInterval(()=>{if(U&&!document.hidden&&['today','ic','req'].includes(curSec)&&!Object.values(drafts).some(x=>x.dirty))reload(true)},120000);
 
 /* ---------- role / nav ---------- */
-function allowed(s){if(isDoc()&&!isSched())return ['my','dash','doc','more'].includes(s);if(s==='ic')return canIC();if(s==='staff'||s==='settings')return isSched();if(s==='users'||s==='log')return isAdmin();return true}
+function allowed(s){if(isDoc()&&!isSched())return ['my','dash','doc','more'].includes(s);if(s==='ic'||s==='book')return canIC()||isAdmin();if(s==='staff'||s==='settings')return isSched();if(s==='users'||s==='log')return isAdmin();return true}
 function applyRole(){
   document.querySelectorAll('.ad-only').forEach(e=>e.style.display=isAdmin()?'':'none');document.querySelectorAll('.sidebar [data-s],#bnav [data-s]').forEach(e=>{e.style.display=allowed(e.dataset.s)?'':'none'});document.querySelectorAll('.sidebar .nav-sec').forEach(e=>{if(isDoc()&&!isSched())e.style.display='none'});document.querySelectorAll('.sc-only').forEach(e=>e.style.display=isSched()?'':'none');document.querySelectorAll('.adm-card').forEach(e=>e.hidden=!isAdmin());document.querySelectorAll('.adm-blk').forEach(e=>e.style.display=isAdmin()?'':'none');document.querySelectorAll('.sch-only').forEach(e=>e.style.display=isSched()&&!isAdmin()?'':'none');
   document.querySelectorAll('.ic-only').forEach(e=>e.style.display=canIC()?'':'none');
@@ -1555,7 +1571,7 @@ function renderAll(){if(!D)return;
   const pend=D.requests.filter(q=>q.status==='pending').length,show=isSched()&&pend>0;
   [$('reqCnt'),$('reqCnt2')].forEach(e=>{if(e){e.hidden=!show;e.textContent=pend}});
   const pu=D.pendingUsers||0;$('usrCnt').hidden=!(isAdmin()&&pu);$('usrCnt').textContent=pu;{const bn=D.breqN||0;$('brCnt').hidden=!bn;$('brCnt').textContent=bn}
-  ({today:renderToday,asg:renderAsg,work:renderWork,dash:renderDash,doc:renderDoc,log:renderLog,my:renderMy,roster:renderRoster,ic:renderIC,req:renderReq,summary:renderSummary,staff:renderStaff,settings:renderSettings,users:renderUsers}[curSec]||renderToday)()}
+  ({today:renderToday,asg:renderAsg,work:renderWork,dash:renderDash,doc:renderDoc,log:renderLog,my:renderMy,roster:renderRoster,ic:renderIC,book:renderBookMenu,req:renderReq,summary:renderSummary,staff:renderStaff,settings:renderSettings,users:renderUsers}[curSec]||renderToday)()}
 
 
 /* ===== อัปเดตแอพ: กดปุ่มเดียว ไม่ต้องลบแอพ ===== */
@@ -2085,7 +2101,7 @@ const OTC={};
 function otWant(nd,nr,na){const r=Math.min(nd.rn,nr),L=[];if(r>0)L.push(`RN OT ออฟ <b>${r}</b> คน`);if(na&&nd.ast)L.push(`ผู้ช่วย OT <b>ออฟ</b> <small>(ยอด ≤ ${otRule().ast})</small>`);return L.length?'แนะนำ: '+L.join(' · '):'OT ขึ้นครบ'}
 /* คำขอจองเตียงจากวอร์ดอื่น */
 let BREQ=null,BREQ_AT=0;
-async function loadBreq(){try{BREQ=await api('bookReqs');BREQ_AT=Date.now();D.breqN=BREQ.filter(x=>x.status==='new').length;$('brCnt').hidden=!D.breqN;$('brCnt').textContent=D.breqN;if(curSec==='ic')renderIC()}catch(e){}}
+async function loadBreq(){try{BREQ=await api('bookReqs');BREQ_AT=Date.now();D.breqN=BREQ.filter(x=>x.status==='new').length;$('brCnt').hidden=!D.breqN;$('brCnt').textContent=D.breqN;if(curSec==='book')renderBookMenu(1)}catch(e){}}
 function brCard(){if(!BREQ||Date.now()-BREQ_AT>60e3){if(!loadBreq.busy){loadBreq.busy=1;loadBreq().finally(()=>loadBreq.busy=0)}}if(!BREQ)return '';
   const ed=icOk()||isAdmin(),N=BREQ.filter(x=>x.status==='new'),O=BREQ.filter(x=>x.status!=='new').slice(0,5);if(!N.length&&!O.length)return '';
   const it=x=>`<div class="brq ${x.status}"><div class="brh"><b>${esc(x.wardName)}</b><small>${esc(x.at)}</small>${x.status!=='new'?`<span class="brs">${x.status==='accept'?'✅ รับจองแล้ว':'❌ ปฏิเสธ'}</span>`:''}</div>
@@ -2096,7 +2112,26 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-bra]
   if(act==='reject'){const r0=prompt('เหตุผลที่รับไม่ได้ (วอร์ดจะเห็นข้อความนี้)','เตียงเต็ม');if(r0===null)return;reply=r0}
   if(act==='accept'){const r0=prompt('ข้อความถึงวอร์ด (ไม่ใส่ก็ได้)','รับจองแล้ว จะโทรแจ้งเมื่อเตียงพร้อม');if(r0===null)return;reply=r0}
   b.disabled=true;try{const r=await api('bookReqAct',{id:b.dataset.id,act,reply});BREQ=r.reqs;BREQ_AT=Date.now();D.breqN=BREQ.filter(x=>x.status==='new').length;$('brCnt').hidden=!D.breqN;$('brCnt').textContent=D.breqN;
-    const k=icDate+icShift;if(CEN[k])CEN[k].book=r.books;toast(act==='accept'?'รับจองแล้ว — เพิ่มในเคสจอง ✓':act==='reject'?'แจ้งวอร์ดว่ารับไม่ได้แล้ว':'ย้อนเป็นรอพิจารณา');renderIC()}catch(err){toast(errMsg(err),1);b.disabled=false}});
+    const k=icDate+icShift;if(CEN[k])CEN[k].book=r.books;if(r.all)BKALL=r.all;toast(act==='accept'?'รับจองแล้ว — เพิ่มในเคสจอง ✓':act==='reject'?'แจ้งวอร์ดว่ารับไม่ได้แล้ว':'ย้อนเป็นรอพิจารณา');curSec==='book'?renderBookMenu(1):renderIC()}catch(err){toast(errMsg(err),1);b.disabled=false}});
+/* ===== เมนูจองเตียง ICU ===== */
+let BKALL=null;
+const bkDur=x=>{const a=x.ts||Date.parse(String(x.at||'').replace(' ','T')),b=x.status==='wait'?Date.now():(x.done||Date.now());if(!a||isNaN(a))return '–';const mn=Math.max(0,Math.round((b-a)/60000)),d=Math.floor(mn/1440),h=Math.floor(mn%1440/60),mi=mn%60;return (d?d+' วัน ':'')+(d||h?h+' ชม. ':'')+(d?'':mi+' นาที')};
+async function renderBookMenu(noFetch){if(!noFetch||!BKALL){try{const r=await api('bookList');BKALL=r.books;BREQ=r.reqs;BREQ_AT=Date.now();D.breqN=BREQ.filter(x=>x.status==='new').length;$('brCnt').hidden=!D.breqN;$('brCnt').textContent=D.breqN}catch(e){$('bmTable').innerHTML=`<tr><td class="empty">${esc(errMsg(e))}</td></tr>`;return}}
+  $('bmReq').innerHTML=brCard();const f=$('bmFil').value,ed=icOk()||isAdmin();
+  const L=[...BKALL].filter(x=>!f||x.status===f).sort((a,b)=>(a.status==='wait'?0:1)-(b.status==='wait'?0:1)||(b.ts||0)-(a.ts||0));
+  const st=x=>x.status==='wait'?`<span class="bst w">⏳ รอเข้า</span>${ed?`<div class="bsa"><button class="btn btn-p btn-sm" data-bks="admit" data-id="${x.id}">✓ เข้า ICU แล้ว</button><button class="btn btn-o btn-sm" data-bks="cancel" data-id="${x.id}">✕ ยกเลิก</button></div>`:''}`:x.status==='admit'?`<span class="bst a">✅ เข้าจริง</span><small>${esc(x.doneAt||'')}</small>`:`<span class="bst c">❌ ยกเลิก</span>${x.why?`<small>${esc(x.why)}</small>`:''}<small>${esc(x.doneAt||'')}</small>`;
+  $('bmTable').innerHTML=`<thead><tr><th>วอร์ดที่จอง</th><th>เวลาจอง</th><th>ชื่อ</th><th>Dx</th><th>แพทย์</th><th>เหตุผลที่จอง</th><th>ระยะเวลาจอง</th><th>เข้าจริง / ยกเลิก</th></tr></thead><tbody>${L.map(x=>`<tr class="bk-${x.status}">
+    <td><b>${esc(x.from||'-')}</b></td><td class="nw">${esc(x.at||'')}</td><td>${esc(x.name||'-')}${x.hn?`<small>HN ${esc(x.hn)}</small>`:''}</td><td>${esc(x.dx||'-')}</td><td>${esc(x.doc||'-')}</td><td class="rs">${esc(x.note||'-')}</td>
+    <td class="nw"><b>${bkDur(x)}</b>${x.status==='wait'?'<small>ยังรออยู่</small>':''}</td><td>${st(x)}</td></tr>`).join('')||'<tr><td colspan="8" class="empty">ยังไม่มีเคสจอง</td></tr>'}</tbody>`}
+$('bmFil').onchange=()=>renderBookMenu(1);$('bmRe').onclick=()=>renderBookMenu();
+document.getElementById('sec-book').addEventListener('click',async e=>{const b=e.target.closest('[data-bks],[data-bkm]');if(!b)return;
+  if(b.dataset.bkm==='new'){const DL=allDoctors();openModal('เพิ่มเคสจอง',`<label class="fg"><span>วอร์ดที่จอง</span><input id="bkFrom" list="bkWards" placeholder="เช่น ER, OR, อายุรกรรมชาย"><datalist id="bkWards">${['ER','OR','อายุรกรรมหญิง','อายุรกรรมชาย','ศัลยกรรมหญิง','ศัลยกรรมชาย','ห้องคลอด','นรีเวช','Semi-ICU','เด็ก'].map(x=>`<option value="${x}">`).join('')}</datalist></label>
+    <label class="fg"><span>ชื่อผู้ป่วย</span><input id="bkNm"></label><label class="fg"><span>HN</span><input id="bkHn" inputmode="numeric"></label><label class="fg"><span>Dx *</span><input id="bkDx"></label>
+    <label class="fg"><span>แพทย์</span><input id="bkDoc" list="bkDocs"><datalist id="bkDocs">${DL.map(x=>`<option value="${esc(x)}">`).join('')}</datalist></label><label class="fg"><span>เหตุผลที่จอง</span><textarea id="bkRs" rows="2"></textarea></label>
+    <button class="btn btn-p" style="width:100%;min-height:46px" id="bkGo">บันทึกเคสจอง</button>`);
+    $('bkGo').onclick=async()=>{const v=i=>$(i).value.trim();if(!v('bkDx'))return toast('ใส่ Dx',1);try{BKALL=await api('bookSave',{all:1,dx:v('bkDx'),from:v('bkFrom'),doc:v('bkDoc'),name:v('bkNm'),hn:v('bkHn'),note:v('bkRs')});Object.values(CEN).forEach(o=>o&&(o.book=BKALL.filter(x=>x.status==='wait'||(x.done||0)>Date.now()-3*864e5)));closeModal();toast('เพิ่มเคสจองแล้ว');renderBookMenu(1)}catch(err){toast(errMsg(err),1)}};return}
+  const s=b.dataset.bks;let why='';if(s==='cancel'){const r0=prompt('เหตุผลที่ยกเลิก','อาการดีขึ้น / ไม่ย้าย');if(r0===null)return;why=r0}
+  b.disabled=true;try{BKALL=await api('bookSave',{all:1,id:b.dataset.id,status:s,why});Object.values(CEN).forEach(o=>o&&(o.book=BKALL.filter(x=>x.status==='wait'||(x.done||0)>Date.now()-3*864e5)));toast(s==='admit'?'บันทึกว่าเข้า ICU แล้ว':'ยกเลิกเคสจองแล้ว');renderBookMenu(1)}catch(err){toast(errMsg(err),1);b.disabled=false}});
 function absCard(d,s){const ed=isShiftICp(d,s)&&(isAdmin()||isNear(d))&&canConfirm(d),on=C().staff.filter(p=>p.cat!=='CL'&&has(val(p.id,d),s));if(!on.length)return '';
   return `<div class="otcard"><div class="ml">🤒 กรณีพิเศษ เวร${SN[s]} ${ths(d)} <small style="font-weight:400;color:var(--gray500)">ป่วย / ประชุม / ลา — ขึ้นในประกาศยอดด้านบน</small></div>
     <div class="atl">${on.map(p=>{const x=cfDate(d,p.id)[s],a=x&&x!=='ok';return `<button class="atc${a?' ab':''}" ${ed?`data-absx="${p.id}" data-d="${d}" data-s="${s}"`:'disabled'}>${esc(fullN?fullN(p):p.name)}${a?`<small>${esc(rsnLbl(x))}</small>`:''}</button>`}).join('')}</div>
@@ -2133,13 +2168,13 @@ function renderCen(el,d,s){
     if(nm.length)h+=`<div class="note" style="padding:6px 0 0">${nm.join('<br>')}</div>`;
     {const rx=RO?{d,s}:nextOf(d,s),rn=shOf(rx.d,rx.s).rnote;if(rn)h+=`<div class="ml" style="margin-top:10px">⚠️ Risk</div><div class="note" style="padding:2px 0 0;font-size:14px;white-space:pre-wrap;color:#b71c1c">${esc(rn)}</div>`}
     }
-    h+='</div>'+(el==='icCen'?(()=>{const n=nextOf(d,s);return brCard()+otCard(c,n.d,n.s,1)+absCard(n.d,n.s)})():'');
+    h+='</div>'+(el==='icCen'?(()=>{const n=nextOf(d,s);return otCard(c,n.d,n.s,1)+absCard(n.d,n.s)})():'');
   }
-  h+=`<div class="ml" style="margin-top:10px;display:flex;align-items:center;gap:8px">📋 เคสจอง (${bw.length})${ed?'<button class="btn btn-o btn-sm" data-bk="new" style="margin-left:auto">＋ เพิ่มเคสจอง</button>':''}</div>`;
-  h+=B.length?`<ul class="bklist">${B.map(x=>`<li class="${x.status}"><div><b>${esc(x.dx||x.name||'-')}</b>${x.name&&x.dx?' · '+esc(x.name):''}${x.hn?' · HN '+esc(x.hn):''}<small>${[x.from&&'จาก '+x.from,x.doc&&x.doc,x.when&&'คาดว่า '+x.when,x.note].filter(Boolean).map(esc).join(' · ')}${x.status!=='wait'?` · <b>${x.status==='admit'?'✓ รับแล้ว':'✕ ยกเลิก'}</b>`:''}</small></div>${ed&&x.status==='wait'?`<span class="ubtns"><button class="btn btn-p btn-sm" data-bk="${x.id}" data-st="admit">รับแล้ว</button><button class="btn btn-o btn-sm" data-bk="${x.id}" data-st="cancel">ยกเลิก</button></span>`:''}</li>`).join('')}</ul>`:'<div class="note">ไม่มีเคสจอง</div>';
+  h+=`<div class="ml bkline" style="margin-top:10px">📋 เคสจอง (${bw.length})${(canIC()||isAdmin())?' <a href="#" data-gobk="1">ดูรายละเอียด ›</a>':''}</div>`;
   h+=`<div class="note" style="padding:8px 0 0">อัปเดต ${esc(c.at||'')} น. · ICU Registry <a href="#" data-cenr="1">↻ โหลดใหม่</a></div></div>`;
   $(el).innerHTML=h;
   $(el).onclick=async e=>{const r=e.target.closest('[data-cenr]');if(r){e.preventDefault();return loadCen(d,s,true)}
+    if(e.target.closest('[data-gobk]')){e.preventDefault();return showSec('book')}
     if(e.target.closest('[data-cp]')){const t=el==='asgCen'?sumText(d,s):icSumText(d,s);try{await navigator.clipboard.writeText(t);toast('คัดลอกแล้ว — วางใน LINE ได้เลย')}catch(x){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast('คัดลอกแล้ว')}return}
     if(e.target.closest('[data-rn]')){const rx=el==='asgCen'?{d,s}:nextOf(d,s),cur=shOf(rx.d,rx.s).rnote||'';openModal(`Risk เวร${SN[s]} ${ths(d)} (ประกาศเวร${SN[rx.s]})`,`<p class="note" style="padding:0 0 6px">อธิบาย risk ใหญ่ ๆ เช่น "เตียง 5 on vent FiO2 0.8 เสี่ยง arrest, เตียง 2 GI bleed รอ scope" · ถ้าไม่มี พิมพ์ No risk</p><textarea id="rnTx" rows="5" style="width:100%">${esc(cur)}</textarea><div style="display:flex;gap:8px;margin-top:8px"><button class="btn btn-o" id="rnAuto">ล้าง (No risk)</button><button class="btn btn-p" style="flex:1;min-height:46px" id="rnGo">บันทึก</button></div>`);
       $('rnAuto').onclick=()=>{$('rnTx').value=''};
