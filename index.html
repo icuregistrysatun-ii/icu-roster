@@ -895,6 +895,14 @@ select.pdd.w{border-style:solid;border-color:#cfd8dc;color:#263238;max-width:170
 .bmh{margin-top:4px}.bmh .ptscroll2{padding:0 0 4px}
 .bmt .hvc{font-size:11.5px;padding:1px 6px;margin:1px 3px 1px 0}.brx{font-size:12.5px;font-weight:600;color:#00695c}
 .bmt{min-width:1180px}
+/* ตารางจองเตียง: ไม่ให้ตัวหนังสือทับกัน */
+.bmt{table-layout:auto;border-collapse:collapse}
+.bmt th,.bmt td{padding:7px 8px!important;line-height:1.45;word-break:normal;overflow-wrap:anywhere;vertical-align:top}
+.bmt td>div,.bmt td>small{display:block;margin-top:2px}
+.bmt td.rs{min-width:150px;max-width:240px}
+.bmt .hvc{display:inline-block;margin:2px 4px 2px 0;white-space:nowrap}
+.bmt td.sosc{text-align:center}.bmt td.sosc b{font-size:15px}
+.bmt td:nth-child(3){min-width:120px}
 </style>
 </head>
 <body>
@@ -1290,7 +1298,7 @@ select.pdd.w{border-style:solid;border-color:#cfd8dc;color:#263238;max-width:170
 </div>
 <div class="toast" id="toast"></div>
 <script>
-const BUILD='2026-12-18 11:22';
+const BUILD='2026-12-18 11:26';
 /* ===== ลิงก์ Apps Script ของแอปตารางเวร (ลงท้าย /exec) ===== */
 const API_URL = 'https://script.google.com/macros/s/AKfycbyuwzWGHAN6vsESulQ6ki8QEtxE4OfxdwKrKcC_X4QFBidPDSZawtjIJ4KrA3NB7Ekc/exec';
 /* ========================================================== */
@@ -2124,14 +2132,14 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-bra]
 /* ===== เมนูจองเตียง ICU ===== */
 let BKALL=null,BKDOC=false;
 // แยก "ติดต่อ ชื่อ เบอร์" ที่เคยต่อท้ายเหตุผล ออกมาไว้คอลัมน์ญาติ/เบอร์
-const bkNote=x=>{let note=String(x.note||''),ct=x.contact||'',ph=x.phone||'';const mm=note.match(/\s*·?\s*ติดต่อ\s+(.+?)\s+([0-9][0-9\- ]{5,})\s*$/);if(mm){note=note.slice(0,mm.index).replace(/\s*·\s*$/,'');if(!ct)ct=mm[1];if(!ph)ph=mm[2].trim()}let br=x.breath||'',had=x.had||'';note=note.replace(/\s*·?\s*(การหายใจ|Vent):\s*([^·]+)/,(q,a,v)=>{if(!br)br=v.trim();return ''}).replace(/\s*·?\s*ยา HAD\/IV:\s*([^·]+)/,(q,v)=>{if(!had)had=v.trim();return ''}).replace(/^\s*·\s*/,'').trim();return{note,ct,ph,br,had,rel:x.rel||'',relPhone:x.relPhone||''}};
+const bkNote=x=>{let note=String(x.note||''),ct=x.contact||'',ph=x.phone||'';const mm=note.match(/\s*·?\s*ติดต่อ\s+(.+?)\s+([0-9][0-9\- ]{5,})\s*$/);if(mm){note=note.slice(0,mm.index).replace(/\s*·\s*$/,'');if(!ct)ct=mm[1];if(!ph)ph=mm[2].trim()}let br=x.breath||'',had=x.had||'';note=note.replace(/\s*·?\s*(การหายใจ|Vent):\s*([^·]+)/,(q,a,v)=>{if(!br)br=v.trim();return ''}).replace(/\s*·?\s*ยา HAD\/IV:\s*([^·]+)/,(q,v)=>{if(!had)had=v.trim();return ''}).replace(/^\s*·\s*/,'').trim();let sos=x.sos!=null&&x.sos!==''?String(x.sos):'';note=note.replace(/\s*·?\s*SOS:\s*(\d+)/,(q,v)=>{if(!sos)sos=v;return ''}).replace(/\s*·\s*$/,'').trim();return{note,ct,ph,br,had,sos,rel:x.rel||'',relPhone:x.relPhone||''}};
 const bkDur=x=>{const a=x.ts||Date.parse(String(x.at||'').replace(' ','T')),b=x.status==='wait'?Date.now():(x.done||Date.now());if(!a||isNaN(a))return '–';const mn=Math.max(0,Math.round((b-a)/60000)),d=Math.floor(mn/1440),h=Math.floor(mn%1440/60),mi=mn%60;return (d?d+' วัน ':'')+(d||h?h+' ชม. ':'')+(d?'':mi+' นาที')};
 async function renderBookMenu(noFetch){if(!noFetch||!BKALL){try{const r=await api('bookList');BKALL=r.books;BKDOC=!!r.doc;BREQ=r.reqs;BREQ_AT=Date.now();D.breqN=BREQ.filter(x=>x.status==='new').length;$('brCnt').hidden=!D.breqN;$('brCnt').textContent=D.breqN}catch(e){$('bmTable').innerHTML=`<tr><td class="empty">${esc(errMsg(e))}</td></tr>`;return}}
   const doc=!!BKDOC,ed=!doc&&(icOk()||isAdmin());$('bmReq').innerHTML=doc?'':brCard();document.querySelector('[data-bkm=new]').hidden=doc;
   const st=x=>x.status==='wait'?`<span class="bst w">⏳ รอเข้า</span>${ed?`<div class="bsa"><button class="btn btn-p btn-sm" data-bks="admit" data-id="${x.id}">✓ เข้า ICU แล้ว</button><button class="btn btn-o btn-sm" data-bks="cancel" data-id="${x.id}">✕ ยกเลิก</button></div>`:''}`:x.status==='admit'?`<span class="bst a">✅ เข้าจริง</span><small>${esc(x.doneAt||'')}</small>`:`<span class="bst c">❌ ยกเลิก</span>${x.why?`<small>${esc(x.why)}</small>`:''}<small>${esc(x.doneAt||'')}</small>`;
-  const head=`<thead><tr><th>วอร์ดที่จอง</th><th>เวลาจอง</th>${doc?'':'<th>ชื่อ</th>'}<th>Dx</th><th>แพทย์</th>${doc?'':'<th>ผู้ติดต่อ / เบอร์</th>'}<th>การหายใจ</th><th>ยา / IV</th><th>เหตุผลที่จอง</th><th>ระยะเวลาจอง</th><th>เข้าจริง / ยกเลิก</th></tr></thead>`,nc=doc?9:11;
+  const head=`<thead><tr><th>วอร์ดที่จอง</th><th>เวลาจอง</th>${doc?'':'<th>ชื่อ</th>'}<th>Dx</th><th>แพทย์</th>${doc?'':'<th>ผู้ติดต่อ / เบอร์</th>'}<th>การหายใจ</th><th>ยา / IV</th><th>SOS</th><th>เหตุผลที่จอง</th><th>ระยะเวลาจอง</th><th>เข้าจริง / ยกเลิก</th></tr></thead>`,nc=doc?10:12;
   const row=x=>{const N=bkNote(x);return `<tr class="bk-${x.status}"><td><b>${esc(x.from||'-')}</b></td><td class="nw">${esc(x.at||'')}</td>${doc?'':`<td>${esc(x.name||'-')}${x.hn?`<small>HN ${esc(x.hn)}</small>`:''}</td>`}<td>${esc(x.dx||'-')}</td><td>${esc(x.doc||'-')}</td>
-    ${doc?'':`<td>${N.rel||N.relPhone?`<div>👪 ${esc(N.rel||'ญาติ')}${N.relPhone?` <a href="tel:${esc(N.relPhone)}">${esc(N.relPhone)}</a>`:''}</div>`:''}${N.ct||N.ph?`<div>📞 ${esc(N.ct)}${N.ph?` <a href="tel:${esc(N.ph)}">${esc(N.ph)}</a>`:''}</div>`:''}${!N.rel&&!N.relPhone&&!N.ct&&!N.ph?'-':''}</td>`}<td class="nw">${N.br?`<span class="brx">🫁 ${esc(N.br)}</span>`:'-'}</td><td class="rs">${N.had?N.had.split(/,\s*/).map(v=>`<span class="hvc">${esc(v)}</span>`).join(''):'-'}</td><td class="rs">${esc(N.note||'-')}</td>
+    ${doc?'':`<td>${N.rel||N.relPhone?`<div>👪 ${esc(N.rel||'ญาติ')}${N.relPhone?` <a href="tel:${esc(N.relPhone)}">${esc(N.relPhone)}</a>`:''}</div>`:''}${N.ct||N.ph?`<div>📞 ${esc(N.ct)}${N.ph?` <a href="tel:${esc(N.ph)}">${esc(N.ph)}</a>`:''}</div>`:''}${!N.rel&&!N.relPhone&&!N.ct&&!N.ph?'-':''}</td>`}<td class="nw">${N.br?`<span class="brx">🫁 ${esc(N.br)}</span>`:'-'}</td><td class="rs">${N.had?N.had.split(/,\s*/).map(v=>`<span class="hvc">${esc(v)}</span>`).join(''):'-'}</td><td class="nw sosc">${N.sos!==''?`<b class="${+N.sos>=4?'sosh':''}">${esc(N.sos)}</b>`:'-'}</td><td class="rs">${esc(N.note||'-')}</td>
     <td class="nw"><b>${bkDur(x)}</b>${x.status==='wait'?'<small>ยังรออยู่</small>':''}</td><td>${st(x)}</td></tr>`};
   const W=BKALL.filter(x=>x.status==='wait').sort((a,b)=>(a.ts||0)-(b.ts||0));
   $('bmTable').innerHTML=head+`<tbody>${W.map(row).join('')||`<tr><td colspan="${nc}" class="empty">ไม่มีเคสรอเข้า</td></tr>`}</tbody>`;
