@@ -1282,7 +1282,7 @@ select.pdd.w{border-style:solid;border-color:#cfd8dc;color:#263238;max-width:170
 </div>
 <div class="toast" id="toast"></div>
 <script>
-const BUILD='2026-12-18 08:48';
+const BUILD='2026-12-18 09:23';
 /* ===== ลิงก์ Apps Script ของแอปตารางเวร (ลงท้าย /exec) ===== */
 const API_URL = 'https://script.google.com/macros/s/AKfycbyuwzWGHAN6vsESulQ6ki8QEtxE4OfxdwKrKcC_X4QFBidPDSZawtjIJ4KrA3NB7Ekc/exec';
 /* ========================================================== */
@@ -3336,7 +3336,7 @@ $('ckAddG').onclick=()=>{openModal('เพิ่มหมวดเช็ค',`<l
 $('ckReset').onclick=()=>{if(!confirm('ตั้งรายการเช็คกลับเป็นค่าเริ่มต้น?'))return;C().checks=JSON.parse(JSON.stringify(DEF_CHECKS));queueCfg();renderCkEdit();toast('ตั้งค่ารายการเช็คเป็นค่าเริ่มต้นแล้ว')};
 
 /* ======================= จองเตียง ICU จากวอร์ดอื่น (หน้าสาธารณะ) ======================= */
-const bookUrl=()=>location.href.split('#')[0]+'#book';
+const bookUrl=()=>{const c=(typeof D!=='undefined'&&D&&C().bookLink)||'';return c||location.href.split('#')[0]+'#book'};
 async function bookPage(){['loginPage','regPage','cpwPage','boot','appPage'].forEach(id=>{const e=$(id);if(e)e.style.display='none'});const P=$('bookPage');P.style.display='block';
   const tok=(location.hash.match(/^#book\/s\/([a-f0-9]+)/)||[])[1];P.innerHTML='<div class="bkw"><div class="bkc"><div class="note">กำลังโหลด…</div></div></div>';
   if(tok)return bookStat(tok);
@@ -3378,8 +3378,10 @@ async function bookStat(tok,fresh){const P=$('bookPage');let x;try{x=await api('
 async function renderWardAdm(op){const el=$('wardAdm');if(!el||!isAdmin())return;let W;try{W=await api('wardsAdm',op||{})}catch(e){el.innerHTML=`<div class="note">${esc(errMsg(e))}</div>`;return}
   const u=bookUrl(),qr='https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=8&data='+encodeURIComponent(u);
   el.innerHTML=`<div class="wqr"><img src="${qr}" alt="QR จองเตียง" width="140" height="140"><div><b>ลิงก์ขอจองเตียง (ใช้ร่วมทุกวอร์ด)</b><code>${esc(u)}</code><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><button class="btn btn-o btn-sm" id="wCp">🔗 คัดลอกลิงก์</button><a class="btn btn-o btn-sm" href="${qr.replace('220x220','600x600')}" target="_blank" rel="noopener">⬇️ QR ขนาดใหญ่ (พิมพ์ติดวอร์ด)</a></div><p class="note" style="padding:6px 0 0">แต่ละวอร์ดใช้รหัสของตัวเองตอนส่งคำขอ</p></div></div>
+   <div class="fg" style="margin:0 0 10px"><label for="wLink">ลิงก์ที่ใช้แจกวอร์ด (เว้นว่าง = ลิงก์ของแอปนี้)</label><div style="display:flex;gap:6px"><input id="wLink" value="${esc(C().bookLink||'')}" placeholder="เช่น https://icusatunbook.pages.dev/#book" style="flex:1;font:inherit;border:1px solid #cfd8dc;border-radius:8px;padding:7px 9px"><button class="btn btn-p btn-sm" id="wLinkGo">บันทึก</button></div></div>
    <table class="s wtab"><thead><tr><th>วอร์ด</th><th>รหัส</th><th></th></tr></thead><tbody>${W.map(w=>`<tr class="${w.on===false?'off':''}"><td>${esc(w.name)}</td><td><code class="wc">${esc(w.code)}</code></td><td style="white-space:nowrap"><button class="btn btn-o btn-sm" data-wrg="${w.id}">↻ รหัสใหม่</button> <button class="btn btn-o btn-sm" data-wtg="${w.id}">${w.on===false?'เปิด':'ปิด'}</button></td></tr>`).join('')}</tbody></table>
    <div style="display:flex;gap:6px;margin-top:8px"><input id="wNew" placeholder="เพิ่มวอร์ด" style="flex:1;font:inherit;border:1px solid #cfd8dc;border-radius:8px;padding:7px 9px"><button class="btn btn-p btn-sm" id="wAdd">＋ เพิ่ม</button></div>`;
+  $('wLinkGo').onclick=()=>{let v=$('wLink').value.trim();if(v&&!/^https?:\/\//.test(v))v='https://'+v;if(v&&!/#book/.test(v))v=v.replace(/\/?$/,'/')+'#book';C().bookLink=v;queueCfg();toast('บันทึกลิงก์แล้ว — QR เปลี่ยนตาม');renderWardAdm()};
   $('wCp').onclick=async()=>{try{await navigator.clipboard.writeText(u);toast('คัดลอกลิงก์แล้ว')}catch(e){prompt('คัดลอกลิงก์',u)}};
   el.querySelectorAll('[data-wrg]').forEach(b=>b.onclick=()=>{if(confirm('สร้างรหัสใหม่? รหัสเดิมของวอร์ดนี้จะใช้ไม่ได้'))renderWardAdm({regen:b.dataset.wrg})});
   el.querySelectorAll('[data-wtg]').forEach(b=>b.onclick=()=>renderWardAdm({toggle:b.dataset.wtg}));
