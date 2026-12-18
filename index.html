@@ -858,6 +858,19 @@ select.pdd.w{border-style:solid;border-color:#cfd8dc;color:#263238;max-width:170
 .wqr{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px}.wqr img{border:1px solid #e3eaf2;border-radius:10px}.wqr code{display:block;font-size:12px;word-break:break-all;background:#f5f7fa;border-radius:6px;padding:4px 6px;margin-top:4px}
 .wtab code.wc{font-size:16px;font-weight:700;letter-spacing:2px;color:#0d47a1}.wtab tr.off td{opacity:.45}
 .bkc textarea{min-height:0!important;height:auto}.bkv label{padding:6px 10px!important;min-height:0}.bkv label input{margin:0}
+/* ===== ตั้งค่า: หัวข้อพับ/กางได้ ===== */
+.sflist{display:flex;flex-direction:column;gap:10px}
+.sfold{background:#fff;border:1px solid #e3eaf2;border-radius:14px;box-shadow:0 1px 6px rgba(30,60,90,.06);overflow:hidden}
+.sfold>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:13px 14px;cursor:pointer;user-select:none}
+.sfold>summary::-webkit-details-marker{display:none}
+.sfi{font-size:22px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;background:#e3f2fd;border-radius:10px;flex:none}
+.sft{flex:1;min-width:0}.sft b{display:block;font-size:15.5px;color:#0d47a1}.sft small{display:block;font-size:12px;color:#78909c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sfc{font-size:24px;color:#90a4ae;transition:transform .2s;line-height:1}.sfold[open]>summary .sfc{transform:rotate(90deg)}
+.sfold[open]>summary{border-bottom:1px solid #eef2f6;background:#f8fbff}
+.sfold>.card,.sfold>.tw{border:0!important;box-shadow:none!important;margin:0!important;border-radius:0!important}
+.sfold>.card>.ct{display:none}
+.sfold>.tw>.th>.tt{display:none}.sfold>.tw>.th{justify-content:flex-end;border:0;background:none;padding:8px 12px 0;min-height:0}
+.sfold>.tw>.th:not(:has(button)){display:none}
 </style>
 </head>
 <body>
@@ -1152,63 +1165,83 @@ select.pdd.w{border-style:solid;border-color:#cfd8dc;color:#263238;max-width:170
     <!-- SETTINGS -->
     <section class="sec" id="sec-settings">
       <div class="info sch-only" style="margin-bottom:10px">ผู้ดูแลตารางเวรแก้ไขได้เฉพาะอัตราค่าเวร — การตั้งค่าอื่นติดต่อผู้ดูแลระบบ</div>
-      <div class="grid2 adm-blk">
-        <div class="card">
-          <div class="ct">นำเข้า / ส่งออก Excel</div>
-          <p class="info" style="margin-bottom:10px">ใช้ไฟล์ตารางการปฏิบัติงานรูปแบบเดิมของหอผู้ป่วย (มีแถว "ลำดับ · ชื่อ - นามสกุล · ตำแหน่ง · วันที่ 1–31") ระบบจะนำรายชื่อ ลำดับ ตำแหน่ง และเวรทั้งเดือนเข้ามาให้</p>
-          <label class="btn btn-p" style="width:100%;min-height:46px;cursor:pointer">📥 เลือกไฟล์ Excel เพื่อนำเข้า<input type="file" id="xlImport" accept=".xlsx,.xls" hidden></label>
-          <p class="note" style="padding:8px 0 0">ส่งออก: หน้าตารางเวร → ปุ่ม "⬇ Excel"</p>
-        </div>
-        <div class="card adm-card">
+      <div class="sflist">
+<details class="sfold adm-blk" data-sf="โรงพยาบาลและหอผู้ป่วย"><summary><span class="sfi">🏥</span><span class="sft"><b>โรงพยาบาลและหอผู้ป่วย</b><small>ชื่อโรงพยาบาล หอผู้ป่วย และเตียง</small></span><span class="sfc">›</span></summary>
+<div class="card adm-card">
           <div class="ct">โรงพยาบาลและหอผู้ป่วย</div>
           <button class="btn btn-o" id="rptBtn" style="width:100%;min-height:42px;margin-bottom:10px">📂 สเปรดชีทรายงาน (เช็ค · HPT · Risk) ปีงบปัจจุบัน</button><label class="chk" style="margin-bottom:10px"><input type="checkbox" id="regAuth"> 🔗 ใช้บัญชีร่วมกับ ICU Registry <small style="display:block;color:var(--gray500);font-weight:400">ล็อกอินด้วยชื่อผู้ใช้/รหัสผ่านของ ICU Registry ได้ · คนที่ยังไม่มีบัญชีในแอปนี้จะถูกสร้างเป็น "รออนุมัติ" ให้ผู้ดูแลผูกชื่อกับตารางเวร (ต้องตั้ง REGISTRY_URL ใน Apps Script แล้ว)</small></label><div class="fg"><label for="org">ชื่อโรงพยาบาล (หัวตาราง)</label><input id="org" placeholder="เช่น โรงพยาบาล…"></div>
           <div class="fg"><label for="ward">หอผู้ป่วย</label><input id="ward" placeholder="เช่น หอผู้ป่วยหนัก(ICU)"></div>
           <div class="fg"><label for="beds">เตียง (ใช้เมื่อโหลดผู้ป่วยจาก Registry ไม่ได้)</label><input id="beds" placeholder="เช่น 1-12 หรือ 1,2,3,4A"></div>
           <div class="fg"><label>ดูแลได้ไม่เกิน (เตียง/คน)</label><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">RN <input id="mbRN" type="number" min="1" max="20" inputmode="numeric" style="width:70px"> ผู้ช่วยพยาบาล <input id="mbNA" type="number" min="1" max="20" inputmode="numeric" style="width:70px"></div></div>
         </div>
-        <div class="card">
+</details>
+<details class="sfold adm-blk" data-sf="อัตรากำลังต่อกะ"><summary><span class="sfi">👥</span><span class="sft"><b>อัตรากำลังต่อกะ</b><small>จำนวนคนที่ต้องการต่อเวร</small></span><span class="sfc">›</span></summary>
+<div class="card">
           <div class="ct">อัตรากำลังต่อกะ</div>
           <p class="note" style="padding:0 0 6px">นับเฉพาะพยาบาล ผู้ช่วยพยาบาล และพนักงานช่วยเหลือคนไข้ ที่ขึ้นเวรปกติ / OT / ประชุม (ไม่นับ On call และ Refer)</p>
           <div class="rule"><label>กะเช้า<small>คนทั้งหมด / RN ขั้นต่ำ</small></label><div class="ins"><div><input id="nM" type="number" min="0" max="40" inputmode="numeric" aria-label="คนกะเช้า"><span>คน</span></div><div><input id="rM" type="number" min="0" max="40" inputmode="numeric" aria-label="RN ขั้นต่ำกะเช้า"><span>RN</span></div></div></div>
           <div class="rule"><label>กะบ่าย<small>คนทั้งหมด / RN ขั้นต่ำ</small></label><div class="ins"><div><input id="nA" type="number" min="0" max="40" inputmode="numeric" aria-label="คนกะบ่าย"><span>คน</span></div><div><input id="rA" type="number" min="0" max="40" inputmode="numeric" aria-label="RN ขั้นต่ำกะบ่าย"><span>RN</span></div></div></div>
           <div class="rule"><label>กะดึก<small>คนทั้งหมด / RN ขั้นต่ำ</small></label><div class="ins"><div><input id="nN" type="number" min="0" max="40" inputmode="numeric" aria-label="คนกะดึก"><span>คน</span></div><div><input id="rN" type="number" min="0" max="40" inputmode="numeric" aria-label="RN ขั้นต่ำกะดึก"><span>RN</span></div></div></div>
         </div>
-        <div class="card">
-          <div class="ct">จัดเวรอัตโนมัติ</div>
-          <div class="rule"><label for="quota">เวรปกติต่อคนต่อเดือน<small>0 = อัตโนมัติตามวันทำการ · เกินนี้เป็น OT</small></label><input id="quota" type="number" min="0" max="31" inputmode="numeric"></div>
-          <div class="ml" style="margin-top:8px">On call ทุกวัน</div>
-          <div id="ocSet" class="rin"></div>
-        </div>
-        <div class="card">
-          <div class="ct">OT ออฟตามยอดผู้ป่วย</div>
-          <div class="fg"><label for="otRN">RN: ยอดตั้งแต่ → ออฟกี่คน</label><input id="otRN" placeholder="13:0, 11:1, 9:2, 6:3, 0:4"><small class="hint">เช่น 11:1 = ยอด 11 ขึ้นไป (แต่ต่ำกว่าขั้นถัดไป) ให้ OT ออฟ 1 คน</small></div>
-          <div class="fg"><label for="otAST">ผู้ช่วย OT ออฟเมื่อยอด ≤</label><input id="otAST" type="number" min="0" max="30" inputmode="numeric" style="width:90px"></div>
-        </div>
-        <div class="card">
+</details>
+<details class="sfold adm-blk" data-sf="กติกาจัดเวร"><summary><span class="sfi">📏</span><span class="sft"><b>กติกาจัดเวร</b><small>ข้อกำหนดเวรติดกัน ออฟขั้นต่ำ</small></span><span class="sfc">›</span></summary>
+<div class="card">
           <div class="ct">กติกาจัดเวร</div>
           <div id="rules"></div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn btn-o btn-sm" id="ruleAdd">＋ เพิ่มกติกา</button><button class="btn btn-o btn-sm" id="ruleReset">ค่าเริ่มต้น</button></div>
           <p class="note" style="padding:8px 0 0">ใช้ทั้งตอนจัดเวรอัตโนมัติ และเตือนช่องสีแดงในตารางเวร · On call (on, I) นับเป็นเวรด้วย</p>
           <p class="note" style="padding:10px 0 0">ตั้งผู้ดูแลเพิ่มได้ที่หน้า "บัญชีผู้ใช้"</p>
         </div>
-      </div>
-      <div class="tw adm-blk" style="margin-bottom:14px">
-        <div class="th"><div class="tt">🏥 วอร์ดที่จองเตียง ICU ได้ — ลิงก์ / QR / รหัสรายวอร์ด</div></div>
-        <div id="wardAdm" style="padding:10px 12px"></div>
-      </div>
-      <div class="tw adm-blk" style="margin-bottom:14px">
-        <div class="th"><div class="tt">ใบมอบหมายงาน — ทีม / ตำแหน่ง / หน้าที่ CPR-อัคคีภัย / หน้าที่พิเศษ</div><button class="btn btn-o btn-sm" id="tfReset">คืนค่าตามใบเดิม</button></div>
-        <div id="tfEdit"></div>
-      </div>
-      <div class="tw adm-blk">
-        <div class="th"><div class="tt">รายการเช็คประจำเวร <small style="font-weight:500;color:var(--gray500)">ยาเสพติด · ยาสต็อก · Defib · รถ Emergency</small></div><div style="display:flex;gap:6px"><button class="btn btn-o btn-sm" id="ckAddG">＋ เพิ่มหมวด</button><button class="btn btn-o btn-sm" id="ckReset">ค่าเริ่มต้น</button></div></div>
-        <div id="ckEdit" style="padding:10px 12px"></div>
-      </div>
-      <div class="tw">
+</details>
+<details class="sfold adm-blk" data-sf="จัดเวรอัตโนมัติ"><summary><span class="sfi">⚙️</span><span class="sft"><b>จัดเวรอัตโนมัติ</b><small>สร้างตารางเวรอัตโนมัติ</small></span><span class="sfc">›</span></summary>
+<div class="card">
+          <div class="ct">จัดเวรอัตโนมัติ</div>
+          <div class="rule"><label for="quota">เวรปกติต่อคนต่อเดือน<small>0 = อัตโนมัติตามวันทำการ · เกินนี้เป็น OT</small></label><input id="quota" type="number" min="0" max="31" inputmode="numeric"></div>
+          <div class="ml" style="margin-top:8px">On call ทุกวัน</div>
+          <div id="ocSet" class="rin"></div>
+        </div>
+</details>
+<details class="sfold adm-blk" data-sf="OT ออฟตามยอดผู้ป่วย"><summary><span class="sfi">⏱️</span><span class="sft"><b>OT ออฟตามยอดผู้ป่วย</b><small>เกณฑ์ตัด OT ตามยอด</small></span><span class="sfc">›</span></summary>
+<div class="card">
+          <div class="ct">OT ออฟตามยอดผู้ป่วย</div>
+          <div class="fg"><label for="otRN">RN: ยอดตั้งแต่ → ออฟกี่คน</label><input id="otRN" placeholder="13:0, 11:1, 9:2, 6:3, 0:4"><small class="hint">เช่น 11:1 = ยอด 11 ขึ้นไป (แต่ต่ำกว่าขั้นถัดไป) ให้ OT ออฟ 1 คน</small></div>
+          <div class="fg"><label for="otAST">ผู้ช่วย OT ออฟเมื่อยอด ≤</label><input id="otAST" type="number" min="0" max="30" inputmode="numeric" style="width:90px"></div>
+        </div>
+</details>
+<details class="sfold" data-sf="อัตราค่าเวร"><summary><span class="sfi">💰</span><span class="sft"><b>อัตราค่าเวร</b><small>ค่าเวรของแต่ละตำแหน่ง</small></span><span class="sfc">›</span></summary>
+<div class="tw">
         <div class="th"><div class="tt">อัตราค่าเวร (บาท/เวร)</div><button class="btn btn-o btn-sm" id="ratesReset">ค่าเริ่มต้น</button></div>
         <div class="note" style="padding:8px 12px 0">ค่าเริ่มต้นของพยาบาลวิชาชีพคำนวณย้อนจากตารางเดือน ธ.ค. 2569 (บ/ด 360 · OT และ On call 650 · On call โรคติดเชื้อ 750 · Refer 1) — กลุ่มอื่นยังไม่มีข้อมูล กรุณาใส่เอง</div>
         <div class="scroll"><table class="s rt" id="rates"></table></div>
       </div>
+</details>
+<details class="sfold adm-blk" data-sf="รายการเช็คประจำเวร"><summary><span class="sfi">✅</span><span class="sft"><b>รายการเช็คประจำเวร</b><small>ยาเสพติด · สต็อก · Defib · รถ Emergency</small></span><span class="sfc">›</span></summary>
+<div class="tw adm-blk">
+        <div class="th"><div class="tt">รายการเช็คประจำเวร <small style="font-weight:500;color:var(--gray500)">ยาเสพติด · ยาสต็อก · Defib · รถ Emergency</small></div><div style="display:flex;gap:6px"><button class="btn btn-o btn-sm" id="ckAddG">＋ เพิ่มหมวด</button><button class="btn btn-o btn-sm" id="ckReset">ค่าเริ่มต้น</button></div></div>
+        <div id="ckEdit" style="padding:10px 12px"></div>
+      </div>
+</details>
+<details class="sfold adm-blk" data-sf="ใบมอบหมายงาน"><summary><span class="sfi">📋</span><span class="sft"><b>ใบมอบหมายงาน</b><small>ทีม · ตำแหน่ง · CPR-อัคคีภัย · หน้าที่พิเศษ</small></span><span class="sfc">›</span></summary>
+<div class="tw adm-blk" style="margin-bottom:14px">
+        <div class="th"><div class="tt">ใบมอบหมายงาน — ทีม / ตำแหน่ง / หน้าที่ CPR-อัคคีภัย / หน้าที่พิเศษ</div><button class="btn btn-o btn-sm" id="tfReset">คืนค่าตามใบเดิม</button></div>
+        <div id="tfEdit"></div>
+      </div>
+</details>
+<details class="sfold adm-blk" data-sf="วอร์ดที่จองเตียง ICU ได้"><summary><span class="sfi">🛏️</span><span class="sft"><b>วอร์ดที่จองเตียง ICU ได้</b><small>ลิงก์ · QR · รหัสรายวอร์ด</small></span><span class="sfc">›</span></summary>
+<div class="tw adm-blk" style="margin-bottom:14px">
+        <div class="th"><div class="tt">🏥 วอร์ดที่จองเตียง ICU ได้ — ลิงก์ / QR / รหัสรายวอร์ด</div></div>
+        <div id="wardAdm" style="padding:10px 12px"></div>
+      </div>
+</details>
+<details class="sfold adm-blk" data-sf="นำเข้า / ส่งออก Excel"><summary><span class="sfi">📤</span><span class="sft"><b>นำเข้า / ส่งออก Excel</b><small>ไฟล์ตารางการปฏิบัติงาน</small></span><span class="sfc">›</span></summary>
+<div class="card">
+          <div class="ct">นำเข้า / ส่งออก Excel</div>
+          <p class="info" style="margin-bottom:10px">ใช้ไฟล์ตารางการปฏิบัติงานรูปแบบเดิมของหอผู้ป่วย (มีแถว "ลำดับ · ชื่อ - นามสกุล · ตำแหน่ง · วันที่ 1–31") ระบบจะนำรายชื่อ ลำดับ ตำแหน่ง และเวรทั้งเดือนเข้ามาให้</p>
+          <label class="btn btn-p" style="width:100%;min-height:46px;cursor:pointer">📥 เลือกไฟล์ Excel เพื่อนำเข้า<input type="file" id="xlImport" accept=".xlsx,.xls" hidden></label>
+          <p class="note" style="padding:8px 0 0">ส่งออก: หน้าตารางเวร → ปุ่ม "⬇ Excel"</p>
+        </div>
+</details>
+</div>
     </section>
   </main>
 
@@ -1223,7 +1256,7 @@ select.pdd.w{border-style:solid;border-color:#cfd8dc;color:#263238;max-width:170
 </div>
 <div class="toast" id="toast"></div>
 <script>
-const BUILD='2026-12-17 18:13';
+const BUILD='2026-12-18 08:08';
 /* ===== ลิงก์ Apps Script ของแอปตารางเวร (ลงท้าย /exec) ===== */
 const API_URL = 'https://script.google.com/macros/s/AKfycbyuwzWGHAN6vsESulQ6ki8QEtxE4OfxdwKrKcC_X4QFBidPDSZawtjIJ4KrA3NB7Ekc/exec';
 /* ========================================================== */
