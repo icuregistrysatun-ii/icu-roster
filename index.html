@@ -875,6 +875,12 @@ select.pdd.w{border-style:solid;border-color:#cfd8dc;color:#263238;max-width:170
  .sflist{display:grid!important;grid-template-columns:1fr 1fr;gap:12px;align-items:start;grid-auto-flow:row dense}
  .sflist>.sfold[open]{grid-column:1/-1}
 }
+@media(min-width:900px){
+ .sflist{display:block!important;columns:2;column-gap:14px;max-width:1150px}
+ .sflist>.sfold{break-inside:avoid;margin:0 0 12px;display:block}
+ .sflist>.sfold[open]{grid-column:auto}
+ .sfold .scroll,.sfold .tblw,.sfold #tfEdit,.sfold #ckEdit{overflow-x:auto}
+}
 </style>
 </head>
 <body>
@@ -1260,7 +1266,7 @@ select.pdd.w{border-style:solid;border-color:#cfd8dc;color:#263238;max-width:170
 </div>
 <div class="toast" id="toast"></div>
 <script>
-const BUILD='2026-12-18 08:12';
+const BUILD='2026-12-18 08:14';
 /* ===== ลิงก์ Apps Script ของแอปตารางเวร (ลงท้าย /exec) ===== */
 const API_URL = 'https://script.google.com/macros/s/AKfycbyuwzWGHAN6vsESulQ6ki8QEtxE4OfxdwKrKcC_X4QFBidPDSZawtjIJ4KrA3NB7Ekc/exec';
 /* ========================================================== */
