@@ -891,6 +891,7 @@ select.pdd.w{border-style:solid;border-color:#cfd8dc;color:#263238;max-width:170
 .bkline a{font-weight:500;font-size:13px;margin-left:6px}
 #bmFil{width:auto}
 .bkhc{margin-bottom:6px}.bkhc .hvc b{cursor:pointer;margin-left:2px;color:#c62828}
+.sosh{color:#c62828}
 </style>
 </head>
 <body>
@@ -1283,7 +1284,7 @@ select.pdd.w{border-style:solid;border-color:#cfd8dc;color:#263238;max-width:170
 </div>
 <div class="toast" id="toast"></div>
 <script>
-const BUILD='2026-12-18 10:13';
+const BUILD='2026-12-18 10:51';
 /* ===== ลิงก์ Apps Script ของแอปตารางเวร (ลงท้าย /exec) ===== */
 const API_URL = 'https://script.google.com/macros/s/AKfycbyuwzWGHAN6vsESulQ6ki8QEtxE4OfxdwKrKcC_X4QFBidPDSZawtjIJ4KrA3NB7Ekc/exec';
 /* ========================================================== */
@@ -2106,7 +2107,7 @@ async function loadBreq(){try{BREQ=await api('bookReqs');BREQ_AT=Date.now();D.br
 function brCard(){if(!BREQ||Date.now()-BREQ_AT>60e3){if(!loadBreq.busy){loadBreq.busy=1;loadBreq().finally(()=>loadBreq.busy=0)}}if(!BREQ)return '';
   const ed=icOk()||isAdmin(),N=BREQ.filter(x=>x.status==='new'),O=BREQ.filter(x=>x.status!=='new').slice(0,5);if(!N.length&&!O.length)return '';
   const it=x=>`<div class="brq ${x.status}"><div class="brh"><b>${esc(x.wardName)}</b><small>${esc(x.at)}</small>${x.status!=='new'?`<span class="brs">${x.status==='accept'?'✅ รับจองแล้ว':'❌ ปฏิเสธ'}</span>`:''}</div>
-    <div class="brb"><b>${esc(x.name)}</b>${x.hn?` · HN ${esc(x.hn)}`:''}${x.age?` · ${esc(x.age)} ปี`:''}<div>Dx: ${esc(x.dx)}</div>${x.reason?`<div class="brr">${esc(x.reason)}</div>`:''}<div class="brm">${x.breath||x.vent?`🫁 ${esc(x.breath||x.vent)} · `:''}${x.had?`💊 ${esc(x.had)} · `:''}${x.apache!==''&&x.apache!=null?`APACHE II ${esc(x.apache)} · `:''}${x.doc?`👨‍⚕️ ${esc(x.doc)} · `:''}${x.when?`⏰ ${esc(x.when)} · `:''}📞 ${esc(x.contact)} <a href="tel:${esc(x.phone)}">${esc(x.phone)}</a>${x.rel||x.relPhone?` · 👪 ญาติ ${esc(x.rel||'')} ${x.relPhone?`<a href="tel:${esc(x.relPhone)}">${esc(x.relPhone)}</a>`:''}`:''}</div>${x.reply?`<div class="brr2">ตอบกลับ: ${esc(x.reply)}${x.by?` (${esc(x.by)})`:''}</div>`:''}</div>
+    <div class="brb"><b>${esc(x.name)}</b>${x.hn?` · HN ${esc(x.hn)}`:''}${x.age?` · ${esc(x.age)} ปี`:''}<div>Dx: ${esc(x.dx)}</div>${x.reason?`<div class="brr">${esc(x.reason)}</div>`:''}<div class="brm">${x.breath||x.vent?`🫁 ${esc(x.breath||x.vent)} · `:''}${x.had?`💊 ${esc(x.had)} · `:''}${x.sos!==''&&x.sos!=null?`<b class="${+x.sos>=4?'sosh':''}">SOS ${esc(x.sos)}</b> · `:''}${x.doc?`👨‍⚕️ ${esc(x.doc)} · `:''}${x.when?`⏰ ${esc(x.when)} · `:''}📞 ${esc(x.contact)} <a href="tel:${esc(x.phone)}">${esc(x.phone)}</a>${x.rel||x.relPhone?` · 👪 ญาติ ${esc(x.rel||'')} ${x.relPhone?`<a href="tel:${esc(x.relPhone)}">${esc(x.relPhone)}</a>`:''}`:''}</div>${x.reply?`<div class="brr2">ตอบกลับ: ${esc(x.reply)}${x.by?` (${esc(x.by)})`:''}</div>`:''}</div>
     ${ed?(x.status==='new'?`<div class="bra"><button class="btn btn-p btn-sm" data-bra="accept" data-id="${x.id}">✓ รับจอง</button><button class="btn btn-o btn-sm" data-bra="reject" data-id="${x.id}">✕ รับไม่ได้</button><a class="btn btn-o btn-sm" href="tel:${esc(x.phone)}">📞 โทร</a></div>`:`<div class="bra"><button class="btn btn-o btn-sm" data-bra="new" data-id="${x.id}">↺ เปลี่ยนใจ</button></div>`):''}</div>`;
   return `<div class="otcard brc"><div class="ml">🔔 คำขอจองเตียงจากวอร์ด ${N.length?`<span class="brn">${N.length} รายใหม่</span>`:''}</div>${N.map(it).join('')}${O.length?`<details><summary>ดูที่ตอบแล้ว (${O.length})</summary>${O.map(it).join('')}</details>`:''}</div>`}
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-bra]');if(!b)return;const act=b.dataset.bra;let reply='';
@@ -3357,7 +3358,7 @@ async function bookPage(){['loginPage','regPage','cpwPage','boot','appPage'].for
     <div class="fg"><label for="bkR">เหตุผลที่ขอ ICU / อาการตอนนี้</label><textarea id="bkR" rows="3" placeholder="เช่น on ETT, BP drop on NE, GCS…"></textarea></div>
     <div class="fg"><label for="bkBr">การหายใจ on อะไร</label><select id="bkBr"><option value="">— เลือก —</option>${['Ventilator','HFNC','Mask c Bag','Canular','Room air'].map(v=>`<option>${v}</option>`).join('')}</select></div>
     <div class="fg"><label>on ยา HAD / IV ให้อะไรบ้าง <small style="font-weight:400;color:#78909c">(เลือกได้หลายตัว)</small></label><div id="bkHadC" class="bkhc"></div><select id="bkHad"><option value="">＋ เลือกยา / IV</option>${[...new Set([...(I.had||[]),...['Norepinephrine','Adrenaline','Dopamine','Dobutamine','Vasopressin','Nicardipine','Amiodarone','Heparin','Insulin','KCl','MgSO4','Fentanyl','Morphine','Midazolam','Propofol','NaHCO3','Nitroglycerin','Potassium phosphate']])].map(v=>`<option>${esc(v)}</option>`).join('')}<option value="__o">✏️ อื่น ๆ (พิมพ์เอง)…</option></select></div>
-    <div class="fg"><label for="bkAp">คะแนน APACHE II</label><select id="bkAp"><option value="">— ไม่ทราบ / ยังไม่ประเมิน —</option>${Array.from({length:72},(_,i)=>`<option value="${i}">${i}</option>`).join('')}</select></div>
+    <div class="fg"><label for="bkAp">SOS Score</label><select id="bkAp"><option value="">— ไม่ทราบ / ยังไม่ประเมิน —</option>${Array.from({length:21},(_,i)=>`<option value="${i}">${i}${i>=4?' ⚠️':''}</option>`).join('')}</select></div>
     <div class="bk2"><div class="fg"><label for="bkDoc">แพทย์เจ้าของไข้</label><input id="bkDoc"></div><div class="fg"><label for="bkWhen">ต้องการย้ายเมื่อ</label><input id="bkWhen" placeholder="เช่น ด่วน / หลัง OR"></div></div>
     <div class="bks">3 · ผู้ติดต่อ</div>
     <div class="bk2"><div class="fg"><label for="bkCt">ชื่อผู้ติดต่อ / ความสัมพันธ์ *</label><input id="bkCt" required placeholder="เช่น นางสมใจ (ภรรยา)"></div><div class="fg"><label for="bkPh">เบอร์โทร *</label><input id="bkPh" inputmode="tel" required></div></div>
@@ -3368,7 +3369,7 @@ async function bookPage(){['loginPage','regPage','cpwPage','boot','appPage'].for
   $('bkHad').onchange=()=>{let v=$('bkHad').value;$('bkHad').value='';if(!v)return;if(v==='__o'){v=(prompt('ชื่อยา / IV')||'').trim();if(!v)return}HS.add(v);drawH()};
   $('bkHadC').onclick=e=>{const x=e.target.closest('[data-hx]');if(x){HS.delete(x.dataset.hx);drawH()}};
   $('bkF').onsubmit=async e=>{e.preventDefault();const b=$('bkGo');b.disabled=true;b.textContent='กำลังส่ง…';
-    const body={ward:$('bkW').value,code:$('bkC').value.trim(),name:$('bkN').value,hn:$('bkH').value,age:$('bkA').value,dx:$('bkD').value,reason:$('bkR').value,breath:$('bkBr').value,had:[...HS].join(', '),apache:$('bkAp').value,doc:$('bkDoc').value,when:$('bkWhen').value,contact:$('bkCt').value,phone:$('bkPh').value};
+    const body={ward:$('bkW').value,code:$('bkC').value.trim(),name:$('bkN').value,hn:$('bkH').value,age:$('bkA').value,dx:$('bkD').value,reason:$('bkR').value,breath:$('bkBr').value,had:[...HS].join(', '),sos:$('bkAp').value,doc:$('bkDoc').value,when:$('bkWhen').value,contact:$('bkCt').value,phone:$('bkPh').value};
     try{const r=await api('bookReq',body);try{localStorage.setItem('bkLast',JSON.stringify({w:body.ward}))}catch(x){}location.hash='#book/s/'+r.tok;bookStat(r.tok,1)}
     catch(err){b.disabled=false;b.textContent='📨 ส่งคำขอจองเตียง';toast(errMsg(err),1)}}}
 async function bookStat(tok,fresh){const P=$('bookPage');let x;try{x=await api('bookStatus',{tok})}catch(e){P.innerHTML=`<div class="bkw"><div class="bkc"><div class="banner">${esc(errMsg(e))}</div><a class="btn btn-o" href="#book" onclick="setTimeout(()=>location.reload(),50)">← กลับไปหน้าจอง</a></div></div>`;return}
