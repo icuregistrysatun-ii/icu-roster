@@ -6,9 +6,5 @@
     "directory": "./",
     "binding": "ASSETS"
   },
-  "vars": {
-    "VAPID_PUBLIC": "BLVZdjkfDi3g_84r5rkN1ffQq3vxZpGIusPJCKQ-LPlYsRuWQClxxcJnXqqfWt-MucAgDrH4vWZRJfPNinNtFvE",
-    "VAPID_SUBJECT": "https://icu-roster.icuregistrysatun.workers.dev"
-  },
   "keep_vars": true
 }
