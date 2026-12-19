@@ -45,7 +45,7 @@ export default {
   async fetch(req, env) {
     const u = new URL(req.url);
     if (u.pathname === '/api/push') {
-      if (req.method !== 'POST') return J({ ok: true, ready: !!(env.VAPID_PRIVATE && env.PUSH_SECRET && env.VAPID_PUBLIC) });
+      if (req.method !== 'POST') return J({ ok: true, ready: !!(env.VAPID_PRIVATE && env.PUSH_SECRET && env.VAPID_PUBLIC), VAPID_PUBLIC: !!env.VAPID_PUBLIC, VAPID_PRIVATE: !!env.VAPID_PRIVATE, PUSH_SECRET: !!env.PUSH_SECRET });
       let b; try { b = await req.json(); } catch (e) { return J({ error: 'bad json' }, 400); }
       if (!env.PUSH_SECRET || !env.VAPID_PRIVATE) return J({ error: 'ยังไม่ได้ตั้ง Secret VAPID_PRIVATE / PUSH_SECRET ใน Cloudflare' }, 500);
       if (b.secret !== env.PUSH_SECRET) return J({ error: 'PUSH_SECRET ไม่ตรงกับ Code.gs' }, 403);
