@@ -1,0 +1,14 @@
+{
+  "name": "icu-roster",
+  "main": "worker.js",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./",
+    "binding": "ASSETS"
+  },
+  "vars": {
+    "VAPID_PUBLIC": "BLVZdjkfDi3g_84r5rkN1ffQq3vxZpGIusPJCKQ-LPlYsRuWQClxxcJnXqqfWt-MucAgDrH4vWZRJfPNinNtFvE",
+    "VAPID_SUBJECT": "https://icu-roster.icuregistrysatun.workers.dev"
+  },
+  "keep_vars": true
+}
