@@ -1,8 +1,0 @@
-wrangler.jsonc
-.assetsignore
-.git
-Code.gs
-*.md
-worker.js
-build.py
-src
